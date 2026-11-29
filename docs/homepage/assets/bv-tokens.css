@@ -57,7 +57,7 @@ footer .fmark { font-family: var(--maru); font-weight: 800; color: var(--ink-sof
 footer a { color: var(--ink-soft); }
 .ghead h1 span { display: inline-block; }
 .ghead .sub span { display: inline-block; }
-@media (max-width: 40rem) { html { font-size: 112.5%; } .wrap { padding-left: 1.15rem; padding-right: 1.15rem; } .ghead-in { padding-left: 1.15rem; padding-right: 4.3rem; } .ghead::after { width: 38px; height: 52px; right: .9rem; } }
+@media (max-width: 40rem) { html { font-size: 112.5%; } .wrap { padding-left: 1.15rem; padding-right: 1.15rem; } .ghead-in { padding-left: 1.15rem; padding-right: 1.15rem; } }
 
 /* 二次リンクも指で押せる大きさにする（実測 16〜32px だった） */
 .back, footer a { min-height: 44px; display: inline-flex; align-items: center; }
