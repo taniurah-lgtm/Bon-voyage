@@ -286,7 +286,7 @@ ${navSub('cafe')}
   <p class="mapcap"><b>お店の四角をタップすると、下の案内が開きます。</b><br>${icon('play', 'tic')} はキッズスペースやおもちゃのあるお店です。</p>
 
   <h2 class="sec">お店ごとの案内</h2>
-  <p class="lead">花小金井駅から近い順。お店の案内に無いことは「要確認」。</p>
+  <p class="lead">花小金井駅から近い順。「要確認」としている箇所は、お店に直接ご確認ください。</p>
   <div class="filt" role="group" aria-label="設備でしぼる">
     <button type="button" data-f="all" aria-pressed="true">すべて</button>
     ${Object.keys(TAGS).filter((t) => cafes.some((c) => (c.tags || []).includes(t))).map((t) => `<button type="button" data-f="${t}" aria-pressed="false">${icon(t)}${esc(TAGS[t].label)}<small>${cafes.filter((c) => (c.tags || []).includes(t)).length}</small></button>`).join('\n    ')}

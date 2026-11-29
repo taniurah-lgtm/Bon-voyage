@@ -216,7 +216,6 @@ ${navSub('cal')}
   <div class="ghead-in">
     <div class="eyebrow">Bon Voyage,</div>
     <h1>おでかけカレンダー</h1>
-    <p class="sub"><span>小平と となりの市の、</span><span>子連れのおでかけを</span><span>日付から。</span></p>
   </div>
 </header>
 

@@ -408,7 +408,7 @@ ${navSub('entei')}
   <div class="ghead-in">
     <div class="eyebrow">Bon Voyage,</div>
     <h1>こだいら幼稚園だより</h1>
-    <p class="sub"><span>小平の私立幼稚園・こども園${n}園の、</span><span>入園前の親子に開いている会。</span></p>
+    <p class="sub"><span>小平の私立幼稚園・こども園${n}園の、</span><span>在園児以外に発信している情報をまとめています。</span></p>
   </div>
 </header>
 

@@ -264,7 +264,7 @@ const regularHtml = regular
   .map((x) => `<li data-age="${x.age}"><a href="#${x.key}">${esc(x.pl)}</a> ${esc(x.t)}<small>${esc(x.when)}</small></li>`)
   .join('\n        ');
 
-const title = '児童館・図書館・こども広場（小平）';
+const title = 'こだいら児童館・図書館・こども広場';
 const desc = '小平市の児童館・図書館・こども広場・出張こども広場・子育てひろばを地図に。予約なしで行ける会の日程と、各館のおたより。';
 
 // 🆕 2026-11-01 ページの上に「今月のおたより」。月ごとの催しは、館のおたよりがいちばん新しい（こども若者みらい課の提案）
@@ -473,8 +473,8 @@ ${navSub('teirei')}
 </nav>
 <header class="ghead">
   <div class="ghead-in">
-    <h1>児童館・図書館・こども広場</h1>
-    <p class="sub"><span>小平市内、ぜんぶ無料。</span><span>四角を押すと、</span><span>その場所の会とおたよりへ。</span></p>
+    <h1><span>こだいら</span><span>児童館・図書館・</span><span>こども広場</span></h1>
+    <p class="sub"><span>小平市内、ぜんぶ無料。</span></p>
   </div>
 </header>
 

@@ -483,7 +483,6 @@ ${navSub('map')}
 <main class="wrap">
   <header class="om-head">
     <h1>みんなのおでかけマップ</h1>
-    <p class="om-lead"><span>小平と となりの市の</span><span>公園・児童館・図書館・</span><span>カフェ・<b>催し</b></span></p>
   </header>
 
   <div class="om-chips" role="group" aria-label="種類でしぼる">${chips}</div>
@@ -501,7 +500,6 @@ ${navSub('map')}
     <div class="om-ctl" role="group" aria-label="見る範囲">
       <button type="button" data-v="geo" aria-label="いまいる場所から近い順にする">📍現在地</button>${fromSelect}<button type="button" data-v="all" id="om-wide">広く見る</button>
     </div>
-    <div class="om-out" id="om-out" hidden></div>
     <div class="om-hint" id="om-hint">👆 ピンを押すと、年齢の目安と行き方が出ます</div>
     <div class="om-card" id="om-card" hidden aria-live="polite"></div>
   </div>
