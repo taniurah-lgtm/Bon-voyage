@@ -14,7 +14,7 @@
  *   🆕 docs/homepage/assets/flyer-a4-riso2-overlay.pdf        家のプリンターで、あすぴあで刷った黒（2色版の1ページ目）に重ねるカラーの版
  *      flyer-a4-riso2-overlay-check.pdf  同じものに、枠の線を赤紫の細い線で足した位置合わせ用
  *      flyer-a4-riso2-overlay-preview.png  黒に重ねた見本
- *      ずれを直すとき: node scripts/build-flyer-riso3.mjs --dx=1.5 --dy=-1（mm。右・下がプラス）。指定しないと OV_DX・OV_DY（いまは右1mm・下3mm）
+ *      ずれを直すとき: node scripts/build-flyer-riso3.mjs --dx=1.5 --dy=-1（mm。右・下がプラス）。指定しないと OV_DX・OV_DY（いまは右1mm・下5mm）
  *   どの版も黒1色で出す（色はドラムが乗せる）。
  * 刷る順は 色の版 → 黒版（黒をいちばん上に）。淡い色は網点を入れてあるので、原稿は「文字」モードでよい。
  * はみ出し・文字の重なり（版ごと、と全部の版を重ねたとき）があれば止まる。
@@ -33,9 +33,9 @@ const { chromium } = await import('playwright').catch(async () => {
 const args = process.argv.slice(2);
 const bold = args.includes('--bold');
 const code = args.find((a) => !a.startsWith('--')) || '';
-// 家で重ねる版のずらし（mm・右と下がプラス）。2026-11-29 オーナーが刷って確かめた: 右に1mm・下に1mm → 同日、さらに下に2mm（合計 右1mm・下3mm）。
+// 家で重ねる版のずらし（mm・右と下がプラス）。2026-11-29 オーナーが刷って確かめた: 右に1mm・下に1mm → 同日、さらに下に2mm → もう一度さらに下に2mm（合計 右1mm・下5mm）。
 //   指定しなければこの値で作る（作り直してもずれが戻らないように）。--dx=0 --dy=0 でずらしなし
-const OV_DX = 1, OV_DY = 3;
+const OV_DX = 1, OV_DY = 5;
 const num = (k, def) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? (parseFloat(a.split('=')[1]) || 0) : def; };
 const dx = num('dx', OV_DX), dy = num('dy', OV_DY);
 const suffix = (code ? '-' + code : '') + (bold ? '-bold' : '');
