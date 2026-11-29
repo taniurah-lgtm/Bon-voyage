@@ -110,6 +110,53 @@
   .sample-note { font-size: .82rem; color: var(--ink-soft); margin: .8rem 0 0; }
   .sample-note a { color: var(--link-ink); font-weight: 800; }
 
+
+  /* ── PC: 左右の余白を使う（2026-11-29 オーナー「PC版がスマホに寄りすぎ。もっと知りたい人や事業者がおっとなるように」） ── */
+  .hero-qr, .sample-side, .biz { display: none; }
+  .biz-h3 { font-family: var(--mincho); font-weight: 800; font-size: 1.05rem; margin: 2rem 0 .8rem; }
+  .nums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .nums li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; }
+  .nums b { font-family: var(--mincho); font-weight: 800; font-size: 2rem; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .nums b small { font-size: .5em; margin-left: .15em; }
+  .nums span { display: block; font-size: .82rem; color: var(--ink-soft); margin-top: .3rem; line-height: 1.5; }
+  .nums em { font-style: normal; font-size: .72rem; color: var(--ink-faint); }
+  .nums a { color: var(--link-ink); font-weight: 700; }
+  .biz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .biz-card { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .biz-card b { font-family: var(--mincho); font-weight: 800; font-size: 1rem; }
+  .biz-card b::after { content: " →"; color: var(--coral-ink); }
+  .biz-card span { font-size: .82rem; color: var(--ink-soft); line-height: 1.65; }
+  @media (hover: hover) { .biz-card:hover { border-color: var(--line-strong); transform: translateY(-1px); } }
+  .pub { margin: 1.2rem 0 0; font-size: .78rem; color: var(--ink-soft); }
+  .parts { list-style: none; counter-reset: p; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .parts li { counter-increment: p; display: grid; grid-template-columns: 2rem 1fr; column-gap: .7rem; }
+  .parts li::before { content: counter(p); grid-row: span 2; width: 2rem; height: 2rem; border-radius: 50%; background: var(--sun-wash); display: grid; place-items: center; font-family: var(--mincho); font-weight: 800; color: var(--ink); }
+  .parts b { font-family: var(--mincho); font-weight: 800; font-size: 1.02rem; }
+  .parts span { font-size: .86rem; color: var(--ink-soft); line-height: 1.7; }
+  .latest { margin: 1.6rem 0 0; padding: 1rem 1.1rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+  .latest p { margin: 0 0 .6rem; font-family: var(--mincho); font-weight: 800; }
+  .latest .ages { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .latest .ages a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; background: var(--blue-wash); color: var(--ink); font-weight: 800; font-size: .88rem; text-decoration: none; }
+  .latest .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--link-ink); font-weight: 800; font-size: .88rem; text-decoration: none; }
+  @media (min-width: 900px) {
+    .hero-copy { position: relative; }
+    .hero-qr { display: flex; align-items: center; gap: .9rem; position: absolute; right: 2.2rem; top: 2.2rem; padding: .8rem 1rem .8rem .8rem; border-radius: 18px; background: rgba(255,255,255,.94); box-shadow: 0 14px 30px -18px rgba(36,50,59,.5); }
+    .hero-qr img { width: 112px; height: 112px; }
+    .hero-qr p { margin: 0; font-size: .8rem; color: var(--ink-soft); line-height: 1.6; }
+    .hero-qr b { display: block; font-family: var(--mincho); font-weight: 800; font-size: 1rem; color: var(--ink); margin-bottom: .15rem; }
+    .hero-qr span { display: block; }
+    .sample { padding: 3rem 0; }
+    .sample .in { display: grid; grid-template-columns: 22rem minmax(0, 1fr); grid-template-areas: "phone head" "phone side"; grid-template-rows: auto 1fr; column-gap: 4rem; align-items: start; text-align: left; }
+    .sample .phone { grid-area: phone; margin: 0; }
+    .sample-h { grid-area: head; text-align: left; font-size: 1.5rem; margin: 2rem 0 1.4rem; }
+    .sample-h::before { content: none; }
+    .sample-side { display: block; grid-area: side; max-width: 30rem; }
+    .biz { display: block; background: var(--surface-2); }
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; align-items: start; }
+    .more-info .info-grid { max-width: 1040px; }
+    .info-b { margin-top: 0; }
+  }
+
   /* ── ③ 今週末（日ごとの見出し・左に時間・押すとカレンダーのその日） ── */
   .wk { background: var(--surface-2); }
   .wk-f { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .4rem; }
@@ -168,8 +215,9 @@
   /* ── ⑦ くわしく（たたむ） ── */
   .more-info { padding-top: 0; }
   .more-info details { border-top: 1px solid var(--line); }
-  .more-info details:last-child, .more-info details:has(+ .faq-h) { border-bottom: 1px solid var(--line); }
-  .faq-h { font-family: var(--mincho); font-weight: 800; font-size: 1.15rem; margin: 2.2rem 0 .4rem; }
+  .more-info details:last-child { border-bottom: 1px solid var(--line); }
+  .faq-h { font-family: var(--mincho); font-weight: 800; font-size: 1.15rem; margin: 0 0 .4rem; }
+  .info-b { margin-top: 2.2rem; }
   .more-info .faq summary { font-size: .95rem; gap: .8rem; }
   .more-info .faq summary::before { content: "Q"; flex: none; font-family: var(--mincho); color: var(--coral-ink); margin-right: -.2rem; }
   .more-info .faq summary { justify-content: flex-start; }
@@ -208,7 +256,6 @@
     .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .qr { display: inline-flex; align-items: center; gap: .9rem; margin: 1.2rem auto 0; padding: .7rem 1rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-align: left; font-size: .84rem; color: var(--ink-soft); }
     .qr img { width: 96px; height: 96px; }
-    .more-info .in { max-width: 46rem; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -315,6 +362,7 @@
           <p class="pill"><b>毎週水曜 朝</b><span id="next-issue">LINEでお届け</span></p>
           <h1><span class="ph">家族の</span><span class="ph">大切な週末に、</span><br><span class="ph">すてきな旅を</span></h1>
           <p class="who"><span>小平市と、となりの市に住む</span><span>子育て家庭へ</span></p>
+          <div class="hero-qr" aria-hidden="true"><img src="/assets/line-qr.png" alt="" width="112" height="112" loading="lazy"><p><b>スマホで受け取る</b><span>カメラで読み取ると、</span><span>LINEの友だち追加へ</span></p></div>
         </div>
         <img class="photo" src="/assets/hero-park-1200.webp" srcset="/assets/hero-park-800.webp 800w, /assets/hero-park-1200.webp 1200w, /assets/hero-park-1600.webp 1600w" sizes="(min-width: 1240px) 1240px, 100vw" alt="都立小金井公園の芝生と大きな木" width="1200" height="800" fetchpriority="high">
       </div>
@@ -377,6 +425,20 @@
           </div>
         </figure>
     <!-- ISSUE:END -->
+        <div class="sample-side">
+          <ol class="parts">
+            <li><b>今週の一推し</b><span>週末に行きやすい催しを1つ。天気の予報もあわせて。</span></li>
+            <li><b>年齢別のおでかけページ</b><span>赤ちゃん連れ・未就学の子・小学生。それぞれに合う催しを。</span></li>
+            <li><b>申込の締切</b><span>保育つきの講座や抽選のあるものを、間に合ううちに。</span></li>
+          </ol>
+    <!-- ISSUE-SIDE:START 自動で書き換わる。手で直さない -->
+          <div class="latest">
+            <p>最新号 11/25（水）の年齢別ページ</p>
+            <div class="ages"><a href="/week/2026-11-25/baby/">👶 赤ちゃん連れ</a><a href="/week/2026-11-25/pre/">🧒 未就学の子</a><a href="/week/2026-11-25/elem/">🎒 小学生</a></div>
+            <a class="back" href="/issues.html">これまでの号（バックナンバー）→</a>
+          </div>
+    <!-- ISSUE-SIDE:END -->
+        </div>
       </div></section>
 
 
@@ -394,6 +456,29 @@
     </div>
   </section>
 
+
+  <section class="biz" id="biz" aria-labelledby="biz-h">
+    <div class="in">
+      <h2 class="h2" id="biz-h"><small>数字で見る</small>ぼんぼやーじゅ通信のいま</h2>
+    <!-- NUMS:START 自動で書き換わる。手で直さない -->
+    <ul class="nums">
+      <li><b>233<small>人</small></b><span>LINEで毎週届いている人<em>（11月16日時点）</em></span></li>
+      <li><b>32<small>件</small></b><span><a href="/calendar.html">これからの親子の催し</a></span></li>
+      <li><b>6<small>件</small></b><span>申込の締切がこれから来るもの</span></li>
+      <li><b>72<small>か所</small></b><span><a href="/map.html">マップのおでかけ先</a></span></li>
+      <li><b>28<small>か所</small></b><span><a href="/teirei.html">児童館・図書館・こども広場</a></span></li>
+      <li><b>14<small>軒</small></b><span><a href="/cafe.html">子連れで入りやすいカフェ</a></span></li>
+    </ul>
+    <!-- NUMS:END -->
+      <h3 class="biz-h3">施設・お店・事業者の方へ</h3>
+      <div class="biz-grid">
+        <a class="biz-card" href="#contact"><b>催しを載せてほしい</b><span>チラシのPDFやページのURLをお送りください。日程を確かめて載せます。掲載は無料です。</span></a>
+        <a class="biz-card" href="#contact"><b>チラシを置いていただける</b><span>施設・お店に置いていただける場合は、こちらからお届けします。</span></a>
+        <a class="biz-card" href="/kyosan/"><b>協賛のご案内</b><span>小平の子育て家庭に届く場をお探しの方へ。掲載のしかたと料金をまとめています。</span></a>
+      </div>
+      <p class="pub">発行：ぼんぼやーじゅ通信の会（小平市）／小平市民活動支援センター あすぴあ 登録団体（第254号）</p>
+    </div>
+  </section>
 
   <section class="join" id="tomodachi" aria-labelledby="join-h">
     <div class="in">
@@ -413,7 +498,9 @@
   </section>
 
   <section class="more-info" id="contact" aria-label="くわしく">
-    <div class="in">
+    <div class="in info-grid">
+      <div class="info-a">
+      <h2 class="faq-h">この通信のこと</h2>
       <details id="story">
         <summary>この通信について</summary>
         <div class="body">
@@ -439,13 +526,15 @@
             <li>イベントや講座の情報（チラシのPDFやページのURL）。日程を確かめて、通信とカレンダーに載せます。掲載は無料です。</li>
             <li>チラシ・ポスターを置いていただける施設・お店の方</li>
             <li>掲載内容のご指摘・訂正。すぐ直して、次の号でお知らせします。</li>
+            <li>地域の子育て家庭に届く場をお探しの事業者の方へ: <a href="/kyosan/">協賛のご案内</a></li>
           </ul>
           <p><a class="mail" href="mailto:tokyo.papa.home@gmail.com">tokyo.papa.home@gmail.com</a><br>
           LINEで受け取っている方は、トークに送っていただくのがいちばん早いです。</p>
           <p>発行：ぼんぼやーじゅ通信の会（小平市・花小金井）／小平市民活動支援センター あすぴあ 登録団体（第254号）</p>
         </div>
       </details>
-
+      </div>
+      <div class="info-b">
       <h2 class="faq-h" id="faq">よくある質問</h2>
       <details class="faq">
         <summary>どこまでの催しを載せていますか？</summary>
@@ -479,6 +568,7 @@
         <summary>だれが書いていますか？</summary>
         <div class="body"><p>小平市で子育て中の親です。小平市民活動支援センター あすぴあの登録団体（第254号）として発行しています。</p></div>
       </details>
+      </div>
     </div>
   </section>
 </main>

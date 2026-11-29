@@ -490,11 +490,41 @@ if (internalLeaks.length) {
       : '') +
     '    <!-- WEEKEND:END -->';
 
+  function numsHtml() {
+    const today = iso(d);
+    const readJson = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
+    const upcoming = pub.filter((e) => (e.dates || []).some((x) => x >= today)).length;
+    const deadlines = pub.filter((e) => e.deadline && e.deadline.date && e.deadline.date >= today).length;
+    const cafes = ((readJson('data/cafes.json') || {}).cafes || []).filter((c) => c.pages).length;
+    const places = ((readJson('data/teirei.json') || {}).sections || []).reduce((n, x) => n + ((x.places || x.items || []).length), 0);
+    const spots = (readJson('data/map-spots.json') || []).length;
+    let readers = null;
+    try {
+      const k = readFileSync('docs/homepage/kyosan/index.html', 'utf8');
+      const v = k.match(/<div class="val">(\d+)<small>人<\/small><\/div>/);
+      const at = k.match(/数字は(\d+月\d+日)時点/);
+      if (v) readers = { n: v[1], at: at ? at[1] : '' };
+    } catch { /* 協賛のページが無ければ、読者の数は出さない */ }
+    const li = (n, unit, label, note = '') => `      <li><b>${n}<small>${unit}</small></b><span>${label}${note ? `<em>${note}</em>` : ''}</span></li>\n`;
+    return '    <!-- NUMS:START 自動で書き換わる。手で直さない -->\n    <ul class="nums">\n' +
+      (readers ? li(readers.n, '人', 'LINEで毎週届いている人', readers.at ? `（${readers.at}時点）` : '') : '') +
+      (upcoming ? li(upcoming, '件', '<a href="/calendar.html">これからの親子の催し</a>') : '') +
+      (deadlines ? li(deadlines, '件', '申込の締切がこれから来るもの') : '') +
+      (spots ? li(spots, 'か所', '<a href="/map.html">マップのおでかけ先</a>') : '') +
+      (places ? li(places, 'か所', '<a href="/teirei.html">児童館・図書館・こども広場</a>') : '') +
+      (cafes ? li(cafes, '軒', '<a href="/cafe.html">子連れで入りやすいカフェ</a>') : '') +
+      '    </ul>\n    <!-- NUMS:END -->';
+  }
+
   try {
     const home0 = readFileSync(HOME, 'utf8');
     const reWk = /[ \t]*<!-- WEEKEND:START[\s\S]*?<!-- WEEKEND:END -->/;
     if (!reWk.test(home0)) console.log('  ⚠️ トップページに WEEKEND の目印がありません。「今週末のおでかけ」は差し替えていません。');
-    const home = reWk.test(home0) ? home0.replace(reWk, wkBlock) : home0;
+    let home = reWk.test(home0) ? home0.replace(reWk, wkBlock) : home0;
+    // 2026-11-29 PCトップの「数字で見る」（オーナー「事業者がおっとなるように」）。台帳・カフェ・定例・マップの数から組む。手で書かない。
+    //   読者の数だけは、協賛のご案内（/kyosan/）に書いてある数と日付をそのまま使う（ふたつのページで数がずれないように）
+    const reNums = /[ \t]*<!-- NUMS:START[\s\S]*?<!-- NUMS:END -->/;
+    if (reNums.test(home)) home = home.replace(reNums, numsHtml());
     if (home !== home0) console.log(`  PCトップの「今週末のおでかけ」: ${wkItems.length}件（${wkDays}）`);
     const re = /[ \t]*<!-- HERO-CAL:START[\s\S]*?<!-- HERO-CAL:END -->/;
     if (!re.test(home)) {

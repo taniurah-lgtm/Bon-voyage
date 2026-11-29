@@ -184,33 +184,27 @@ const firstPick = (sections) => {
 const noLeadEmoji = (s) => s.replace(/^\p{Extended_Pictographic}️?\s*/u, '');
 const mdOf = (path) => { const m = path.match(/\d{4}-(\d{2})-(\d{2})/); return `${+m[1]}/${+m[2]}`; };
 
-function sideHtml(latestPath, { dateLabel, sections }) {
-  // 一推しが見つからない号（形が変わったとき）は、抜き書きの箱ごと出さない
-  const first = firstPick(sections);
-  const title = first ? noLeadEmoji(first[0]) : '';
-  const desc = first ? first.slice(1).filter((l) => !/^(👶|🧒|🎒|📍|🔗|https?:)/u.test(l)).join(' ') : '';
-  // 抜き書きは2文まで。歩いた時間の話は入れない（2026-10-21 オーナー: 小金井公園まで歩くのは現実的でない）
-  let excerpt = '';
-  for (const x of desc.split(/(?<=。)/).map((y) => y.trim()).filter((y) => y && !/歩/.test(y))) {
-    if (!excerpt) excerpt = x.length > 95 ? x.slice(0, 94) + '…' : x;
-    else if ((excerpt + x).length <= 95) excerpt += x;
-    else break;
-  }
-  const ages = first ? first.slice(1).filter((l) => /^(👶|🧒|🎒)/u.test(l)).join(' ') : '';
-  const backs = sentReports().filter((p) => p !== latestPath).slice(0, 5).map((p) => {
-    let t = '';
-    try { const f = firstPick(parseReport(readFileSync(p, 'utf8')).sections); if (f) t = noLeadEmoji(f[0]); } catch { /* 読めない号は題なしで */ }
-    t = t.split(/\s*〜|\s+(?=\d{1,2}\/\d|\d{1,2}:\d{2}|土日)/)[0];
-    return { md: mdOf(p), t: t.length > 30 ? t.slice(0, 29) + '…' : t };
-  });
-  const issueMd = dateLabel.replace(/^\d{4} \/ /, '').replace(/ \/ /g, '/').replace(/号$/, '');
-  // 2026-11-29 作り直し: トップの写真に重ねる札（最新号の一推し）。押すと、下の「こんなふうに届きます」へ
-  void desc; void excerpt; void backs;
-  return `    <a class="pick" href="#sample">
-      <span class="tag">最新号 ${esc(issueMd)}・今週の一推し</span>
-      <b>${tidy(title || '今週の号')}</b>
-      <small><span>${esc(ages)}</span><i>中を見る ↓</i></small>
-    </a>`;
+// 2026-11-29 PCの見本の右に「最新号」。見本（11/18号に固定）とは別に、配信の記録にある最新の号の年齢別ページへ。
+//   sent.log に載った号（＝LINEで送った号）だけ。読者より先にサイトに出ることはない
+function sideHtml() {
+  const latest = sentReports()[0];
+  if (!latest) return '';
+  let links = [];
+  try {
+    const { sections } = parseReport(readFileSync(latest, 'utf8'));
+    const age = sections.find((x) => /年齢別/.test(x.title));
+    const body = age ? age.body : [];
+    for (let i = 0; i < body.length; i++) {
+      const m = body[i + 1] && body[i + 1].match(/^https:\/\/bonvoya\.nicomaru\.tokyo(\/week\/[^\s]+)$/);
+      if (/^(👶|🧒|🎒)/u.test(body[i]) && m) links.push({ label: body[i], href: m[1] });
+    }
+  } catch { /* 読めない号は、リンクなしで */ }
+  const m = latest.match(/(\d{4})-(\d{2})-(\d{2})/);
+  const wd = '日月火水木金土'[new Date(`${m[1]}-${m[2]}-${m[3]}T00:00:00Z`).getUTCDay()];
+  return `          <div class="latest">
+            <p>最新号 ${+m[2]}/${+m[3]}（${wd}）の年齢別ページ</p>
+${links.length ? `            <div class="ages">${links.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</div>\n` : ''}            <a class="back" href="/issues.html">これまでの号（バックナンバー）→</a>
+          </div>`;
 }
 
 const report = readFileSync(REPORT_PATH, 'utf8');
@@ -229,7 +223,7 @@ const SS = '<!-- ISSUE-SIDE:START', SE = '<!-- ISSUE-SIDE:END -->';
 const ssi = next.indexOf(SS), sei = next.indexOf(SE);
 if (ssi >= 0 && sei > ssi) {
   const sTagEnd = next.indexOf('-->', ssi) + 3;
-  next = next.slice(0, sTagEnd) + '\n' + sideHtml(REPORT_PATH, parsed) + '\n    ' + next.slice(sei);
+  next = next.slice(0, sTagEnd) + '\n' + sideHtml() + '\n    ' + next.slice(sei);
 }
 if (next === html) { console.log('NO_CHANGE'); process.exit(0); }
 writeFileSync(HTML_PATH, next);
