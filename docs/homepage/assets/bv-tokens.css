@@ -43,8 +43,7 @@ a { color: var(--sky-deep); }
 p { margin: 0; }
 .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.35rem; }
 .ghead { position: relative; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line); }
-.ghead::after { content: ""; position: absolute; right: max(1rem, calc(50% - 22rem)); top: .9rem; width: 44px; height: 61px; background: url("/assets/brand/logo-mark.svg") no-repeat center / contain; pointer-events: none; }
-.ghead-in { position: relative; max-width: 46rem; margin: 0 auto; padding: 1.1rem 4.6rem 1rem 1.35rem; }
+.ghead-in { position: relative; max-width: 46rem; margin: 0 auto; padding: 1.1rem 1.35rem 1rem; }
 .ghead .eyebrow { display: none; }
 .ghead h1 { margin-bottom: .3rem; }
 .ghead h1 { font-weight: 900; }
