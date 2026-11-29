@@ -499,7 +499,10 @@ if (internalLeaks.length) {
     const places = ((readJson('data/teirei.json') || {}).sections || []).reduce((n, x) => n + ((x.places || x.items || []).length), 0);
     const spots = (readJson('data/map-spots.json') || []).length;
     let readers = null;
-    try {
+    // 2026-11-29 オーナー: 読者の数は LINE の分析のスクショの数（data/readers.json）。無ければ協賛のご案内の数
+    const rj = readJson('data/readers.json');
+    if (rj && rj.count) { const [, m, dd] = String(rj.at || '').split('-').map(Number); readers = { n: String(rj.count), at: m ? `${m}月${dd}日` : '' }; }
+    if (!readers) try {
       const k = readFileSync('docs/homepage/kyosan/index.html', 'utf8');
       const v = k.match(/<div class="val">(\d+)<small>人<\/small><\/div>/);
       const at = k.match(/数字は(\d+月\d+日)時点/);
