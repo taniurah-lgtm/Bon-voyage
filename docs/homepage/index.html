@@ -63,7 +63,7 @@
   .who { font-family: var(--mincho); font-weight: 800; font-size: 1.02rem; line-height: 1.45; margin: .55rem 0 0; letter-spacing: .04em; color: #24323B; }
   .who span, .lede span { display: inline-block; }
   /* 背の低い画面（iPhone SE の Safari など）: 写真の下を少し切って、LINEのボタンを最初の画面に入れる */
-  @media (max-width: 899px) and (max-height: 620px) { .hero-photo { --crop: .36; } .hero h1 { font-size: clamp(1.22rem, 5.8vw, 1.9rem); } .pill { margin-bottom: .45rem; } .hero-copy { padding-top: .8rem; } }
+  @media (max-width: 899px) and (max-height: 620px) { .hero-photo { --crop: .3; } .who { font-size: .92rem; } .hero h1 { font-size: clamp(1.22rem, 5.8vw, 1.9rem); } .pill { margin-bottom: .45rem; } .hero-copy { padding-top: .8rem; } }
   .hero-act { padding-top: 1.1rem; }
   .lede { font-size: .98rem; font-weight: 700; color: var(--ink-soft); line-height: 1.65; margin: 0 0 1rem; }
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
@@ -86,7 +86,7 @@
   .sample { text-align: center; }
   .sample-h { font-family: var(--mincho); font-weight: 800; font-size: 1.02rem; margin: 0 0 .7rem; }
   .sample-h::before { content: "↓ "; color: var(--coral-ink); }
-  @media (min-width: 900px) { .sample-h::before { content: none; } }
+  .sample-h span { display: inline-block; }
   /* スマホの枠の中に、LINEのトーク画面（上のバー・青い背景・日付・アイコンと白い吹き出し・時刻・入力欄）。
      画面の高さは決めて、本文は枠の中でスクロールする（本物のスマホと同じ） */
   .phone { position: relative; width: min(100%, 22rem); margin: 0 auto; border-radius: 34px; padding: 9px; background: #23303A; box-shadow: 0 22px 44px -18px rgba(47,62,72,.45); text-align: left; }
@@ -168,7 +168,12 @@
   /* ── ⑦ くわしく（たたむ） ── */
   .more-info { padding-top: 0; }
   .more-info details { border-top: 1px solid var(--line); }
-  .more-info details:last-child { border-bottom: 1px solid var(--line); }
+  .more-info details:last-child, .more-info details:has(+ .faq-h) { border-bottom: 1px solid var(--line); }
+  .faq-h { font-family: var(--mincho); font-weight: 800; font-size: 1.15rem; margin: 2.2rem 0 .4rem; }
+  .more-info .faq summary { font-size: .95rem; gap: .8rem; }
+  .more-info .faq summary::before { content: "Q"; flex: none; font-family: var(--mincho); color: var(--coral-ink); margin-right: -.2rem; }
+  .more-info .faq summary { justify-content: flex-start; }
+  .more-info .faq summary::after { margin-left: auto; }
   .more-info summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer; list-style: none; font-family: var(--mincho); font-weight: 800; font-size: 1rem; }
   .more-info summary::-webkit-details-marker { display: none; }
   .more-info summary::after { content: "＋"; color: var(--coral-ink); font-weight: 700; }
@@ -309,7 +314,7 @@
         <div class="hero-copy in">
           <p class="pill"><b>毎週水曜 朝</b><span id="next-issue">LINEでお届け</span></p>
           <h1><span class="ph">家族の</span><span class="ph">大切な週末に、</span><br><span class="ph">すてきな旅を</span></h1>
-          <p class="who"><span>小平市と隣接市に住む</span><span>子育て家庭へ</span></p>
+          <p class="who"><span>小平市と、となりの市に住む</span><span>子育て家庭へ</span></p>
         </div>
         <img class="photo" src="/assets/hero-park-1200.webp" srcset="/assets/hero-park-800.webp 800w, /assets/hero-park-1200.webp 1200w, /assets/hero-park-1600.webp 1600w" sizes="(min-width: 1240px) 1240px, 100vw" alt="都立小金井公園の芝生と大きな木" width="1200" height="800" fetchpriority="high">
       </div>
@@ -355,7 +360,7 @@
     <!-- WEEKEND:END -->
 
   <section class="sample" id="sample" aria-labelledby="sample-h"><div class="in">
-        <h2 class="sample-h" id="sample-h">こんなふうに届きます</h2>
+        <h2 class="sample-h" id="sample-h"><span>このような通信が、</span><span>毎週水曜の朝に届きます</span></h2>
     <!-- ISSUE:START 自動で書き換わる。手で直さない -->
         <figure class="phone" aria-label="11/18（水）にLINEで届いた号">
           <div class="ph-screen">
@@ -372,10 +377,6 @@
           </div>
         </figure>
     <!-- ISSUE:END -->
-        <div class="after">
-          <p>こんな号が、毎週水曜の朝に届きます</p>
-          <a class="btn-line btn-sm" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" data-pos="見本のあと"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.75 6.36 2.75 10.5c0 3.7 3.3 6.8 7.78 7.4.3.06.71.2.81.46.09.24.06.6.03.85l-.13.79c-.04.24-.19.93.82.51 1.01-.42 5.45-3.21 7.44-5.5 1.37-1.5 2.02-3.03 2.02-4.51C21.25 6.36 17.1 3 12 3Z"/></svg><span>LINEで受け取る<small>（無料）</small></span></a>
-        </div>
       </div></section>
 
 
@@ -396,7 +397,6 @@
 
   <section class="join" id="tomodachi" aria-labelledby="join-h">
     <div class="in">
-      <img class="join-mk" src="/assets/brand/logo-mark.svg" alt="" width="54" height="75" loading="lazy">
       <h2 class="h2" id="join-h">次の水曜から、<br>LINEに届きます</h2>
       <a class="btn-line" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" data-pos="いちばん下">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.75 6.36 2.75 10.5c0 3.7 3.3 6.8 7.78 7.4.3.06.71.2.81.46.09.24.06.6.03.85l-.13.79c-.04.24-.19.93.82.51 1.01-.42 5.45-3.21 7.44-5.5 1.37-1.5 2.02-3.03 2.02-4.51C21.25 6.36 17.1 3 12 3Z"/></svg>
@@ -444,6 +444,40 @@
           LINEで受け取っている方は、トークに送っていただくのがいちばん早いです。</p>
           <p>発行：ぼんぼやーじゅ通信の会（小平市・花小金井）／小平市民活動支援センター あすぴあ 登録団体（第254号）</p>
         </div>
+      </details>
+
+      <h2 class="faq-h" id="faq">よくある質問</h2>
+      <details class="faq">
+        <summary>どこまでの催しを載せていますか？</summary>
+        <div class="body"><p>花小金井駅からだいたい30分で行ける範囲です。小平市を中心に、西東京・小金井・東久留米・国分寺・東村山など、となりの市の催しも載せています。立川・吉祥寺・所沢など、少し足をのばす先もときどき入ります。</p></div>
+      </details>
+      <details class="faq">
+        <summary>どんなものが載りますか？</summary>
+        <div class="body"><p>公園・児童館・図書館・科学館、季節のお祭り、申込のいる親子の講座、地域の小さな催し、子連れで入りやすいカフェなどです。赤ちゃん・未就学の子・小学生、それぞれに合うかの目安（◎○△）を付けています。</p></div>
+      </details>
+      <details class="faq">
+        <summary>情報は確かですか？</summary>
+        <div class="body"><p>市や施設の公式ページで、一件ずつ確かめています。まとめサイトからの転載はしません。主催の方がSNSだけで告知している催しは、主催の方の投稿で確かめています。分からないことは「要確認」と書きます。おでかけの前に、各公式サイトでもご確認ください。</p></div>
+      </details>
+      <details class="faq">
+        <summary>料金はかかりますか？</summary>
+        <div class="body"><p>かかりません。LINEの友だち追加だけで、毎週水曜の朝に届きます。お名前などの入力はいりません。</p></div>
+      </details>
+      <details class="faq">
+        <summary>やめたいときは？</summary>
+        <div class="body"><p>LINEで友だちを解除（ブロック）すれば、届かなくなります。いつでも解除できます。</p></div>
+      </details>
+      <details class="faq">
+        <summary>市外に住んでいても読めますか？</summary>
+        <div class="body"><p>読めます。小平市の外、となりの市の方にも読んでいただいています。</p></div>
+      </details>
+      <details class="faq">
+        <summary>載せてほしい催しがあります。</summary>
+        <div class="body"><p>チラシのPDFやページのURLを、メールかLINEのトークでお送りください。日程を確かめて、通信とカレンダーに載せます。掲載は無料です。</p></div>
+      </details>
+      <details class="faq">
+        <summary>だれが書いていますか？</summary>
+        <div class="body"><p>小平市で子育て中の親です。小平市民活動支援センター あすぴあの登録団体（第254号）として発行しています。</p></div>
       </details>
     </div>
   </section>
