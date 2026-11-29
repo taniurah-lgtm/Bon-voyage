@@ -36,6 +36,7 @@
  *   各ページは、台帳の年齢の目安（◎○）で自動で絞る。一推しをいちばん上に、あとは日付順（同じ日は◎を先に）。
  */
 import { navSub } from './lib/nav.mjs';
+import { INVITE_CSS, inviteCard, latestIssue } from './lib/line-invite.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { esc } from './lib/gate.mjs';
 
@@ -310,30 +311,20 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
 <script src="/assets/analytics.js" defer></script>
 <style>
   :root {
-    --w-bg:#FAF6F0; --w-card:#FFFFFF; --w-ink:#3B3530; --w-soft:#766B62; --w-faint:#A3978D; --w-line:#EEE5D9;
-    --w-accent:#C9755B; --w-accent-ink:#A5563E; --w-wash:#F8EAE2; --w-sage:#7E9A7A; --w-sage-wash:#EBF0E7; --w-shadow:0 1px 2px rgba(80,60,40,.04),0 6px 18px rgba(80,60,40,.06); --w-pr:#5E5148; --w-pr-on:#FFFFFF;
+    --w-bg:#FAF6F0; --w-card:#FFFFFF; --w-ink:#3B3530; --w-soft:#6E635A; --w-faint:#74695F; --w-line:#EEE5D9;
+    --w-accent:#C9755B; --w-accent-ink:#934A34; --w-on-accent:#FFFFFF; --w-wash:#F8EAE2; --w-sage:#7E9A7A; --w-sage-wash:#EBF0E7; --w-shadow:0 1px 2px rgba(80,60,40,.04),0 6px 18px rgba(80,60,40,.06); --w-pr:#5E5148; --w-pr-on:#FFFFFF;
     --w-en:"Jost","Helvetica Neue",Arial,sans-serif; --w-maru:"Zen Maru Gothic",var(--maru);
-  }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-    --w-bg:#1D1A18; --w-card:#272320; --w-ink:#F1EBE4; --w-soft:#C4B8AD; --w-faint:#90857B; --w-line:#3A342F;
-    --w-accent:#E39A7F; --w-accent-ink:#EDB29C; --w-wash:#3A2A24; --w-sage:#A2BC9E; --w-sage-wash:#2A3328; --w-shadow:0 1px 2px rgba(0,0,0,.3); --w-pr:#E6DCD2; --w-pr-on:#1D1A18;
-  } }
-  :root[data-theme="dark"] {
-    --w-bg:#1D1A18; --w-card:#272320; --w-ink:#F1EBE4; --w-soft:#C4B8AD; --w-faint:#90857B; --w-line:#3A342F;
-    --w-accent:#E39A7F; --w-accent-ink:#EDB29C; --w-wash:#3A2A24; --w-sage:#A2BC9E; --w-sage-wash:#2A3328; --w-shadow:0 1px 2px rgba(0,0,0,.3); --w-pr:#E6DCD2; --w-pr-on:#1D1A18;
   }
   body { background: var(--w-bg); color: var(--w-ink); }
   .hero { position: relative; overflow: hidden; padding: 1.5rem 0 1.1rem; }
-  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); z-index: 0; }
-  .hero::before { width: 13rem; height: 13rem; right: -3.5rem; top: -5rem; background: radial-gradient(circle, var(--w-wash) 0%, transparent 70%); }
-  .hero::after { width: 9rem; height: 9rem; left: -3rem; bottom: -4rem; background: radial-gradient(circle, var(--w-sage-wash) 0%, transparent 70%); }
+  /* 2026-11-29 色のぼかしの飾りは外した（テンプレートっぽい） */
   .hero .wrap { position: relative; z-index: 1; }
-  .kicker { font-family: var(--w-en); font-size: .68rem; letter-spacing: .22em; color: var(--w-accent-ink); margin: 0; }
+  .kicker { display: none; font-family: var(--w-en); font-size: .68rem; letter-spacing: .22em; color: var(--w-accent-ink); margin: 0; }
   .hero h1 { font-family: var(--w-maru); font-weight: 700; font-size: 1.55rem; letter-spacing: .04em; line-height: 1.35; margin: .25rem 0 .2rem; }
   .hero .issue { font-size: .76rem; color: var(--w-soft); }
   main { padding: 0 0 1.5rem; font-size: .84rem; }
   .tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: .25rem; padding: .3rem; margin: 0 0 1rem; background: color-mix(in srgb, var(--w-line) 70%, var(--w-bg)); border-radius: 999px; box-shadow: 0 0 0 .45rem var(--w-bg); }
-  .tabs a { flex: 1; text-align: center; font-family: var(--w-maru); font-weight: 700; font-size: .8rem; text-decoration: none; color: var(--w-soft); border-radius: 999px; padding: .5rem .2rem; min-height: 40px; display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s; }
+  .tabs a { flex: 1; text-align: center; font-family: var(--w-maru); font-weight: 700; font-size: .8rem; text-decoration: none; color: var(--w-soft); border-radius: 999px; padding: .5rem .2rem; min-height: 44px; display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s; }
   .tabs a[aria-selected="true"] { background: var(--w-card); color: var(--w-accent-ink); box-shadow: var(--w-shadow); }
   .sec { display: flex; align-items: baseline; gap: .6rem; margin: 1.3rem 0 .6rem; }
   .sec .kicker { flex: none; }
@@ -342,7 +333,7 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .card { background: var(--w-card); border-radius: 18px; padding: .8rem .85rem .75rem; margin-bottom: .6rem; box-shadow: var(--w-shadow); }
   .card.pick { background: linear-gradient(160deg, var(--w-wash), var(--w-card) 60%); outline: 1px solid color-mix(in srgb, var(--w-accent) 35%, transparent); }
   .ribbon { display: flex; align-items: center; gap: .5rem; font-family: var(--w-maru); font-weight: 700; font-size: .74rem; color: var(--w-accent-ink); margin: 0 0 .4rem; }
-  .ribbon span { font-family: var(--w-en); font-weight: 500; font-size: .62rem; letter-spacing: .18em; color: #fff; background: var(--w-accent); border-radius: 999px; padding: .12rem .55rem; }
+  .ribbon span { font-family: var(--w-en); font-weight: 500; font-size: .62rem; letter-spacing: .18em; color: var(--w-on-accent); background: var(--w-accent-ink); border-radius: 999px; padding: .12rem .55rem; }
   /* 協賛（紹介型）の「PR」。周りの文字より小さくしない・薄くしない・頭に置く（消費者庁 運用基準 第3-1(2)オ〜キ） */
   .ribbon.pr { color: var(--w-ink); }
   .ribbon.pr span { font-family: var(--w-maru); font-weight: 700; font-size: .74rem; letter-spacing: .1em; color: var(--w-pr-on); background: var(--w-pr); padding: .08rem .6rem; }
@@ -359,17 +350,17 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .note { font-size: .73rem; line-height: 1.65; margin: .45rem 0 0; padding: .4rem .6rem; background: color-mix(in srgb, var(--w-sage-wash) 70%, transparent); border-radius: 12px; }
   .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .3rem; margin-top: .5rem; }
   .ages { display: flex; flex-wrap: nowrap; gap: .18rem; min-width: 0; }
-  .age { font-size: .62rem; color: var(--w-soft); border-radius: 999px; padding: .05rem .3rem; white-space: nowrap; border: 1px solid var(--w-line); }
+  .age { font-size: .7rem; color: var(--w-soft); border-radius: 999px; padding: .05rem .3rem; white-space: nowrap; border: 1px solid var(--w-line); }
   .age b { font-weight: 700; margin-left: .08rem; }
   .age.m-best { background: var(--w-wash); border-color: transparent; color: var(--w-accent-ink); }
   .age.m-ok { background: var(--w-sage-wash); border-color: transparent; color: color-mix(in srgb, var(--w-sage) 70%, var(--w-ink)); }
   .age.m-no { opacity: .55; }
   .acts { display: flex; gap: .2rem; flex: none; margin-left: auto; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .15rem; min-height: 32px; padding: 0 .5rem; border-radius: 999px; font-family: var(--w-maru); font-weight: 700; font-size: .66rem; text-decoration: none; white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .15rem; min-height: 44px; padding: 0 .75rem; border-radius: 999px; font-family: var(--w-maru); font-weight: 700; font-size: .76rem; text-decoration: none; white-space: nowrap; }
   .btn svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .btn.ghost { color: var(--w-ink); border: 1px solid var(--w-line); background: transparent; }
-  .btn.solid { color: #fff; background: var(--w-accent); }
-  button.btn { cursor: pointer; font-size: .66rem; line-height: 1; color: inherit; }
+  .btn.solid { color: var(--w-on-accent); background: var(--w-accent-ink); }
+  button.btn { cursor: pointer; font-size: .76rem; line-height: 1; color: inherit; }
   button.btn.ghost { color: var(--w-ink); }
   /* カレンダーの選択肢（2026-10-08: iPhone の LINE の中で .ics が開かず「押しても反応しない」と言われた） */
   .calmenu { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; padding: .55rem; border-radius: 14px; background: var(--w-bg); }
@@ -378,7 +369,7 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .cm-hint { font-size: .68rem; line-height: 1.6; color: var(--w-soft); margin: .1rem .2rem 0; }
   .cm-hint textarea { width: 100%; box-sizing: border-box; margin-top: .3rem; font-size: .72rem; }
   /* 2026-10-10 オーナー: 余白を詰めて、縦に伸ばさない（1件1行のピル。2件なら横に並ぶ） */
-  .more-cafes > summary { cursor: pointer; list-style: none; text-align: center; font-family: var(--w-maru); font-weight: 700; font-size: .82rem; color: var(--w-ink); border: 1px solid var(--w-line); border-radius: 999px; padding: .55rem 1rem; margin: .2rem 0 .8rem; background: #fff; }
+  .more-cafes > summary { cursor: pointer; list-style: none; text-align: center; font-family: var(--w-maru); font-weight: 700; font-size: .82rem; color: var(--w-ink); border: 1px solid var(--w-line); border-radius: 999px; padding: .55rem 1rem; margin: .2rem 0 .8rem; background: var(--w-card); min-height: 44px; }
   .more-cafes > summary::-webkit-details-marker { display: none; }
   .more-cafes[open] > summary { display: none; }
   .kidlist { margin: .45rem 0 0; padding-left: 1.15rem; font-size: .8rem; line-height: 1.75; color: var(--w-ink); }
@@ -386,13 +377,13 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .photos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .35rem; margin: .5rem 0 0; }
   .photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .5rem; }
   .insta { display: flex; flex-wrap: wrap; gap: .25rem; margin: .4rem 0 0; }
-  .insta a { display: inline-flex; align-items: center; gap: .35rem; max-width: 100%; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--w-line); background: var(--w-card); color: var(--w-ink); text-decoration: none; line-height: 1.4; }
+  .insta a { display: inline-flex; align-items: center; gap: .35rem; max-width: 100%; min-height: 44px; padding: .2rem .7rem; border-radius: 999px; border: 1px solid var(--w-line); background: var(--w-card); color: var(--w-ink); text-decoration: none; line-height: 1.4; }
   .insta .ig { font-family: var(--w-maru); font-weight: 700; font-size: .68rem; color: var(--w-accent-ink); white-space: nowrap; }
   .insta small { font-size: .6rem; color: var(--w-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .picnic { font-size: .72rem; line-height: 1.65; margin: .45rem 0 0; padding: .4rem .6rem; border-radius: 12px; border: 1px dashed var(--w-line); }
   .picnic a { color: var(--w-accent-ink); font-weight: 700; }
   .picnic small { display: block; font-size: .64rem; color: var(--w-faint); }
-  .fine { font-size: .64rem; color: var(--w-faint); margin: .35rem 0 0; }
+  .fine { font-size: .7rem; color: var(--w-soft); margin: .35rem 0 0; }
   .empty { color: var(--w-faint); font-size: .8rem; text-align: center; padding: 1.2rem 0; }
   .sponsors { margin-top: 1.8rem; }
   .sp-lead { font-size: .74rem; color: var(--w-soft); margin: .2rem 0 .6rem; }
@@ -412,13 +403,14 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .stamp { font-size: .7rem; color: var(--w-faint); margin-top: 1.4rem; line-height: 1.8; text-align: center; }
   .back { font-size: .8rem; }
 </style>
+<style>${INVITE_CSS}</style>
 </head>
 <body>
 <nav class="bvnav" aria-label="サイト内">
   <div class="bvnav-in">
     <a class="bvnav-brand" href="/">ぼんぼやーじゅ通信</a>
     <div class="bvnav-links">
-      <a href="/issues.html">バックナンバー</a>
+      <a class="bvnav-cta" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" data-pos="ナビ">LINE<span class="bv-lg">で受け取る</span></a>
     </div>
   </div>
 ${navSub('')}
@@ -432,6 +424,7 @@ ${navSub('')}
 </header>
 <main class="wrap">
 ${body}
+${inviteCard({ head: '毎週水曜の朝、LINEに届きます', body: '週末のおでかけを、年齢別に。申込の締切も。無料です。', pos: 'ページの下', issue: null })}
   <p class="stamp">日程・料金は変わることがあります。おでかけの前に、各公式サイトでご確認ください。<br>
     市や施設、主催者の公式の告知で一件ずつ確かめています。</p>
   <a class="back" href="/">← ぼんぼやーじゅ通信のトップへ</a>
@@ -622,7 +615,7 @@ for (const f of files) {
   (function () {
     var tabs = document.querySelectorAll('.tabs a'), panels = document.querySelectorAll('.panel');
     // サイト上部のメニューも画面に貼りつくので、タブはその下に止める（重なるとタブが隠れる）
-    var bar = document.querySelector('.tabs'), nav = document.querySelector('.bvnav');
+    var bar = document.querySelector('.tabs'), nav = document.querySelector('.bvnav-in');
     function stick() { if (bar) bar.style.top = (nav ? nav.offsetHeight : 0) + 'px'; }
     stick(); window.addEventListener('resize', stick);
     function show(k) {

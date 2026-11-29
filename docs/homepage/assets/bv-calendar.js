@@ -420,7 +420,7 @@
   var AGE_ORDER = ['baby', 'pre', 'elem'];
   // 種類の絞り込み（2026-10-05 追加）。1つだけ選ぶ。種類は公開データの cat（作るときに名前と場所から振る）
   // ボタンは短く（カレンダーの表を画面の下へ押し出さない）。中身: お祭り・マルシェ／公民館・図書館・児童館／科学館・動物園・公園／講座・体験
-  var CAT_LABEL = { fest: '🎪 お祭り・マルシェ', public: '🏛 公民館・児童館', spot: '🔬 科学館・公園', 'class': '✂️ 講座・体験' };
+  var CAT_LABEL = { fest: 'お祭り・マルシェ', public: '公民館・児童館', spot: '科学館・公園', 'class': '講座・体験' };
   var CAT_ORDER = ['fest', 'public', 'spot', 'class'];
 
   // その年齢の評価を取り出す。古い書式（総合評価だけ）は3つとも同じ扱いにする。
@@ -559,6 +559,9 @@
       ? today
       // allDates には過去の日も入る。最初に選ぶのは今日以降にする。
       : (nextWeekendWithEvents() || allDates.filter(function (d) { return d >= today; })[0] || allDates[0] || null);
+    // 2026-11-29 トップの「今週末」から、その日を開いて来られるように（#2026-11-29）
+    var hashDay = (location.hash || '').match(/^#(\d{4}-\d{2}-\d{2})$/);
+    if (hashDay && viewByDate[hashDay[1]] && viewByDate[hashDay[1]].length) selected = hashDay[1];
     if (selected && selected.slice(0, 7) !== view && months.indexOf(selected.slice(0, 7)) >= 0) {
       view = selected.slice(0, 7);
     }
@@ -660,6 +663,7 @@
     syncAgeUI();
     renderDeadlines();
     render();
+    if (hashDay && selected === hashDay[1]) setTimeout(function () { $day.scrollIntoView({ block: 'start' }); }, 0);
 
     root.addEventListener('click', function (e) {
       var nav = e.target.closest('.bvc-nav');

@@ -11,6 +11,7 @@
  *   検索から入ってくる入口としても効くので、noindex にはしない。
  */
 import { navSub } from './lib/nav.mjs';
+import { INVITE_CSS, inviteCard, latestIssue } from './lib/line-invite.mjs';
 import { writeFileSync } from 'node:fs';
 import { esc } from './lib/gate.mjs';
 import { readIssues, issuesHTML } from './lib/issues.mjs';
@@ -45,12 +46,16 @@ const page = `<!doctype html>
   .issue > summary::before { content: "＋ "; }
   .issue[open] > summary::before { content: "− "; }
   .issue-fix { background: var(--marigold-wash); border: 1px solid var(--marigold); border-radius: 10px; padding: .6rem .8rem; margin: 0 0 .8rem; font-size: .85rem; line-height: 1.8; white-space: normal; }
+  .issue > summary { flex-wrap: wrap; gap: .1rem .7rem; }
+  .issue-d { flex: none; }
+  .issue-t { flex: 1 1 12rem; min-width: 0; word-break: auto-phrase; font-family: var(--body); font-weight: 700; font-size: .86rem; color: var(--ink); line-height: 1.5; }
   .issue-hasfix { margin-left: .5rem; font-weight: 700; font-size: .7rem; color: var(--marigold-ink); background: var(--marigold-wash); border-radius: 999px; padding: .05rem .5rem; }
   .issue-body { margin: 0; padding: 0 1.05rem 1.05rem; font-size: .9rem; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-soft); }
   .nav-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.8rem 0 0; }
   .nav-pills a { font-family: var(--maru); font-weight: 700; font-size: .84rem; text-decoration: none; color: var(--sky-deep); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: .4rem .9rem; }
   .stamp { font-size: .8rem; color: var(--ink-faint); margin-top: 2rem; }
 </style>
+<style>${INVITE_CSS}</style>
 </head>
 <body>
 <nav class="bvnav" aria-label="サイト内">
@@ -67,14 +72,11 @@ ${navSub('')}
   <div class="ghead-in">
     <div class="eyebrow">Bon Voyage,</div>
     <h1>バックナンバー</h1>
-    <p class="sub">これまでにお届けした号を、そのまま読めます。</p>
+    <p class="sub"><span>全${issues.length}号。</span><span>お届けした日のまま</span><span>（訂正は📝）。</span></p>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="lead">毎週水曜の朝にお届けしている「ぼんぼやーじゅ通信」の過去号です（全${issues.length}号）。
-    号は<b>お届けした日のまま</b>置いています。あとから取り下げた記載には、上に📝で訂正を添えました。<br>
-    日程・料金は変わることがあります。おでかけの前に各公式でご確認ください。</p>
 
 ${issuesHTML(issues) || '  <p class="lead">まだ号がありません。</p>'}
 
@@ -88,6 +90,7 @@ ${issuesHTML(issues) || '  <p class="lead">まだ号がありません。</p>'}
   </div>
 
   <a class="back" href="/">← ぼんぼやーじゅ通信のトップへ</a>
+  ${inviteCard({ head: '毎週水曜の朝、LINEに届きます', body: '週末のおでかけを、年齢別に。申込の締切も。無料です。', pos: 'ページの下', issue: latestIssue() })}
 </main>
 
 <footer>

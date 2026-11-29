@@ -70,7 +70,11 @@ export function readIssues(dir = DIR) {
       const fixes = CORRECTIONS.filter(([re]) => re.test(body)).map(([, note]) =>
         `<p class="issue-fix">📝 ${note.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`
       );
-      return { file: f, y, m, d, wd, linked, fixes };
+      // 2026-11-29 一覧に、その号の一推しの題（■今週の一推し の次の行）を出す
+      const pl = body.split('\n').map((l) => l.trim());
+      const pi = pl.findIndex((l) => /^■.*(一推し|おすすめ)/.test(l) && !/室内|雨/.test(l));
+      const pick = pi >= 0 ? (pl.slice(pi + 1).find((l) => l && !/^■/.test(l)) || '').replace(/^\p{Extended_Pictographic}️?\s*/u, '').slice(0, 40) : '';
+      return { file: f, y, m, d, wd, linked, fixes, pick };
     });
 }
 
@@ -78,7 +82,7 @@ export function readIssues(dir = DIR) {
 export function issuesHTML(issues) {
   return issues
     .map((i) => `  <details class="issue">
-    <summary>${i.y}年${i.m}月${i.d}日(${i.wd})号${i.fixes.length ? '<span class="issue-hasfix">訂正あり</span>' : ''}</summary>
+    <summary><span class="issue-d">${i.m}/${i.d}(${i.wd})号</span>${i.pick ? `<span class="issue-t">${esc(i.pick)}</span>` : ''}${i.fixes.length ? '<span class="issue-hasfix">訂正あり</span>' : ''}</summary>
     <div class="issue-body">${i.fixes.join('')}${i.linked}</div>
   </details>`)
     .join('\n');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="jOPlocj64z-dohPsZFjtJesskuHvNswYnlnk7DHIYNM" />
 <title>ぼんぼやーじゅ通信｜小平の週末おでかけ便</title>
 <meta name="description" content="小平市の、赤ちゃん・未就学児・小学生のいるご家庭へ。小金井公園や多摩六都科学館など、となりの市も含めた週末のおでかけ情報（公園・児童館・図書館・科学館・季節のお祭り・申込のいる講座）を毎週水曜に無料でお届けする「ぼんぼやーじゅ通信」。">
@@ -15,420 +15,197 @@
 <meta property="og:image" content="https://bonvoya.nicomaru.tokyo/assets/hero-park.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&amp;text=%2F0123456789%3AEILN%E3%80%81%E3%80%9C%E3%81%82%E3%81%84%E3%81%86%E3%81%8A%E3%81%8B%E3%81%8C%E3%81%8D%E3%81%8F%E3%81%91%E3%81%93%E3%81%94%E3%81%95%E3%81%97%E3%81%99%E3%81%9B%E3%81%9F%E3%81%A0%E3%81%A3%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%A9%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%B5%E3%81%BE%E3%82%82%E3%82%88%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%8F%E3%82%92%E3%82%93%E3%82%A7%E3%82%AB%E3%82%AF%E3%83%80%E3%83%83%E3%83%8A%E3%83%90%E3%83%95%E3%83%97%E3%83%9E%E3%83%AC%E3%83%B3%E3%83%BB%E3%83%BC%E4%B8%80%E4%BB%8A%E4%BF%A1%E5%85%90%E5%88%86%E5%88%A9%E5%8F%B7%E5%90%88%E5%95%8F%E5%9B%9E%E5%9B%B3%E5%9C%8F%E5%9C%92%E5%9C%9F%E5%A0%B1%E5%AD%90%E5%AF%84%E5%B0%8F%E5%B1%8A%E5%B9%B3%E5%B9%BC%E6%83%85%E6%8E%A8%E6%96%B0%E6%97%A5%E6%9B%9C%E6%9B%B8%E6%9C%80%E6%9C%88%E6%9C%9D%E6%9C%A8%E6%9C%AB%E6%AC%A1%E6%AF%8E%E6%B0%B4%E7%81%AB%E7%94%A8%E7%A8%9A%E7%AB%A5%E8%A1%8C%E8%A6%8B%E9%80%9A%E9%80%A3%E9%80%B1%E9%87%91%E9%A4%A8%EF%BC%88%EF%BC%89%EF%BC%9F&amp;display=swap">
+<link rel="stylesheet" href="/assets/bv-tokens.css">
+<link rel="stylesheet" href="/assets/bv-nav.css">
 <style>
-  :root {
-    --ground: #FBFAF5;
-    --surface: #FFFFFF;
-    --surface-2: #F5F2EA;
-    --ink: #34434C;
-    --ink-soft: #63727B;
-    --ink-faint: #97A2AA;
-    --sky: #4FA3C4;
-    --sky-deep: #2C7C9E;
-    --sky-wash: #E9F4F7;
-    --marigold: #EBA24A;
-    --marigold-wash: #FBEEDA;
-    --blush: #EB8E86;
-    --blush-wash: #FBEBE7;
-    --leaf: #74AE71;
-    /* 明るい地（sky-deep・leaf・marigold）に乗せる文字の色。
-       定義を忘れると var(--on-sky) が継承色になり、ダークで 1.78:1 まで落ちる。 */
-    --on-sky: #FFFFFF;
-    /* マリーゴールドの上／マリーゴールド色の文字に使う濃い側。
-       定義せずに var(--marigold-ink) と書いていたため、宣言ごと無効になっていた。 */
-    --marigold-ink: #8A5A12;
-    /* leaf/marigold のような明るい地に乗せる文字。両モードで濃いままにする
-       （--on-sky はライトで白になるので、明るい地には使えない） */
-    --on-bright: #123018;
-    /* ◎の強調。地の明暗で反転させる（生値だとどちらかが必ず落ちる） */
-    --leaf-ink: #2F6B34;
-    /* 生地（--ground）の上のリンク。--sky-deep だと 4.48 で 4.5 に届かない */
-    --link-ink: #226881;
-    --line: #ECE7DB;
-    --line-strong: #DCD5C6;
-    --line-green: #06C755;
-    --shadow: 0 2px 6px rgba(52,67,76,.04), 0 14px 40px rgba(52,67,76,.06);
-    --shadow-soft: 0 2px 20px rgba(52,67,76,.05);
-    --radius: 22px;
-    --radius-sm: 16px;
-    --maru: "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN W4", "Yu Gothic", "游ゴシック", "Noto Sans JP", "Segoe UI", sans-serif;
-    --body: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "游ゴシック", "Noto Sans JP", "Segoe UI", Meiryo, sans-serif;
-    --script: Georgia, "Times New Roman", "Hiragino Mincho ProN", serif;
-    --measure: 40rem;
-    --hero-photo: url("assets/hero-park.jpg");
-    --hero-scrim-1: rgba(251,250,245,.96);
-    --hero-scrim-2: rgba(251,250,245,.82);
-    --hero-scrim-3: rgba(251,250,245,.20);
+  /* 2026-11-29 作り直し: 言葉を減らし、見ればわかる形に。最初の画面は空の写真に題（小平と となりの市の家庭へ）。白地のみ */
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  main { overflow-x: clip; }
+  body { line-height: 1.7; }
+  img { max-width: 100%; height: auto; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .in { max-width: 1040px; margin: 0 auto; padding: 0 1.15rem; }
+  section { padding: 2.6rem 0; }
+  .h2 { font-family: var(--mincho); font-weight: 800; font-size: clamp(1.3rem, 5vw, 1.7rem); line-height: 1.35; margin: 0 0 1rem; letter-spacing: .02em; }
+  .h2 small { display: block; font-family: var(--body); font-weight: 700; font-size: .78rem; letter-spacing: .12em; color: var(--coral-ink); margin-bottom: .2rem; }
+
+  /* LINEのボタン（どこでも同じ形） */
+  .btn-line { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 60px; padding: .7rem 1.8rem; border-radius: 999px;
+    background: #00853A; color: #fff; font-weight: 900; font-size: 1.12rem; text-decoration: none; letter-spacing: .02em;
+    box-shadow: 0 10px 24px -8px rgba(6,199,85,.55), inset 0 -3px 0 rgba(0,0,0,.12); transition: transform .12s ease; }
+  .btn-line:active { transform: translateY(1px); }
+  .btn-line svg { width: 1.5em; height: 1.5em; flex: none; }
+  .btn-line > span { white-space: nowrap; }
+  @media (max-width: 374px) { .btn-line { font-size: 1.02rem; padding-left: 1.1rem; padding-right: 1.1rem; } }
+  .btn-line small { font-size: .8em; font-weight: 800; opacity: .95; }
+  @media (hover: hover) { .btn-line:hover { background: #00722F; } }
+  .btn-line.btn-sm { min-height: 52px; font-size: 1rem; padding: .5rem 1.4rem; }
+  .after { margin-top: 1rem; text-align: center; }
+  .after p { font-family: var(--mincho); font-weight: 800; font-size: 1rem; margin: 0 0 .55rem; }
+
+  /* ── ① 最初の画面（2026-11-29 3度目: 小平市私立幼稚園協会のトップのように、写真を大きく敷いて空に見出し。
+         写真は都立小金井公園（オーナーの写真・差し替えない）。見出しは、となりの市の人にも向けて ── */
+  .top { background: var(--ground); padding: 0 0 2rem; }
+  /* 空を上へ広げる: 写真のいちばん上の空の色（#9CDCFF）を敷き、その空に見出し。
+     写真は、木の頭が見出しのすぐ下（--G）に来るように置く（木の頭は写真の上から24%）。--S は写真の縦の大きさ、--crop は木の頭から下をどこまで見せるか */
+  .hero-photo { --S: min(66.667vw, 826px); --G: 28px; --crop: .68; position: relative; display: flex; flex-direction: column; margin: 0 auto; max-width: 1240px; border-radius: 0 0 40px 40px; overflow: hidden; background: #9CDCFF; }
+  .hero-copy { position: relative; z-index: 1; width: 100%; box-sizing: border-box; padding-top: 1rem; }
+  .hero-photo .photo { display: block; width: 100%; height: calc(var(--S) * var(--crop) + var(--G)); margin-top: calc(18px - var(--G)); object-fit: cover; object-position: 50% calc(var(--G) - var(--S) * .24);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--G)); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--G)); }
+  .pill { display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 .6rem; padding: .25rem .8rem .25rem .3rem; border-radius: 999px; background: rgba(255,255,255,.92); font-size: .78rem; font-weight: 700; color: var(--ink-soft); }
+  .pill b { color: #fff; background: var(--coral-ink); border-radius: 999px; padding: .15rem .65rem; font-size: .74rem; }
+  .hero h1 { font-family: var(--mincho); font-weight: 800; font-size: clamp(1.35rem, 6.2vw, 2.4rem); line-height: 1.45; letter-spacing: .04em; margin: 0; color: #24323B; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
+  .hero h1 .ph { display: inline-block; }
+  .who { font-family: var(--mincho); font-weight: 800; font-size: 1.02rem; line-height: 1.45; margin: .55rem 0 0; letter-spacing: .04em; color: #24323B; }
+  .who span, .lede span { display: inline-block; }
+  /* 背の低い画面（iPhone SE の Safari など）: 写真の下を少し切って、LINEのボタンを最初の画面に入れる */
+  @media (max-width: 899px) and (max-height: 620px) { .hero-photo { --crop: .36; } .hero h1 { font-size: clamp(1.22rem, 5.8vw, 1.9rem); } .pill { margin-bottom: .45rem; } .hero-copy { padding-top: .8rem; } }
+  .hero-act { padding-top: 1.1rem; }
+  .lede { font-size: .98rem; font-weight: 700; color: var(--ink-soft); line-height: 1.65; margin: 0 0 1rem; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
+  .cta .btn-line { flex: 1 1 15rem; max-width: 22rem; }
+  .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.2rem; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font-weight: 800; font-size: .92rem; text-decoration: none; }
+  .note { font-size: .8rem; color: var(--ink-soft); margin: .7rem 0 0; line-height: 1.7; }
+  .note .org { font-size: .74rem; white-space: normal; }
+  .wish { margin: .55rem 0 0; font-family: var(--mincho); font-weight: 700; font-size: .9rem; line-height: 1.7; letter-spacing: .03em; color: var(--ink); }
+  .wish span { display: inline-block; }
+  .note .org span { white-space: nowrap; }
+  .stats { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 1.2rem 0 0; padding: 1rem 0 0; border-top: 1px dashed var(--line-strong); max-width: 34rem; }
+  .stats li { padding: 0 .5rem; border-left: 1px solid var(--line); }
+  .stats li:first-child { border-left: 0; padding-left: 0; }
+  .stats b { display: block; font-family: var(--mincho); font-weight: 800; font-size: 1.12rem; line-height: 1.3; white-space: nowrap; }
+  .stats span { display: block; font-size: .72rem; color: var(--ink-soft); line-height: 1.5; }
+  @media (max-width: 380px) { .stats b { font-size: 1rem; } .stats li { padding: 0 .35rem; } }
+  .hero-cal { display: contents; }
+
+  /* ── ② 届く号の見本（LINEのトーク画面ふう） ── */
+  .sample { text-align: center; }
+  .sample-h { font-family: var(--mincho); font-weight: 800; font-size: 1.02rem; margin: 0 0 .7rem; }
+  .sample-h::before { content: "↓ "; color: var(--coral-ink); }
+  @media (min-width: 900px) { .sample-h::before { content: none; } }
+  /* スマホの枠の中に、LINEのトーク画面（上のバー・青い背景・日付・アイコンと白い吹き出し・時刻・入力欄）。
+     画面の高さは決めて、本文は枠の中でスクロールする（本物のスマホと同じ） */
+  .phone { position: relative; width: min(100%, 22rem); margin: 0 auto; border-radius: 34px; padding: 9px; background: #23303A; box-shadow: 0 22px 44px -18px rgba(47,62,72,.45); text-align: left; }
+  .ph-screen { border-radius: 26px; overflow: hidden; background: #8CABD8; display: flex; flex-direction: column; height: min(37rem, 76vh); }
+  .ln-top { flex: none; display: flex; align-items: center; gap: .55rem; padding: .85rem .8rem .7rem; background: #fff; color: #111; font-family: var(--body); }
+  .ln-top b { flex: 1 1 auto; font-size: .95rem; font-weight: 700; letter-spacing: .01em; }
+  .ln-i { display: inline-flex; width: 22px; height: 22px; color: #111; flex: none; }
+  .ln-i svg { width: 100%; height: 100%; }
+  .ln-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: .8rem .6rem 1.2rem; }
+  .ln-day { text-align: center; margin: 0 0 .8rem; }
+  .ln-day span { display: inline-block; font-size: .68rem; font-weight: 700; color: #fff; background: rgba(0,0,0,.22); border-radius: 999px; padding: .12rem .65rem; }
+  .ln-msg { display: flex; align-items: flex-start; gap: .4rem; }
+  .ph-av { width: 36px; height: 36px; border-radius: 50%; background: #FBFAF5 url("/assets/brand/logo-mark.svg") 52% 50%/62% no-repeat; flex: none; }
+  .ln-bubble { position: relative; background: #fff; color: #111; border-radius: 17px; padding: .65rem .75rem; font-family: var(--body); font-size: .8rem; line-height: 1.55; min-width: 0; flex: 0 1 auto; overflow-wrap: anywhere; }
+  .ln-bubble::before { content: ""; position: absolute; left: -6px; top: 12px; border: 6px solid transparent; border-right: 8px solid #fff; border-left: 0; }
+  .ln-bubble a { color: #1F6BC7; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+  .ln-time { flex: none; align-self: flex-end; font-size: .62rem; color: #fff; text-shadow: 0 0 2px rgba(0,0,0,.15); }
+  .ln-input { flex: none; display: flex; align-items: center; gap: .55rem; padding: .55rem .8rem .7rem; background: #fff; }
+  .ln-input .ln-i { color: #555; }
+  .ln-field { flex: 1 1 auto; background: #F1F2F4; border-radius: 999px; padding: .38rem .8rem; font-size: .8rem; color: #9AA0A6; }
+  .sample-note { font-size: .82rem; color: var(--ink-soft); margin: .8rem 0 0; }
+  .sample-note a { color: var(--link-ink); font-weight: 800; }
+
+  /* ── ③ 今週末（日ごとの見出し・左に時間・押すとカレンダーのその日） ── */
+  .wk { background: var(--surface-2); }
+  .wk-f { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .4rem; }
+  .wk-f button { min-height: 44px; min-width: 52px; padding: 0 .75rem; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 800 .9rem var(--body); cursor: pointer; }
+  .wk-f button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+  .wk-none { font-size: .85rem; color: var(--ink-soft); margin: .8rem 0 0; }
+  .wk-key span, .note span { white-space: nowrap; }
+  .wk-day { font-family: var(--mincho); font-weight: 800; font-size: 1.05rem; margin: 1rem 0 .5rem; color: var(--ink); }
+  .wk-day small { font-size: .82em; color: var(--ink-soft); }
+  .wk-day.sun small { color: var(--coral-ink); }
+  .wk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .wk-list a { display: grid; grid-template-columns: 3.3rem 1fr; gap: .7rem; align-items: center; min-height: 64px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .65rem .8rem; color: var(--ink); text-decoration: none; }
+  .wk-list a::after { content: none; }
+  .wk-tm { font-family: var(--mincho); font-weight: 800; font-size: 1rem; text-align: center; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wk-tm small { font-family: var(--body); font-size: .74rem; color: var(--ink-soft); }
+  .wk-t { min-width: 0; }
+  .wk-t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 800; font-size: .95rem; line-height: 1.45; }
+  .wk-t small { display: block; font-size: .78rem; color: var(--ink-soft); line-height: 1.5; margin-top: .1rem; }
+  .wk-fit { display: inline-block; margin-top: .3rem; font-size: .76rem; font-weight: 800; color: #2E5F2A; background: var(--leaf-wash); border-radius: 999px; padding: .05rem .55rem; }
+  .wk-key { font-size: .74rem; color: var(--ink-soft); margin: .7rem 0 0; }
+  @media (hover: hover) { .wk-list a:hover { border-color: var(--line-strong); } }
+  .more { display: inline-flex; align-items: center; min-height: 48px; margin-top: .9rem; padding: 0 1.2rem; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--ink); font-weight: 800; font-size: .92rem; text-decoration: none; }
+  .more::after { content: "→"; margin-left: .5rem; color: var(--coral-ink); }
+
+  /* ── ④ いつでも見られるページ ── */
+  .tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .tool { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; min-height: 92px; padding: .9rem .9rem .85rem; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); box-shadow: var(--shadow-soft); }
+  .tool i { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 12px; font-style: normal; }
+  .tool i svg { width: 23px; height: 23px; }
+  .tool b { font-family: var(--mincho); font-weight: 800; font-size: .95rem; line-height: 1.35; white-space: nowrap; letter-spacing: 0; }
+  .tool span { font-size: .78rem; color: var(--ink-soft); line-height: 1.45; }
+  .tool.big { flex-direction: column; align-items: flex-start; gap: .4rem; min-height: 124px; }
+  .tool.big i { width: 48px; height: 48px; }
+  .tool.big b { font-size: 1.08rem; }
+  .c-blue { background: var(--blue-wash); color: #2D6D88; } .c-leaf { background: var(--leaf-wash); color: #3E7A45; } .c-sun { background: var(--sun-wash); color: #8A5A12; }
+  .c-pink { background: var(--pink-wash); color: #A2405C; } .c-coral { background: var(--coral-wash); color: var(--coral-ink); } .c-lav { background: #ECE9F7; color: #5B4FA0; }
+  @media (hover: hover) { .tool:hover { border-color: var(--line-strong); transform: translateY(-1px); } }
+
+  /* ── ⑤ 安心のしるし ── */
+  .trust { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .trust-s { padding: 1.6rem 0 2rem; }
+  .trust li { display: flex; align-items: center; gap: .7rem; font-size: .9rem; font-weight: 700; line-height: 1.5; }
+  .trust i { flex: none; width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 1.05rem; }
+
+  /* ── ⑥ いちばん下: もう一度 ── */
+  .join { text-align: center; background: var(--surface-2); }
+  .join-mk { display: block; width: 54px; height: auto; margin: 0 auto .6rem; transform: rotate(8deg); }
+  .ease-b { font-size: .8rem; color: var(--ink-soft); margin: .6rem 0 0; }
+  .ease-b span { white-space: nowrap; }
+  .join .btn-line { width: min(100%, 22rem); }
+  .qr { display: none; }
+  .share-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; margin-top: 1rem; padding: 0 1.2rem; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 800 .9rem var(--body); cursor: pointer; }
+  .share-btn .ic { width: 1.1em; height: 1.1em; }
+  .share-note { font-size: .8rem; color: var(--ink-soft); margin: .5rem 0 0; }
+
+  /* ── ⑦ くわしく（たたむ） ── */
+  .more-info { padding-top: 0; }
+  .more-info details { border-top: 1px solid var(--line); }
+  .more-info details:last-child { border-bottom: 1px solid var(--line); }
+  .more-info summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer; list-style: none; font-family: var(--mincho); font-weight: 800; font-size: 1rem; }
+  .more-info summary::-webkit-details-marker { display: none; }
+  .more-info summary::after { content: "＋"; color: var(--coral-ink); font-weight: 700; }
+  .more-info details[open] summary::after { content: "－"; }
+  .more-info .body { padding: 0 0 1.2rem; font-size: .9rem; color: var(--ink-soft); line-height: 1.85; }
+  .more-info .body p + p { margin-top: .7rem; }
+  .more-info .body ul { margin: 0; padding-left: 1.1rem; }
+  .more-info .body li + li { margin-top: .4rem; }
+  .more-info .body a { color: var(--link-ink); font-weight: 700; }
+  .more-info .mail { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
+
+  footer { text-align: center; padding: 2rem 1.15rem 3rem; color: var(--ink-faint); font-size: .8rem; }
+  footer .fmark { display: flex; justify-content: center; margin: 0 0 .4rem; }
+  footer .fmark img { width: 132px; height: auto; display: block; }
+  .fsns { display: flex; justify-content: center; gap: .5rem; margin: .8rem 0; flex-wrap: wrap; }
+  .fsns a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-soft); text-decoration: none; font-weight: 700; }
+  .fsns svg { width: 18px; height: 18px; }
+  footer .fsmall a { color: var(--ink-soft); }
+
+  /* ── PC ── */
+  @media (min-width: 900px) {
+    .hero-photo { --G: 48px; --crop: .36; }
+    .hero-photo .photo { margin-top: calc(34px - var(--G)); height: clamp(176px, calc(100vh - 486px), calc(var(--S) * var(--crop) + var(--G))); }
+    .hero-copy { padding-top: 2.4rem; }
+    .who { font-size: 1.3rem; margin-top: .7rem; }
+    .hero-act { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; align-items: start; padding-top: 2rem; }
+    .hero-act .stats { margin-top: 0; border-top: 0; padding-top: .3rem; }
+    .sample { padding: 0; }
+    .wk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tools-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tool.big { grid-column: span 2; }
+    .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .qr { display: inline-flex; align-items: center; gap: .9rem; margin: 1.2rem auto 0; padding: .7rem 1rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-align: left; font-size: .84rem; color: var(--ink-soft); }
+    .qr img { width: 96px; height: 96px; }
+    .more-info .in { max-width: 46rem; }
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #131F28; --surface: #1A2831; --surface-2: #21333D;
-      --ink: #ECF2F4; --ink-soft: #AAB9C1; --ink-faint: #7B8C95;
-      --sky: #6FBAD9; --sky-deep: #9AD4EA; --sky-wash: #1D3944;
-      --marigold: #F0AE5E; --marigold-wash: #362F1F;
-      --blush: #EC9C94; --blush-wash: #362725; --leaf: #8FC489; --on-sky: #0E1A22; --marigold-ink: #F0AE5E; --on-bright: #123018; --leaf-ink: #8FC489; --link-ink: #9AD4EA;
-      --line: #293B45; --line-strong: #38505C;
-      --shadow: 0 2px 6px rgba(0,0,0,.2), 0 16px 44px rgba(0,0,0,.26);
-      --shadow-soft: 0 2px 22px rgba(0,0,0,.22);
-      --hero-scrim-1: rgba(17,28,37,.95); --hero-scrim-2: rgba(17,28,37,.80); --hero-scrim-3: rgba(17,28,37,.22);
-    }
-  }
-  :root[data-theme="light"] {
-    --ground: #FBFAF5; --surface: #FFFFFF; --surface-2: #F5F2EA;
-    --ink: #34434C; --ink-soft: #63727B; --ink-faint: #97A2AA;
-    --sky: #4FA3C4; --sky-deep: #2C7C9E; --sky-wash: #E9F4F7;
-    --marigold: #EBA24A; --marigold-wash: #FBEEDA; --blush: #EB8E86; --blush-wash: #FBEBE7;
-    --leaf: #74AE71; --line: #ECE7DB; --line-strong: #DCD5C6;
-    --shadow: 0 2px 6px rgba(52,67,76,.04), 0 14px 40px rgba(52,67,76,.06);
-    --shadow-soft: 0 2px 20px rgba(52,67,76,.05);
-    --hero-scrim-1: rgba(251,250,245,.96); --hero-scrim-2: rgba(251,250,245,.82); --hero-scrim-3: rgba(251,250,245,.20);
-  }
-  :root[data-theme="dark"] {
-    --ground:#131F28; --surface:#1A2831; --surface-2:#21333D;
-    --ink:#ECF2F4; --ink-soft:#AAB9C1; --ink-faint:#7B8C95;
-    --sky:#6FBAD9; --sky-deep:#9AD4EA; --sky-wash:#1D3944;
-    --marigold:#F0AE5E; --marigold-wash:#362F1F; --blush:#EC9C94; --blush-wash:#362725;
-    --leaf:#8FC489; --on-sky:#0E1A22; --marigold-ink:#F0AE5E; --on-bright:#123018; --leaf-ink:#8FC489; --link-ink:#9AD4EA; --line:#293B45; --line-strong:#38505C;
-    --shadow:0 2px 6px rgba(0,0,0,.2),0 16px 44px rgba(0,0,0,.26); --shadow-soft:0 2px 22px rgba(0,0,0,.22);
-    --hero-scrim-1: rgba(17,28,37,.95); --hero-scrim-2: rgba(17,28,37,.80); --hero-scrim-3: rgba(17,28,37,.22);
-  }
-
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); line-height: 1.85; -webkit-font-smoothing: antialiased; font-feature-settings: "palt" 1; }
-  .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.6rem; }
-  p { margin: 0; }
-  a { color: var(--sky-deep); }
-  svg { display: block; }
-
-  /* ---- hero (photo) ---- */
-  .hero { position: relative; overflow: hidden; background: var(--sky-wash); min-height: clamp(30rem, 66vh, 42rem); display: flex; }
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background-image: var(--hero-photo); background-size: cover; background-position: center 52%; }
-  .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, var(--hero-scrim-1) 0%, var(--hero-scrim-1) 34%, var(--hero-scrim-2) 66%, var(--hero-scrim-3) 100%); }
-  .hero-inner { position: relative; z-index: 2; padding: 3.8rem 1.6rem 8.5rem; max-width: 60rem; margin: 0 auto; width: 100%; align-self: flex-start; }
-  .eyebrow { font-family: var(--script); font-style: italic; font-size: 1.2rem; letter-spacing: .02em; color: var(--marigold); margin-bottom: .3rem; text-shadow: 0 1px 10px var(--hero-scrim-1); }
-  .eyebrow::after { content: ""; display: inline-block; width: 2.2rem; height: 1px; background: var(--marigold); vertical-align: middle; margin-left: .6rem; opacity: .7; }
-  .wordmark { font-family: var(--maru); font-weight: 800; font-size: min(8.4vw, 3.5rem); letter-spacing: .01em; line-height: 1.14; margin: 0 0 1rem; white-space: nowrap; }
-  .wordmark .dot { color: var(--sky-deep); }
-  .lede { font-size: 1.18rem; color: var(--ink); max-width: 32rem; text-wrap: pretty; font-weight: 600; text-shadow: 0 1px 14px var(--hero-scrim-1), 0 0 4px var(--hero-scrim-1); }
-  .lede-sub { margin-top: .7rem; color: var(--ink); max-width: 32rem; font-size: 1rem; font-weight: 500; text-shadow: 0 1px 14px var(--hero-scrim-1), 0 0 4px var(--hero-scrim-1); }
-  .badges { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
-  .badge { font-family: var(--maru); font-weight: 700; font-size: .82rem; padding: .35rem .85rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-soft); box-shadow: var(--shadow-soft); }
-  .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-top: 1.9rem; }
-  .btn { display: inline-flex; align-items: center; gap: .55rem; font-family: var(--maru); font-weight: 800; font-size: 1.02rem; padding: .9rem 1.6rem; border-radius: 999px; border: 1px solid transparent; text-decoration: none; cursor: pointer; transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease; }
-  .btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
-  .btn-line { background: var(--line-green); color: #fff; box-shadow: var(--shadow); }
-  .btn-line:hover { transform: translateY(-1px); }
-  /* 2026-11-12 「友だちに教える」（アンケートで「まわりの家庭に教えたい」の声）。LINEの緑ボタンより控えめに */
-  .share-btn { display: inline-flex; align-items: center; gap: .45rem; margin: 1.1rem auto 0; padding: .55rem 1.15rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-family: var(--maru); font-weight: 700; font-size: .92rem; cursor: pointer; opacity: .85; }
-  .share-btn:hover { opacity: 1; }
-  .share-btn .ic { width: 1.05em; height: 1.05em; }
-  .share-note { margin: .5rem 0 0; font-size: .82rem; opacity: .8; }
-  .pc-qr .share-btn { margin-top: 4px; font-size: 13px; padding: 6px 14px; }
-  .btn-ghost { background: var(--surface); color: var(--sky-deep); border-color: var(--line-strong); }
-  .btn-ghost:hover { border-color: var(--sky); }
-  .btn .ic { width: 1.15em; height: 1.15em; }
-  .hero-note { margin-top: .9rem; font-size: .86rem; color: var(--ink-soft); }
-
-  /* ---- sections ---- */
-  section { padding: 3.4rem 0; }
-  .stop { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.3rem; }
-  .stop .pin { width: .62rem; height: .62rem; border-radius: 999px; background: var(--marigold); box-shadow: 0 0 0 5px var(--marigold-wash); flex: none; }
-  .stop .label { font-family: var(--maru); font-weight: 800; letter-spacing: .09em; font-size: .8rem; text-transform: uppercase; color: var(--ink-faint); }
-  h2 { font-family: var(--maru); font-weight: 800; font-size: clamp(1.55rem, 4.2vw, 2rem); letter-spacing: .02em; margin: 0 0 .55rem; text-wrap: balance; }
-  .section-lede { color: var(--ink-soft); max-width: var(--measure); margin-bottom: 1.9rem; }
-
-  /* founder's letter */
-  .story { max-width: 44rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem 2rem; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: .95rem; }
-  .story p { font-size: 1.05rem; color: var(--ink); line-height: 1.9; text-wrap: pretty; }
-  .story p.lead { font-family: var(--maru); font-weight: 800; font-size: 1.22rem; letter-spacing: .01em; }
-  .story p.origin { font-size: 1rem; color: var(--ink-soft); border-top: 1px dashed var(--line-strong); padding-top: 1.1rem; margin-top: .15rem; }
-  .soon { font-family: var(--maru); font-weight: 700; font-size: .72rem; background: var(--blush-wash); color: var(--blush); padding: .12rem .5rem; border-radius: 999px; margin-right: .45rem; vertical-align: middle; }
-
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.1rem; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.4rem; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: .55rem; }
-  .card .kicker { font-family: var(--maru); font-weight: 800; font-size: 1.08rem; display: flex; align-items: center; gap: .55rem; }
-  .card .kicker .em { font-size: 1.35rem; }
-  .card p { color: var(--ink-soft); font-size: .96rem; }
-  .agekey { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .35rem; }
-  .agechip { font-family: var(--maru); font-weight: 700; font-size: .8rem; background: var(--blush-wash); color: var(--ink-soft); padding: .24rem .65rem; border-radius: 999px; }
-
-  .issue { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; max-width: 46rem; }
-  .issue-top { background: linear-gradient(120deg, var(--sky-deep) 0%, var(--sky) 100%); color: var(--on-sky); padding: 1.2rem 1.5rem; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .issue-top .t { font-family: var(--maru); font-weight: 800; font-size: 1.14rem; letter-spacing: .02em; }
-  /* グラデの明るい側に白文字が乗ると 2.85:1。地に依存しないチップにする
-     （帯の色は変えたくないので、文字側の地を用意する） */
-  .issue-top .d { font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums;
-    background: var(--surface); color: var(--sky-deep); border-radius: 999px; padding: .12rem .6rem; }
-  .issue-body { padding: 1.5rem 1.5rem 1.7rem; }
-  .issue-legend { font-size: .82rem; color: var(--ink-soft); border-bottom: 1px dashed var(--line-strong); padding-bottom: .9rem; margin-bottom: 1.2rem; }
-  /* 号の中の「今週末」「本日」は配信日時点の話。日付だけでは打ち消せないので明示する
-     （月曜に読むと、先週末の天気を今週として語っているように見えていた） */
-  .issue-asof { font-size: .82rem; color: var(--ink-soft); background: var(--surface-2); border-radius: 10px; padding: .5rem .7rem; margin-bottom: .8rem; line-height: 1.8; }
-  .blk { margin-bottom: 1.3rem; }
-  .blk:last-child { margin-bottom: 0; }
-  .blk h3 { font-family: var(--maru); font-weight: 800; font-size: .99rem; margin: 0 0 .55rem; color: var(--sky-deep); display: flex; align-items: center; gap: .45rem; }
-  .blk h3::before { content: ""; width: .5rem; height: .5rem; background: var(--marigold); border-radius: 2px; flex: none; }
-  .item { margin-bottom: .9rem; }
-  .item:last-child { margin-bottom: 0; }
-  .item .h { font-weight: 700; font-size: .98rem; }
-  .item .h .em { margin-right: .35rem; }
-  .item .m { font-size: .9rem; color: var(--ink-soft); margin-top: .14rem; }
-  .ages { display: inline-flex; gap: .55rem; margin-top: .32rem; font-size: .82rem; color: var(--ink); font-family: var(--maru); font-weight: 700; }
-  .ages b { color: var(--leaf-ink); }
-  ul.takeaway { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
-  ul.takeaway li { position: relative; padding-left: 1.35rem; font-size: .92rem; color: var(--ink-soft); }
-  ul.takeaway li::before { content: "▸"; position: absolute; left: 0; color: var(--marigold); }
-
-  /* 無料で使えることを、3つのページの下に静かに置く1行 */
-  .support-line { margin-top: 1.6rem; font-size: .85rem; line-height: 1.9; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 1rem; }
-  /* 地が --ground(#FBFAF5) なので --sky-deep では 4.48 とわずかに足りない。専用の濃い側を使う */
-  .support-line a { font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; color: var(--link-ink); }
-  /* ページ内の行き先。長いページなので、上に見出しの目次を置く。 */
-  .pagenav { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: 1.1rem; }
-  .pagenav a {
-    font-family: var(--maru); font-weight: 700; font-size: .84rem; text-decoration: none;
-    color: var(--sky-deep); background: var(--surface); border: 1px solid var(--line-strong);
-    border-radius: 999px; padding: 0 .9rem; min-height: 44px; display: inline-flex; align-items: center;
-  }
-
-  .trust { display: grid; gap: .95rem; max-width: 48rem; }
-  .trust .row { display: flex; gap: .7rem; align-items: flex-start; font-size: .94rem; color: var(--ink-soft); }
-  .trust .row .k { color: var(--sky); font-weight: 800; flex: none; }
-
-  .closing { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface-2); }
-  .closing::before { content: ""; position: absolute; inset: 0; z-index: 0; background-image: var(--hero-photo); background-size: cover; background-position: center 55%; opacity: .55; }
-  .closing::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, var(--hero-scrim-1), var(--hero-scrim-2)); }
-  .closing-body { position: relative; z-index: 2; text-align: center; padding: 2.8rem 1.5rem; }
-  .qr-wrap { margin-top: 1.7rem; display: flex; flex-direction: column; align-items: center; gap: .55rem; }
-  /* LINEを使わない相手（施設・お店・事業者）が連絡できる先。
-     フッターのメールアドレスは小さすぎて見つけてもらえなかった。 */
-  .contact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.7rem 1.5rem; }
-  .contact-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-direction: column; gap: .85rem; }
-  .contact-list li { position: relative; padding-left: 1.35rem; font-size: .98rem; line-height: 1.7; }
-  .contact-list li::before { content: "▸"; position: absolute; left: 0; color: var(--marigold); }
-  .contact-list .tiny { display: block; font-size: .86rem; color: var(--ink-soft); margin-top: .15rem; }
-  /* 地は --ground。--surface-2(#F5F2EA) の上だと --ink-soft が 4.44:1 で、
-     この中の小さい文字（連絡先の但し書き）に必要な 4.5:1 に届かない。 */
-  .contact-mail { background: var(--ground); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 1.2rem 1.3rem; }
-  .contact-lb { font-family: var(--maru); font-weight: 800; font-size: .9rem; color: var(--ink-soft); margin: 0 0 .3rem; }
-  .contact-addr { margin: 0 0 .7rem; }
-  .contact-addr a { font-family: var(--maru); font-weight: 800; font-size: 1.12rem; color: var(--link-ink); text-decoration: none; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
-  .contact-mail .tiny { font-size: .84rem; color: var(--ink-soft); line-height: 1.8; }
-  .contact-line { margin-top: 1.2rem; font-size: .9rem; color: var(--ink-soft); }
-  .qr { width: 150px; height: 150px; background: #fff; padding: 10px; border-radius: 12px; box-shadow: var(--shadow-soft); }
-  .qr-cap { font-size: .85rem; color: var(--ink-soft); }
-
-  footer { border-top: 1px solid var(--line); padding: 2.2rem 0 3rem; color: var(--ink-soft); }
-  footer .fmark { font-family: var(--maru); font-weight: 800; color: var(--ink-soft); letter-spacing: .04em; }
-  footer .fsmall { font-size: .82rem; margin-top: .4rem; line-height: 1.7; }
-  /* ── SNS（ホームページ → Instagram / Threads） ──
-     `/ig` `/th` は逆向き（SNSのプロフィール → ここ）の計測用なので、ここでは使わない。 */
-  footer .fsns { margin: 1.1rem 0 1.2rem; }
-  footer .fsns-lead { font-size: .86rem; color: var(--ink-soft); line-height: 1.7; }
-  footer .fsns-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
-  footer .fsns-row a { display: inline-flex; align-items: center; gap: .4rem;
-    padding: .46rem .9rem; border: 1px solid var(--line-strong); border-radius: 99px;
-    font-size: .85rem; color: var(--ink); text-decoration: none; line-height: 1; }
-  footer .fsns-row a:hover { border-color: var(--ink-soft); }
-  footer .fsns-row svg { width: 1.05em; height: 1.05em; flex: none; }
-  footer .fsns-row .at { color: var(--ink-soft); }
-
-  .fade { opacity: 0; transform: translateY(10px); animation: rise .75s cubic-bezier(.2,.7,.3,1) forwards; }
-  .fade.d1 { animation-delay: .06s; } .fade.d2 { animation-delay: .14s; } .fade.d3 { animation-delay: .22s; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-  /* ---- mobile: 文字を大きく読みやすく ---- */
-  @media (max-width: 40rem) {
-    html { font-size: 112.5%; }
-    body { line-height: 1.8; }
-    .wrap { padding: 0 1.15rem; }
-    .hero-inner { padding-left: 1.15rem; padding-right: 1.15rem; padding-bottom: 7rem; }
-    .lede { font-size: 1.2rem; }
-    .lede-sub { font-size: 1.06rem; }
-    .section-lede, .card p, .trust .row, ul.takeaway li, .item .m { font-size: 1.05rem; }
-    .item .h { font-size: 1.08rem; }
-    .blk h3 { font-size: 1.1rem; }
-    .card .kicker { font-size: 1.14rem; }
-    .issue-legend { font-size: .98rem; }
-    .ages { font-size: .96rem; }
-    .badge, .agechip { font-size: .88rem; }
-  }
-
-  @media (prefers-reduced-motion: reduce) { .fade { animation: none; opacity: 1; transform: none; } }
-
-  /* 無料で使えるページ（カレンダー・マップ・園庭開放・定例・バックナンバー）。
-     通信は流れるが、こちらは残って自分のタイミングで開ける。それが共通点。
-     2026-10-06 に児童館・図書館の定例を足して5つにした。
-     2026-10-05 に園庭開放のまとめを足して4つにした（広い画面は2列×2段）。
-     以前はここが20pxのテキストリンクで、ページの中で見つけてもらえなかった。 */
-  .tools { display: grid; gap: .8rem; margin-top: 1.8rem; }
-  @media (min-width: 42rem) { .tools { grid-template-columns: 1fr 1fr; } }
-  .tool {
-    display: flex; gap: .8rem; align-items: flex-start; text-decoration: none;
-    background: var(--surface); border: 1px solid var(--line-strong);
-    border-radius: 16px; padding: 1rem 1.1rem; min-height: 44px;
-    box-shadow: var(--shadow-soft); color: var(--ink);
-  }
-  .tool:hover { border-color: var(--sky); }
-  .tool:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
-  .tool-ic { font-size: 1.5rem; line-height: 1.2; flex: none; }
-  .tool-body { display: flex; flex-direction: column; gap: .2rem; }
-  .tool-body b { font-family: var(--maru); font-weight: 800; font-size: 1rem; color: var(--sky-deep); }
-  .tool-body > span { font-size: .88rem; color: var(--ink-soft); line-height: 1.7; }
-  .tool-body b b { color: var(--ink); font-weight: 800; }
-
-  /* #12 ヒーローの注記が芝生の写真の上で読めなかったので、下地を敷く */
-  .hero-note {
-    background: rgba(255,255,255,.86); border-radius: 999px;
-    padding: .35rem .9rem; display: inline-block; color: var(--ink) !important;
-  }
-  @media (prefers-color-scheme: dark) { .hero-note { background: rgba(19,31,40,.8); } }
-
-  /* [hidden] は UA の display:none だが、.ck の display:inline-flex に負けて
-     ✓ が2つ並んでいた。属性を優先させる。 */
-  [hidden] { display: none !important; }
-
-/* 行き先の範囲（所要時間順） */
-.range-h{margin:34px 0 6px;font-size:1.05rem;font-weight:800;color:var(--ink);}
-.range-lede{margin:0 0 14px;color:var(--ink-soft);font-size:.94rem;line-height:1.7;}
-.range{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
-.range li{display:grid;grid-template-columns:11.5em 1fr;gap:14px;align-items:baseline;
-  padding:11px 14px;background:var(--surface-2);border-radius:12px;}
-.range .rk{font-weight:800;color:var(--sky-deep,#2C7C9E);font-size:.9rem;letter-spacing:.01em;}
-.range .rv{color:var(--ink);font-size:.94rem;line-height:1.7;}
-@media (max-width:620px){
-  .range li{grid-template-columns:1fr;gap:3px;}
-}
-
-/* ===== PC（幅1180px以上）: 3列 =====
-   左＝いつでも見られる5つ・LINEのQR／真ん中＝あいさつ・今週末のおでかけ・本文／右＝最新号・バックナンバー・発行。
-   公園の写真は半透明でページの上のほういっぱいに敷き、下にいくほど地の色に溶かす。
-   これより狭い幅（スマホ・タブレット）は何も変えない。PCだけの部品はふだん display:none */
-.pc-bg, .side, .weekend { display: none; }
-@media (min-width: 73.75rem) {
-  :root {
-    --maru: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
-    --body: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-    --pc-card: rgba(255,255,255,.9); --pc-line: rgba(236,231,219,.95); --pc-glow: rgba(255,255,255,.95);
-    --pc-photo: .45; --pc-nav: rgba(255,255,255,.72); --pc-line-green: #00813A; --pc-soft: #5A6971;
-    --pc-leaf-wash: #EAF4E8; --pc-leaf-ink: #2F6B34; --pc-blush-ink: #9C3F36; --pc-lav-wash: #F1EEF7; --pc-lav-ink: #5B4E8C; --pc-fit-ink: #1F5F7A;
-  }
-  body { position: relative; }
-  .bvnav { background: var(--pc-nav); }
-  .bvnav-in { max-width: 1360px; padding: 10px 32px; }
-  .bvnav-brand { font-size: 17px; }
-  .bvnav .bvnav-cta { background: var(--pc-line-green) !important; }
-  .bvnav .bvnav-cta:hover { background: #006B30 !important; }
-  .pc-bg { display: block; position: absolute; top: 0; left: 0; right: 0; height: 1040px; z-index: 0; pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%); }
-  .pc-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: var(--pc-photo); }
-  .page { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; padding: 28px 32px 64px; box-sizing: border-box;
-    display: grid; grid-template-columns: 240px minmax(0, 1fr) 272px; grid-template-areas: "left main right"; gap: 24px; align-items: start; }
-  .col-main { grid-area: main; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
-  .side { display: flex; flex-direction: column; gap: 18px; }
-  .side-l { grid-area: left; }
-  .side-r { grid-area: right; }
-
-  /* あいさつは、写真の上にじかに（白い枠に入れない） */
-  .hero { min-height: 0; background: none; overflow: visible; display: block; }
-  .hero::before, .hero::after { display: none; }
-  .hero-inner { padding: 40px 8px 4px; max-width: none; text-align: center; }
-  .eyebrow { font-size: 1.25rem; color: var(--marigold-ink); text-shadow: 0 0 14px var(--pc-glow); margin-bottom: .1rem; }
-  .eyebrow::after { display: none; }
-  .wordmark { font-size: clamp(3rem, 4.1vw, 3.5rem); font-weight: 700; letter-spacing: .03em; line-height: 1.2; margin: 0 0 .9rem; text-shadow: 0 1px 20px var(--pc-glow), 0 0 4px var(--pc-glow); }
-  .lede { margin: 0 auto; max-width: 30em; font-size: 1.06rem; font-weight: 500; line-height: 1.9; word-break: auto-phrase; text-shadow: 0 1px 14px var(--pc-glow), 0 0 3px var(--pc-glow); }
-  .lede-sub { display: none; }
-  .badges { justify-content: center; margin-top: 1.1rem; }
-  .badge { background: var(--pc-card); border-color: var(--pc-line); box-shadow: none; color: var(--pc-soft); }
-  .cta-row { justify-content: center; margin-top: 1.2rem; }
-  .btn-line { background: var(--pc-line-green); }
-  .hero-note { margin-top: .9rem; }
-
-  /* 真ん中の本文（左右の列に出したものは、真ん中から外す） */
-  .pagenav, #tools, #tomodachi { display: none; }
-  .col-main main { display: flex; flex-direction: column; gap: 40px; }
-  .col-main main > section { padding: 0; }
-  .col-main .wrap { max-width: none; padding-left: 0; padding-right: 0; }
-  .col-main .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .col-main .card { padding: 1.25rem 1.05rem; }
-  .col-main .card .kicker { font-size: 1rem; gap: .4rem; }
-  .col-main .card .kicker .em { font-size: 1.2rem; }
-  .col-main .card p { font-size: .93rem; text-wrap: pretty; }
-
-  /* カード */
-  .pc-card, .weekend { background: var(--pc-card); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--pc-line); border-radius: 22px; }
-  .pc-card { padding: 18px 20px 14px; }
-  .pc-kicker { margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; color: var(--pc-soft); }
-  .pc-h { margin: 0 0 8px; font-family: var(--maru); font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--ink); }
-  .pc-h2 { margin: 0; font-family: var(--maru); font-size: 20px; font-weight: 700; line-height: 1.5; color: var(--ink); }
-  .pc-more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 14px; text-decoration: none; color: var(--link-ink); }
-  .pc-more:hover { text-decoration: underline; }
-
-  /* 左: いつでも見られる5つ */
-  .pc-tools { display: flex; flex-direction: column; gap: 2px; margin: 0 -8px; }
-  .pc-tools a { display: flex; gap: 12px; align-items: center; padding: 9px 8px; border-radius: 14px; text-decoration: none; color: var(--ink); min-height: 44px; }
-  .pc-tools a:hover { background: var(--surface-2); }
-  .pc-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
-  .pc-ic svg { width: 20px; height: 20px; }
-  .ic-sky { background: var(--sky-wash); color: var(--link-ink); }
-  .ic-leaf { background: var(--pc-leaf-wash); color: var(--pc-leaf-ink); }
-  .ic-mari { background: var(--marigold-wash); color: var(--marigold-ink); }
-  .ic-blush { background: var(--blush-wash); color: var(--pc-blush-ink); }
-  .ic-lav { background: var(--pc-lav-wash); color: var(--pc-lav-ink); }
-  .pc-tt { display: flex; flex-direction: column; line-height: 1.45; }
-  .pc-tt b { font-size: 15px; font-weight: 700; word-break: auto-phrase; }
-  .pc-tt span { font-size: 12.5px; color: var(--pc-soft); }
-  .pc-qr { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding-bottom: 18px; }
-  .pc-qr img { width: 132px; height: 132px; display: block; border-radius: 8px; background: #fff; }
-  .pc-qr p { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--pc-soft); word-break: auto-phrase; }
-
-  /* 真ん中: 今週末のおでかけ */
-  .weekend { display: block; padding: 22px 26px 10px; }
-  .wk-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 16px; }
-  .wk-days { margin: 0; font-size: 13px; color: var(--pc-soft); }
-  .wk-list { list-style: none; margin: 12px 0 0; padding: 0; }
-  .wk-list li { display: flex; gap: 14px; align-items: center; padding: 11px 2px; border-top: 1px solid var(--line); }
-  .wk-d { flex: none; width: 64px; padding: 6px 0; border-radius: 12px; background: var(--marigold-wash); color: var(--marigold-ink); text-align: center; line-height: 1.25; font-size: 11.5px; }
-  .wk-d b { display: block; font-size: 17px; }
-  .wk-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.5; }
-  .wk-t b { font-size: 15px; font-weight: 700; word-break: auto-phrase; }
-  .wk-t span { font-size: 12.5px; color: var(--pc-soft); }
-  .wk-fit { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--sky-wash); color: var(--pc-fit-ink); font-size: 12px; font-weight: 700; white-space: nowrap; }
-
-  /* 右: 最新号・バックナンバー・発行 */
-  .pc-latest-box { border-radius: 16px; background: var(--ground); padding: 14px 14px 12px; }
-  .pc-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--marigold-wash); color: var(--marigold-ink); font-size: 12px; font-weight: 700; }
-  .pc-latest-box h3 { margin: 8px 0 4px; font-size: 15.5px; font-weight: 700; line-height: 1.55; word-break: auto-phrase; }
-  .pc-latest-box p { margin: 0; font-size: 13.5px; line-height: 1.8; }
-  .pc-latest-box .ages { margin-top: 8px; font-size: 12.5px; }
-  .pc-backlist { list-style: none; margin: 0; padding: 0; }
-  .pc-backlist li { border-top: 1px solid var(--line); }
-  .pc-backlist a { display: flex; gap: 12px; align-items: baseline; padding: 10px 2px; text-decoration: none; color: var(--ink); min-height: 44px; box-sizing: border-box; }
-  .pc-backlist a:hover .bt { text-decoration: underline; }
-  .pc-backlist .bd { flex: none; width: 52px; font-size: 13px; font-weight: 700; color: var(--link-ink); }
-  .pc-backlist .bt { flex: 1 1 auto; min-width: 0; font-size: 13.5px; line-height: 1.6; word-break: auto-phrase; }
-  .pc-pub { background: var(--surface-2); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .pc-pub p { margin: 0; font-size: 13px; line-height: 1.8; }
-  .pc-pub .pc-note { margin-top: 8px; font-size: 12.5px; color: var(--pc-soft); }
-}
-/* 画面の高さが足りるときだけ、左の列（5つ・QR）をスクロールについてこさせる */
-@media (min-width: 73.75rem) and (min-height: 47.5rem) {
-  .side-l { position: sticky; top: 86px; }
-}
-@media (min-width: 85rem) {
-  .page { grid-template-columns: 264px minmax(0, 1fr) 296px; gap: 32px; }
-}
-@media (min-width: 73.75rem) and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --pc-card: rgba(26,40,49,.88); --pc-line: rgba(56,80,92,.9); --pc-glow: rgba(19,31,40,.9); --pc-photo: .26; --pc-nav: rgba(19,31,40,.78); --pc-soft: #AAB9C1;
-    --pc-leaf-wash: #23362A; --pc-leaf-ink: #8FC489; --pc-blush-ink: #EC9C94; --pc-lav-wash: #2B2840; --pc-lav-ink: #BDB3EA; --pc-fit-ink: #9AD4EA;
-  }
-}
-@media (min-width: 73.75rem) {
-  :root[data-theme="dark"] {
-    --pc-card: rgba(26,40,49,.88); --pc-line: rgba(56,80,92,.9); --pc-glow: rgba(19,31,40,.9); --pc-photo: .26; --pc-nav: rgba(19,31,40,.78); --pc-soft: #AAB9C1;
-    --pc-leaf-wash: #23362A; --pc-leaf-ink: #8FC489; --pc-blush-ink: #EC9C94; --pc-lav-wash: #2B2840; --pc-lav-ink: #BDB3EA; --pc-fit-ink: #9AD4EA;
-  }
-}
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 <!-- 検索エンジンに「ぼんぼやーじゅ通信」という名前の実体を伝えるための構造化データ。
      ブランド名での検索に出るかどうかは、まずここで名前を認識してもらえるかによる。 -->
@@ -498,9 +275,6 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/bv-nav.css">
-<!-- PC（幅1180px以上）だけ丸ゴシック。スマホでは使わないので、字形のファイルは読み込まれない -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap" media="(min-width: 73.75rem)">
 <script src="/assets/analytics.js" defer></script>
 <script>
   // 2026-11-12 「友だちに教える」。スマホでは共有の画面（LINE・メッセージなど）を開き、使えないときはリンクをコピーする
@@ -522,351 +296,196 @@
   <div class="bvnav-in">
     <a class="bvnav-brand" href="/">ぼんぼやーじゅ通信</a>
     <div class="bvnav-links">
-      <a href="/" aria-current="page" class="bv-hide-sm">通信について</a>
-      <a class="bvnav-cta" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener">LINE<span class="bv-lg">で受け取る</span></a>
+      <a class="bvnav-cta" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" data-pos="ナビ">LINE<span class="bv-lg">で受け取る</span></a>
     </div>
   </div>
   <div class="bvnav-sub"><div class="bvnav-sub-in"><a href="/calendar.html"><span aria-hidden="true">📅</span>カレンダー</a><a href="/map.html"><span aria-hidden="true">🗺️</span>マップ</a><a href="/entei.html"><span aria-hidden="true">🏫</span>幼稚園だより</a><a href="/cafe.html"><span aria-hidden="true">☕</span>カフェ情報</a><a href="/teirei.html"><span aria-hidden="true">📚</span>児童館・図書館</a></div></div>
 </nav>
 
-<div class="pc-bg" aria-hidden="true"><img src="assets/hero-park.jpg" alt="" width="1600" height="1066" decoding="async"></div>
-
-<div class="page">
-<div class="col-main">
-<header class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow fade">Bon Voyage,</div>
-    <h1 class="wordmark fade d1">ぼんぼやーじゅ通信<span class="dot">.</span></h1>
-    <p class="lede fade d1">小平市の、赤ちゃん・未就学児・小学生のいるご家庭へ。小金井公園や多摩六都科学館など、となりの市も含めた週末のおでかけ情報を、毎週水曜の朝におとどけします。</p>
-    <p class="lede-sub fade d2">公園・児童館・図書館・科学館、季節のお祭りや映画…「今週どこ行こう？」を、地元目線でやさしくお届けします。天気に合わせた提案や、連休のおでかけアイデアも。</p>
-    <div class="badges fade d2">
-      <span class="badge">無料</span>
-      <span class="badge">週1でお届け</span>
-      <span class="badge">小平市ぜんぶ</span>
-      <span class="badge">👶🧒🎒 年齢の目安つき</span>
-    </div>
-    <div class="cta-row fade d3">
-      <a class="btn btn-line" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener">
-        <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.75 6.36 2.75 10.5c0 3.7 3.3 6.8 7.78 7.4.3.06.71.2.81.46.09.24.06.6.03.85l-.13.79c-.04.24-.19.93.82.51 1.01-.42 5.45-3.21 7.44-5.5 1.37-1.5 2.02-3.03 2.02-4.51C21.25 6.36 17.1 3 12 3Z"/></svg>
-        LINEで友だち追加（無料）
-      </a>
+<main>
+  <div class="top">
+    <header class="hero">
+      <div class="hero-photo">
+        <div class="hero-copy in">
+          <p class="pill"><b>毎週水曜 朝</b><span id="next-issue">LINEでお届け</span></p>
+          <h1><span class="ph">家族の</span><span class="ph">大切な週末に、</span><br><span class="ph">すてきな旅を</span></h1>
+          <p class="who"><span>小平と となりの市の、</span><span>子育て家庭へ</span></p>
+        </div>
+        <img class="photo" src="/assets/hero-park-1200.webp" srcset="/assets/hero-park-800.webp 800w, /assets/hero-park-1200.webp 1200w, /assets/hero-park-1600.webp 1600w" sizes="(min-width: 1240px) 1240px, 100vw" alt="都立小金井公園の芝生と大きな木" width="1200" height="800" fetchpriority="high">
+      </div>
+      <div class="in hero-act">
+        <div>
+          <p class="lede"><span>週末のおでかけ情報を、</span><span>LINEでお届けします。</span></p>
+          <div class="cta">
+            <a class="btn-line" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" data-pos="いちばん上">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.75 6.36 2.75 10.5c0 3.7 3.3 6.8 7.78 7.4.3.06.71.2.81.46.09.24.06.6.03.85l-.13.79c-.04.24-.19.93.82.51 1.01-.42 5.45-3.21 7.44-5.5 1.37-1.5 2.02-3.03 2.02-4.51C21.25 6.36 17.1 3 12 3Z"/></svg>
+              <span>LINEで受け取る<small>（無料）</small></span>
+            </a>
       <!-- HERO-CAL:START 自動で書き換わる。手で直さない -->
-      <a class="btn btn-ghost" href="/calendar.html">今週末の予定 6件 →</a>
       <!-- HERO-CAL:END -->
-    </div>
-    <p class="hero-note fade d3">友だち追加だけで届きます。個人情報の入力は不要です。</p>
+          </div>
+          <p class="note"><span>友だち追加だけ・入力なし・解除可能</span><br><span class="org"><span>あすぴあ登録団体（第254号）・</span><span>花小金井の親がつくっています</span></span></p>
+          <p class="wish"><span>週末のちょっとしたおでかけが、</span><span>家族のいい時間になりますように。</span></p>
+        </div>
+        <ul class="stats">
+          <li><b>公式で確認</b><span>一件ずつ</span></li>
+          <li><b>30分圏</b><span>花小金井から</span></li>
+          <li><b>👶🧒🎒</b><span>目安付き</span></li>
+        </ul>
+      </div>
+    </header>
   </div>
-</header>
 
     <!-- WEEKEND:START 自動で書き換わる。手で直さない -->
-    <section class="weekend" aria-labelledby="wk-h">
-      <div class="wk-top"><div><p class="pc-kicker">THIS WEEKEND</p><h2 class="pc-h2" id="wk-h">今週末のおでかけ</h2></div><p class="wk-days">11/29(日)　おでかけカレンダーから</p></div>
+    <section class="wk" id="weekend" aria-labelledby="wk-h"><div class="in">
+      <h2 class="h2" id="wk-h">今週末のおでかけ</h2>
+      <div class="wk-f" role="group" aria-label="しぼる"><button type="button" data-f="" aria-pressed="true">すべて</button><button type="button" data-f="a:baby" aria-pressed="false">👶 赤ちゃん</button><button type="button" data-f="a:pre" aria-pressed="false">🧒 未就学</button><button type="button" data-f="a:elem" aria-pressed="false">🎒 小学生</button></div>
+      <p class="wk-key"><span>◎ ぴったり</span> <span>○ だいじょうぶ</span> <span>△ ひと工夫</span></p>
+      <div class="wk-g" data-day="2026-11-29"><h3 class="wk-day sun">11/29<small>（日）</small></h3>
       <ul class="wk-list">
-        <li><span class="wk-d"><b>11/29</b>日</span><span class="wk-t"><b>こだいら自由遊びの会「プレーパーク（冒険遊び場）」小平中央公園の雑木林</b><span>小平中央公園・10:00〜</span></span><span class="wk-fit">◎ 未就学・小学生</span></li>
-        <li><span class="wk-d"><b>11/29</b>日</span><span class="wk-t"><b>小金井市「子どもの権利の日のつどい」と「じどうかんフェスティバル2026」（小金井 宮地楽器ホール）</b><span>小金井 宮地楽器ホール・10:30〜</span></span><span class="wk-fit">◎ 未就学・小学生</span></li>
-        <li><span class="wk-d"><b>11/29</b>日</span><span class="wk-t"><b>小平マルシェ vol.27（village green・天神町）</b><span>village green・10:30〜</span></span><span class="wk-fit">○ 未就学・小学生</span></li>
-        <li><span class="wk-d"><b>11/29</b>日</span><span class="wk-t"><b>劇団どろんこ座のクリスマス紙芝居とオーナメント作り（西東京市・エクラアニマル だるま堂）</b><span>エクラアニマル だるま堂・13:30〜</span></span><span class="wk-fit">◎ 未就学</span></li>
-        <li><span class="wk-d"><b>11/29</b>日</span><span class="wk-t"><b>ミュージカル「白雪姫」（東久留米市立生涯学習センター まろにえホール）</b><span>東久留米市立生涯学習センター ホール・14:00〜</span></span><span class="wk-fit">◎ 未就学・小学生</span></li>
-      </ul>
-      <a class="pc-more" href="/calendar.html">おでかけカレンダーで、先の予定まで見る →</a>
-    </section>
+        <li data-ages="pre elem"><a href="/calendar.html#2026-11-29"><span class="wk-tm">10:00</span><span class="wk-t"><b>こだいら自由遊びの会「プレーパーク（冒険遊び場）」小平中央公園の雑木林</b><small>小平中央公園</small><span class="wk-fit" aria-label="赤ちゃん ひと工夫・未就学 ぴったり・小学生 ぴったり">👶△ 🧒◎ 🎒◎</span></span></a></li>
+        <li data-ages="baby pre elem"><a href="/calendar.html#2026-11-29"><span class="wk-tm">10:30</span><span class="wk-t"><b>小金井市「子どもの権利の日のつどい」と「じどうかんフェスティバル2026」</b><small>小金井 宮地楽器ホール</small><span class="wk-fit" aria-label="赤ちゃん だいじょうぶ・未就学 ぴったり・小学生 ぴったり">👶○ 🧒◎ 🎒◎</span></span></a></li>
+        <li data-ages="pre elem"><a href="/calendar.html#2026-11-29"><span class="wk-tm">10:30</span><span class="wk-t"><b>小平マルシェ vol.27</b><small>village green（小平）</small><span class="wk-fit" aria-label="赤ちゃん ひと工夫・未就学 だいじょうぶ・小学生 だいじょうぶ">👶△ 🧒○ 🎒○</span></span></a></li>
+        <li data-ages="pre elem"><a href="/calendar.html#2026-11-29"><span class="wk-tm">13:30</span><span class="wk-t"><b>劇団どろんこ座のクリスマス紙芝居とオーナメント作り</b><small>エクラアニマル だるま堂（西東京）</small><span class="wk-fit" aria-label="赤ちゃん ひと工夫・未就学 ぴったり・小学生 だいじょうぶ">👶△ 🧒◎ 🎒○</span></span></a></li>
+        <li data-ages="baby pre elem"><a href="/calendar.html#2026-11-29"><span class="wk-tm">14:00</span><span class="wk-t"><b>ミュージカル「白雪姫」</b><small>東久留米市立生涯学習センター ホール</small><span class="wk-fit" aria-label="赤ちゃん だいじょうぶ・未就学 ぴったり・小学生 ぴったり">👶○ 🧒◎ 🎒◎</span></span></a></li>
+      </ul></div>
+      <p class="wk-none" hidden>この条件の予定は、カレンダーで先の週もどうぞ</p>
+      <a class="more" href="/calendar.html">ほかに1件。カレンダーで見る</a>
+    </div></section>
     <!-- WEEKEND:END -->
 
-<nav class="pagenav wrap" aria-label="このページの中身">
-  <a href="/calendar.html">おでかけカレンダー</a>
-  <a href="#issue">最新号を読む</a>
-  <a href="#tools">カレンダー・マップ・バックナンバー</a>
-  <a href="#contact">お問い合わせ</a>
-</nav>
-
-<main>
-  <section id="story" class="wrap">
-    <div class="stop"><span class="pin"></span><span class="label">About</span></div>
-    <h2>わが子との大切な時間を、想い出に。</h2>
-    <div class="story">
-      <p>公園も、季節のお祭りも、子どもと過ごせる場所がたくさんあるのに、毎日はあっという間で、気づくと「あのイベント、終わってた…」ということ、ありませんか。</p>
-      <p>わが家もそうでした。だからこそ、近くの子連れおでかけ情報を定期的にまとめて、家族の予定を少し先まで立てられたら——そんな思いでこの通信を始めました。</p>
-      <p>同じ子育て中のご家庭に役立ててもらえたら嬉しいです。載せる行き先は市境をまたぐので、西東京や小金井、東久留米のイベントも入ります。いい場所を見つけたら、ぜひ教えてくださいね。みんなで少しずつ、いい「おでかけの地図」を育てていけたらと思っています。</p>
-      <p class="origin">名前の「ぼんぼやーじゅ」は、フランス語の Bon Voyage＝「よい旅を」から。大げさな旅でなくても、週末のちょっとしたお出かけが、家族のいい時間になりますように。</p>
-    </div>
-  </section>
-
-  <section id="about" class="wrap">
-    <div class="stop"><span class="pin"></span><span class="label">Weekly letter</span></div>
-    <h2>こんな通信です</h2>
-    <p class="section-lede">むずかしい情報集めはこちらで。毎週ひとつ「これ行っとこ」が決まる、そんなおたよりを目指しています。日付や締切は、市や施設のページで一件ずつ確かめています。</p>
-    <div class="cards">
-      <div class="card">
-        <div class="kicker"><span class="em">🎈</span>今週の一推し</div>
-        <p>週末の天気とあわせて「今週はこれ」を、地元目線でひとつ。子連れで行きやすいかのメモつき。</p>
-      </div>
-      <div class="card">
-        <div class="kicker"><span class="em">🗓️</span>イベント先取り情報</div>
-        <p>連休の予約解禁日や前売りの発売など、早めに知っておくと動きやすい情報を、先回りしてお伝えします。</p>
-      </div>
-      <div class="card">
-        <div class="kicker"><span class="em">🌤️</span>天気に合わせた提案</div>
-        <p>崩れそうな週末は、涼しい室内やその日の館内イベントまで。無理なく過ごせる候補を添えます。</p>
-      </div>
-    </div>
-
-    <!-- 行き先の範囲。市名ではなく「何分で行けるか」で並べる。
-         親は市境ではなく所要時間で行き先を決めるため。市名は括弧で添える（検索対策はこれで足りる）。 -->
-    <h3 class="range-h">どのあたりまで載りますか</h3>
-    <p class="range-lede">花小金井から<b>だいたい30分で行ける範囲</b>のイベントを集めて載せます。連休のおでかけ提案は、もう少し遠出のイベントも集めます。</p>
-    <ul class="range">
-      <li><span class="rk">自転車で</span>
-        <span class="rv">小金井公園（小金井）／小平グリーンロード／中央公民館・図書館／ルネこだいら</span></li>
-      <li><span class="rk">電車・バスで20分まで</span>
-        <span class="rv">多摩六都科学館・田無アスタ（西東京）／イオンモール東久留米・スパジャポ（東久留米）</span></li>
-      <li><span class="rk">連休・ちょっと遠出</span>
-        <span class="rv">江戸東京たてもの園（小金井）／八国山・北山公園（東村山）／所沢・立川・吉祥寺のおでかけ</span></li>
-    </ul>
-  </section>
-
-  <section id="tools" class="wrap">
-    <div class="stop"><span class="pin"></span><span class="label">Tools</span></div>
-    <h2>いつでも見られる5つ</h2>
-    <div class="tools">
-      <a class="tool" href="calendar.html">
-        <span class="tool-ic">📅</span>
-        <span class="tool-body">
-          <b>おでかけカレンダー</b>
-          <span><b>先の予定まで</b>日付から探せます。気になった予定は<b>ワンタップでご自分のカレンダーへ</b>。申込の締切も先のぶんまで出ます</span>
-        </span>
-      </a>
-      <a class="tool" href="map.html">
-        <span class="tool-ic">🗺</span>
-        <span class="tool-body">
-          <b>みんなのおでかけマップ</b>
-          <span><span data-bv-post="on" hidden>「行ってよかった」を地元の家庭で持ち寄っている地図。<b>このページから直接書き込めます</b></span><span data-bv-post="off">「行ってよかった」を地元の家庭で持ち寄っている地図。<b>LINEでひとことお寄せいただけます</b></span></span>
-        </span>
-      </a>
-      <a class="tool" href="entei.html">
-        <span class="tool-ic">🏫</span>
-        <span class="tool-body">
-          <b>こだいら幼稚園だより</b>
-          <span>小平の私立幼稚園・こども園15園の、<b>在園していなくても行ける会</b>。園庭開放・未就園児の会・説明会を日付順に。<b>幼稚園マップ</b>から各園のホームページへ</span>
-        </span>
-      </a>
-      <a class="tool" href="cafe.html">
-        <span class="tool-ic">☕</span>
-        <span class="tool-body">
-          <b>子連れで入りやすいカフェ</b>
-          <span>花小金井のまわりの、<b>キッズスペースや子ども用の席がある</b>カフェ。お店の案内に書いてある子連れのことだけを、<b>カフェマップ</b>とお店ごとにまとめています</span>
-        </span>
-      </a>
-      <a class="tool" href="teirei.html">
-        <span class="tool-ic">📚</span>
-        <span class="tool-body">
-          <b>児童館・図書館・子育てひろばの定例</b>
-          <span>図書館のおはなし会・絵本のへや、児童館のこども広場など、<b>毎月くり返す無料の会</b>。年齢でしぼって、これから2週間の日がわかります</span>
-        </span>
-      </a>
-      <a class="tool" href="issues.html">
-        <span class="tool-ic">📮</span>
-        <span class="tool-body">
-          <b>バックナンバー</b>
-          <span>これまでにお届けした号を<b>そのまま読めます</b>。あとから取り下げた記載には、訂正を添えています</span>
-        </span>
-      </a>
-    </div>
-    <p class="support-line">通信も、いつでも見られるこの5つも、どなたでも無料でお使いいただけます。</p>
-    <p class="support-line">ChatGPTやGeminiなど、チャット型のAIをお使いの方へ　→　<a href="/ai/">AIに聞くためのおでかけ一覧</a></p>
-  </section>
-
-  <section id="issue" class="wrap">
-    <div class="stop"><span class="pin"></span><span class="label">Latest issue</span></div>
-    <h2>最新号のプレビュー</h2>
-    <p class="section-lede">実際にお届けしている通信の一例です。読みやすいプレーンな文章で、そのままスマホで開けます。</p>
-
+  <section class="sample" id="sample" aria-labelledby="sample-h"><div class="in">
+        <h2 class="sample-h" id="sample-h">こんなふうに届きます</h2>
     <!-- ISSUE:START 自動で書き換わる。手で直さない -->
-    <article class="issue">
-      <div class="issue-top">
-        <span class="t">ぼんぼやーじゅ通信</span>
-        <span class="d">2026 / 11 / 25（水）号</span>
-      </div>
-      <div class="issue-body">
-        <p class="issue-asof">この号は <b>2026 / 11 / 25（水）</b> にお届けした内容です。「今週末」「本日」はその時点のことなので、いまの予定は<a href="/calendar.html">おでかけカレンダー</a>でご確認ください。</p>
-        <p class="issue-legend">〔目安〕👶あかちゃん(0-2) ／ 🧒未就学(3-6) ／ 🎒小学生　◎ぴったり ○だいじょうぶ △ひと工夫</p>
-
-        <div class="blk">
-          <h3>今週の一推し</h3>
-          <div class="item">
-            <div class="h"><span class="em">🎈</span>29日（日）は、中央公園の雑木林でプレーパーク</div>
-            <div class="m">穴掘り、木工作、ハンモック、ハイジブランコ。大人が見守るなかで自由に遊べます。10時ごろ〜日没、申込なし（カンパ100円）。鷹の台駅から徒歩2分。 雑木林での開催は今年最後。汚れてもよい服と着替えを。</div>
-            <div class="ages">👶 △　🧒 <b>◎</b>　🎒 <b>◎</b></div>
+        <figure class="phone" aria-label="11/18（水）にLINEで届いた号">
+          <div class="ph-screen">
+            <div class="ln-top" aria-hidden="true"><span class="ln-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><b>ぼんぼやーじゅ通信</b><span class="ln-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span><span class="ln-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+            <div class="ln-body">
+              <p class="ln-day"><span>11/18（水）</span></p>
+              <div class="ln-msg">
+                <span class="ph-av" aria-hidden="true"></span>
+                <div class="ln-bubble">【ぼんぼやーじゅ通信 11/18(水)】<br><br>🌤 連休の天気（小平市）: 21(土)〜23(月祝)は晴れ時々くもり・降水20%・最高14〜16℃。朝は2〜3℃まで冷えるので上着を（まだ動きます）。<br><br>■今週の一推し<br>21日(土)は東部公園のみんデパへ<br>花小金井駅から徒歩7分、10:00〜16:00・入場無料。ハンドメイドやグルメのお店、ステージ、ワークショップに、子どもも大人も出られる仮装コンテスト、ピックルボールの体験会も。<br>雨の場合は22日(日)に順延です。<br>👶○ 🧒◎ 🎒◎<br><br>■今週のおでかけ、年齢別に<br>22日はわくわくクリーンフェス、22・23日はサークルフェアも。17件はページで👇<br>👶 赤ちゃん連れ<br><a href="/week/2026-11-18/baby/">https://bonvoya.nicomaru.tokyo/week/2026-11-18/baby/</a><br>🧒 未就学の子<br><a href="/week/2026-11-18/pre/">https://bonvoya.nicomaru.tokyo/week/2026-11-18/pre/</a><br>🎒 小学生<br><a href="/week/2026-11-18/elem/">https://bonvoya.nicomaru.tokyo/week/2026-11-18/elem/</a><br><br>■イベント先取り情報<br>・クリーンフェス（22日）ごみ拾いの締切はきょう18日（午前は満席）<br>・図書館スペシャルおはなし会（12月）花小金井は18日〜受付<br>・下水道館 リース工作（11/21）締切20日／マラカス（12/19）受付20日〜<br><br>カレンダー・マップ・過去の号は<br><a href="/">https://bonvoya.nicomaru.tokyo/</a></div>
+                <span class="ln-time">9:02</span>
+              </div>
+            </div>
+            <div class="ln-input" aria-hidden="true"><span class="ln-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="ln-field">Aa</span><span class="ln-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5"/></svg></span></div>
           </div>
+        </figure>
+    <!-- ISSUE:END -->
+        <div class="after">
+          <p>こんな号が、毎週水曜の朝に届きます</p>
+          <a class="btn-line btn-sm" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" data-pos="見本のあと"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.75 6.36 2.75 10.5c0 3.7 3.3 6.8 7.78 7.4.3.06.71.2.81.46.09.24.06.6.03.85l-.13.79c-.04.24-.19.93.82.51 1.01-.42 5.45-3.21 7.44-5.5 1.37-1.5 2.02-3.03 2.02-4.51C21.25 6.36 17.1 3 12 3Z"/></svg><span>LINEで受け取る<small>（無料）</small></span></a>
         </div>
+      </div></section>
 
-        <div class="blk">
-          <h3>イベント先取り情報</h3>
-          <ul class="takeaway">
-            <li>図書館スペシャルおはなし会（12月）喜平・大沼は25日〜、津田は12/1〜受付</li>
-            <li>東村山の親子観劇会（12/6）申込12/4正午まで</li>
-            <li>裂き織りコースター（12/20）申込12/6まで</li>
+
+  <section id="tools" aria-labelledby="tools-h">
+    <div class="in">
+      <h2 class="h2" id="tools-h"><small>いつでも見られる</small>おでかけツール</h2>
+      <nav class="tools-grid" aria-label="いつでも見られるページ">
+        <a class="tool big" href="/calendar.html"><i class="c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><b>カレンダー</b><span>日付でさがす</span></a>
+        <a class="tool big" href="/map.html"><i class="c-leaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg></i><b>マップ</b><span>近くでさがす</span></a>
+        <a class="tool" href="/teirei.html"><i class="c-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg></i><b>児童館・図書館</b></a>
+        <a class="tool" href="/entei.html"><i class="c-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></i><b>幼稚園だより</b></a>
+        <a class="tool" href="/cafe.html"><i class="c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.5 1 2.5M12 3.5c0 1 1 1.5 1 2.5"/></svg></i><b>子連れカフェ</b></a>
+        <a class="tool" href="/issues.html"><i class="c-lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></i><b>バックナンバー</b></a>
+      </nav>
+    </div>
+  </section>
+
+
+  <section class="join" id="tomodachi" aria-labelledby="join-h">
+    <div class="in">
+      <img class="join-mk" src="/assets/brand/logo-mark.svg" alt="" width="54" height="75" loading="lazy">
+      <h2 class="h2" id="join-h">次の水曜から、<br>LINEに届きます</h2>
+      <a class="btn-line" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" data-pos="いちばん下">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.75 6.36 2.75 10.5c0 3.7 3.3 6.8 7.78 7.4.3.06.71.2.81.46.09.24.06.6.03.85l-.13.79c-.04.24-.19.93.82.51 1.01-.42 5.45-3.21 7.44-5.5 1.37-1.5 2.02-3.03 2.02-4.51C21.25 6.36 17.1 3 12 3Z"/></svg>
+        <span>LINEで受け取る<small>（無料）</small></span>
+      </a>
+      <p class="ease ease-b"><span>お名前の入力なし・</span><span>いつでも解除できます</span></p>
+      <div><div class="qr"><img src="/assets/line-qr.png" alt="LINEの友だち追加のQRコード" width="96" height="96" loading="lazy"><span>パソコンでご覧の方は、<br>スマホのカメラで読み取って</span></div></div>
+      <button type="button" class="share-btn" data-share data-goatcounter-click="友だちに教える">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
+        <span>友だちに教える</span>
+      </button>
+      <p class="share-note" hidden>リンクをコピーしました。LINEやメッセージに貼ってください。</p>
+    </div>
+  </section>
+
+  <section class="more-info" id="contact" aria-label="くわしく">
+    <div class="in">
+      <details id="story">
+        <summary>この通信について</summary>
+        <div class="body">
+          <p>子どもと行ける場所はたくさんあるのに、気づくと「あのイベント、終わってた…」。わが家もそうでした。近くのおでかけ情報を毎週まとめて、家族の予定を少し先まで立てられたら——と始めた通信です。</p>
+          <p>載せるのは、花小金井からだいたい30分で行ける範囲。小金井公園や多摩六都科学館など、となりの市の催しも入ります。</p>
+          <p>名前は、フランス語の Bon Voyage＝「よい旅を」から。週末のちょっとしたおでかけが、家族のいい時間になりますように。</p>
+        </div>
+      </details>
+      <details>
+        <summary>ご利用にあたって</summary>
+        <div class="body">
+          <ul>
+            <li>日程・料金は変わることがあります。おでかけ前に各公式サイトでご確認ください。</li>
+            <li>この通信は無料です。料金をいただくことはありません。</li>
+            <li>LINEの友だち追加で、お名前などの入力はいりません。<a href="/tokushoho.html">免責事項・個人情報の取り扱い</a></li>
           </ul>
         </div>
-      </div>
-    </article>
-    <!-- ISSUE:END -->
-  </section>
-
-  <section id="trust" class="wrap">
-    <div class="stop"><span class="pin"></span><span class="label">Good to know</span></div>
-    <h2>安心して使っていただくために</h2>
-    <div class="trust">
-      <div class="row"><span class="k">・</span><span>掲載している日程・料金は変わることがあります。おでかけ前に各公式サイトで最終確認をお願いします。</span></div>
-      <div class="row"><span class="k">・</span><span>いただいた個人情報は配信の宛先にのみ使い、第三者には共有しません。始めたばかりの取り組みのため、予告なく内容を変更する場合があります。</span></div>
-      <div class="row"><span class="k">・</span><span>この通信は無料です。<b>料金をいただくことはありません。</b><a href="tokushoho.html">免責事項・個人情報の取り扱い</a>もあわせてご確認ください。</span></div>
-    </div>
-  </section>
-
-  <section id="tomodachi" class="wrap" style="padding-top:1rem;">
-    <div class="closing">
-      <div class="closing-body">
-        <div class="stop" style="justify-content:center;"><span class="pin"></span><span class="label">Join</span></div>
-        <h2 style="margin-bottom:.6rem;"><span style="display:inline-block">毎週水曜の朝、</span><span style="display:inline-block">LINEで</span><span style="display:inline-block">受け取りませんか</span></h2>
-        <p class="section-lede" style="margin:0 auto 1.5rem;">友だち追加だけで、次の水曜からお届けします。料金はかかりません。合わなければ、いつでも止められます。</p>
-        <a class="btn btn-line" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" style="margin:0 auto;">
-          <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.75 6.36 2.75 10.5c0 3.7 3.3 6.8 7.78 7.4.3.06.71.2.81.46.09.24.06.6.03.85l-.13.79c-.04.24-.19.93.82.51 1.01-.42 5.45-3.21 7.44-5.5 1.37-1.5 2.02-3.03 2.02-4.51C21.25 6.36 17.1 3 12 3Z"/></svg>
-          <span>LINEで友だち追加<span style="white-space:nowrap">（無料）</span></span>
-        </a>
-        <div class="qr-wrap">
-          <img class="qr" src="assets/line-qr.png" alt="ぼんぼやーじゅ通信 友だち追加QRコード" width="150" height="150">
-          <p class="qr-cap">スマホ以外の方は、QRコードから追加できます</p>
+      </details>
+      <details>
+        <summary>お問い合わせ・情報をお寄せいただく</summary>
+        <div class="body">
+          <ul>
+            <li>イベントや講座の情報（チラシのPDFやページのURL）。日程を確かめて、通信とカレンダーに載せます。掲載は無料です。</li>
+            <li>チラシ・ポスターを置いていただける施設・お店の方</li>
+            <li>掲載内容のご指摘・訂正。すぐ直して、次の号でお知らせします。</li>
+          </ul>
+          <p><a class="mail" href="mailto:tokyo.papa.home@gmail.com">tokyo.papa.home@gmail.com</a><br>
+          LINEで受け取っている方は、トークに送っていただくのがいちばん早いです。</p>
+          <p>発行：ぼんぼやーじゅ通信の会（小平市・花小金井）／小平市民活動支援センター あすぴあ 登録団体（第254号）</p>
         </div>
-        <button type="button" class="share-btn" data-share data-goatcounter-click="友だちに教える">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
-          <span>友だちに教える</span>
-        </button>
-        <p class="share-note" hidden>リンクをコピーしました。LINEやメッセージに貼ってください。</p>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="wrap">
-    <div class="stop"><span class="pin"></span><span class="label">Contact</span></div>
-    <h2>お問い合わせ</h2>
-    <p class="section-lede">LINEをお使いでない方も、こちらからご連絡いただけます。
-      施設・お店・団体の方からのご連絡も歓迎しています。</p>
-
-    <div class="contact">
-      <ul class="contact-list">
-        <li><b>イベントや講座の情報をお寄せいただく</b><span class="tiny">チラシのPDFやページのURLをお送りください。日程を確認のうえ、通信とカレンダーに載せます。掲載は無料です。</span></li>
-        <li><b>チラシ・ポスターを置いていただける</b><span class="tiny">施設・お店に置いていただける場合、こちらからお届けにあがります。</span></li>
-        <li><b>掲載内容のご指摘・訂正のお願い</b><span class="tiny">間違いはすぐ直して、次の号でお知らせします。</span></li>
-        <li><b>取材・協賛・そのほかのご相談</b><span class="tiny">地域の子育て家庭に届く場をお探しの事業者の方も、お気軽にどうぞ。</span></li>
-      </ul>
-
-      <div class="contact-mail">
-        <p class="contact-lb">メールでご連絡ください</p>
-        <p class="contact-addr"><a href="mailto:tokyo.papa.home@gmail.com">tokyo.papa.home@gmail.com</a></p>
-        <p class="tiny">発行：ぼんぼやーじゅ通信の会（小平市・花小金井）／小平市民活動支援センター あすぴあ 登録団体（第254号）<br>
-          平日は別の仕事をしているため、お返事に数日いただくことがあります。</p>
-      </div>
-
-      <p class="contact-line">すでにLINEで受け取っている方は、<b>そのままトークに送っていただくのがいちばん早い</b>です。</p>
+      </details>
     </div>
   </section>
 </main>
-</div>
-
-<aside class="side side-l" aria-label="いつでも見られる5つ">
-  <section class="pc-card" aria-labelledby="tools-h">
-    <p class="pc-kicker">TOOLS</p>
-    <h2 class="pc-h" id="tools-h">いつでも見られる5つ</h2>
-    <nav class="pc-tools" aria-label="いつでも見られる5つ">
-      <a href="/calendar.html"><span class="pc-ic ic-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="pc-tt"><b>おでかけカレンダー</b><span>日付から探せる・締切も</span></span></a>
-      <a href="/map.html"><span class="pc-ic ic-leaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="pc-tt"><b>おでかけマップ</b><span>地元の家庭のおすすめ</span></span></a>
-      <a href="/entei.html"><span class="pc-ic ic-mari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span><span class="pc-tt"><b>こだいら幼稚園だより</b><span>幼稚園・こども園15園</span></span></a>
-      <a href="/cafe.html"><span class="pc-ic ic-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.5 1 2.5M12 3.5c0 1 1 1.5 1 2.5"/></svg></span><span class="pc-tt"><b>子連れで入りやすいカフェ</b><span>キッズスペースのあるお店</span></span></a>
-      <a href="/teirei.html"><span class="pc-ic ic-blush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg></span><span class="pc-tt"><b>児童館・図書館の定例</b><span>おはなし会・こども広場</span></span></a>
-      <a href="/issues.html"><span class="pc-ic ic-lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="pc-tt"><b>バックナンバー</b><span>これまでの通信</span></span></a>
-    </nav>
-  </section>
-  <section class="pc-card pc-qr" aria-labelledby="qr-h">
-    <h2 class="pc-h" id="qr-h">スマホで受け取る</h2>
-    <img src="assets/line-qr.png" alt="LINEの友だち追加のQRコード" width="132" height="132" loading="lazy">
-    <p>スマホのカメラで読み取ると、LINEの友だち追加の画面が開きます。</p>
-    <button type="button" class="share-btn" data-share data-goatcounter-click="友だちに教える">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
-      <span>友だちに教える</span>
-    </button>
-    <p class="share-note" hidden>リンクをコピーしました。LINEやメッセージに貼ってください。</p>
-  </section>
-</aside>
-
-<aside class="side side-r" aria-label="最新号とバックナンバー">
-    <!-- ISSUE-SIDE:START 自動で書き換わる。手で直さない -->
-    <section class="pc-card pc-latest" aria-labelledby="latest-h">
-      <p class="pc-kicker">LATEST</p>
-      <h2 class="pc-h" id="latest-h">最新号　11/25（水）号</h2>
-      <div class="pc-latest-box">
-        <span class="pc-tag">今週の一推し</span>
-        <h3>29日（日）は、中央公園の雑木林でプレーパーク</h3>
-        <p>穴掘り、木工作、ハンモック、ハイジブランコ。大人が見守るなかで自由に遊べます。10時ごろ〜日没、申込なし（カンパ100円）。雑木林での開催は今年最後。汚れてもよい服と着替えを。</p>
-        <div class="ages">👶 △　🧒 <b>◎</b>　🎒 <b>◎</b></div>
-      </div>
-      <a class="pc-more" href="#issue">この号をぜんぶ読む →</a>
-    </section>
-    <section class="pc-card pc-backs" aria-labelledby="back-h">
-      <p class="pc-kicker">BACK NUMBERS</p>
-      <h2 class="pc-h" id="back-h">バックナンバー</h2>
-      <ul class="pc-backlist">
-        <li><a href="/issues.html"><span class="bd">11/18号</span><span class="bt">21日（土）は東部公園のみんデパへ</span></a></li>
-        <li><a href="/issues.html"><span class="bd">11/11号</span><span class="bt">14日（土）は産業まつりと、たのつくフェスへ</span></a></li>
-        <li><a href="/issues.html"><span class="bd">11/4号</span><span class="bt">7日（土）は、昼はたけのこ公園、夕方は小金井公園へ</span></a></li>
-        <li><a href="/issues.html"><span class="bd">10/28号</span><span class="bt">小川パレット オープン</span></a></li>
-        <li><a href="/issues.html"><span class="bd">10/21号</span><span class="bt">小金井公園コスモスまつり</span></a></li>
-      </ul>
-      <a class="pc-more" href="/issues.html">バックナンバーをすべて見る →</a>
-    </section>
-    <!-- ISSUE-SIDE:END -->
-  <section class="pc-card pc-pub" aria-labelledby="pub-h">
-    <h2 class="pc-h" id="pub-h">発行</h2>
-    <p>ぼんぼやーじゅ通信の会<br>小平市民活動支援センター あすぴあ<br>登録団体（第254号）</p>
-    <p class="pc-note">日付や締切は、市や施設、主催者の公式の告知で一件ずつ確かめています。</p>
-    <a class="pc-more" href="#contact">お問い合わせ →</a>
-  </section>
-</aside>
-</div>
 
 <footer>
-  <div class="wrap">
-    <div class="fmark">ぼんぼやーじゅ通信</div>
-
-    <div class="fsns">
-      <div class="fsns-lead">InstagramとThreadsでも、おでかけ情報をお届けしています。</div>
-      <div class="fsns-row">
-        <a href="https://www.instagram.com/bonvoya_tokyo/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/>
-          </svg>
-          Instagram <span class="at">@bonvoya_tokyo</span>
-        </a>
-        <a href="https://www.threads.com/@bonvoya_tokyo" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12.2 21C7.2 21 4 17.6 4 12s3.2-9 8.2-9c3.6 0 6.1 1.6 7.2 4.4"/>
-            <path d="M15.6 13.6c0 2-1.7 3.3-3.6 3.3-1.6 0-2.9-.8-2.9-2.2 0-1.5 1.4-2.3 3.3-2.3 2.9 0 5 1.1 5 3.6 0 1.6-.9 2.9-2.2 3.6"/>
-          </svg>
-          Threads <span class="at">@bonvoya_tokyo</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="fsmall">小平の子育て家庭のための、週末おでかけ便。<br>
-      発行：ぼんぼやーじゅ通信の会　お問い合わせ: <a href="mailto:tokyo.papa.home@gmail.com">tokyo.papa.home@gmail.com</a><br>
-      <a href="tokushoho.html">免責事項・個人情報の取り扱い</a><br>
-      © 2026 ぼんぼやーじゅ通信</div>
+  <div class="fmark"><img src="/assets/brand/logo-color.svg" alt="ぼんぼやーじゅ通信 Bon Voyage" width="132" height="132" loading="lazy"></div>
+  <div class="fsns">
+    <a href="https://www.instagram.com/bonvoya_tokyo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a href="https://www.threads.com/@bonvoya_tokyo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 21C7.2 21 4 17.6 4 12s3.2-9 8.2-9c3.6 0 6.1 1.6 7.2 4.4"/><path d="M15.6 13.6c0 2-1.7 3.3-3.6 3.3-1.6 0-2.9-.8-2.9-2.2 0-1.5 1.4-2.3 3.3-2.3 2.9 0 5 1.1 5 3.6 0 1.6-.9 2.9-2.2 3.6"/></svg>Threads</a>
   </div>
+  <div class="fsmall"><a href="/tokushoho.html">免責事項・個人情報の取り扱い</a><br>© 2026 ぼんぼやーじゅ通信</div>
 </footer>
 
+<script>
+// 今週末のしぼる: 日（d:日付）か年齢（a:baby など）。◎か○の催しを残す
+(function () {
+  var box = document.getElementById('weekend'); if (!box) return;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.wk-f button'); if (!b) return;
+    var f = b.getAttribute('data-f'), shown = 0;
+    box.querySelectorAll('.wk-f button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    box.querySelectorAll('.wk-g').forEach(function (g) {
+      var dayOk = f.indexOf('d:') !== 0 || g.getAttribute('data-day') === f.slice(2), n = 0;
+      g.querySelectorAll('li').forEach(function (li) {
+        var ok = dayOk && (f.indexOf('a:') !== 0 || (' ' + li.getAttribute('data-ages') + ' ').indexOf(' ' + f.slice(2) + ' ') >= 0);
+        li.hidden = !ok; if (ok) n++;
+      });
+      g.hidden = !n; shown += n;
+    });
+    var none = box.querySelector('.wk-none'); if (none) none.hidden = shown > 0;
+  });
+})();
+// 次の号（水曜）の日付。水曜の朝9時までは、その日
+(function () {
+  var el = document.getElementById('next-issue'); if (!el) return;
+  var d = new Date(Date.now() + 9 * 3600e3), w = d.getUTCDay(), add = (3 - w + 7) % 7;
+  if (add === 0 && d.getUTCHours() >= 9) add = 7;
+  var n = new Date(d.getTime() + add * 864e5);
+  el.textContent = '次は ' + (n.getUTCMonth() + 1) + '/' + n.getUTCDate() + '（水）';
+})();
+</script>
 <!-- BV_POST_MODE: off -->
 </body>
 </html>

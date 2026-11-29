@@ -362,7 +362,7 @@
     function sheetRoom() {
       if (getComputedStyle(card).position !== 'fixed') return;
       var top = window.innerHeight - card.offsetHeight, r = mapEl.getBoundingClientRect(), nav = 0;
-      var bar = document.querySelector('.bvnav'); if (bar && /sticky|fixed/.test(getComputedStyle(bar).position)) nav = bar.getBoundingClientRect().bottom;
+      var bar = document.querySelector('.bvnav-in'); if (bar && /sticky|fixed/.test(getComputedStyle(bar).position)) nav = bar.getBoundingClientRect().bottom;
       var need = r.bottom - top; if (need > 0) window.scrollBy(0, Math.min(need, Math.max(0, r.top - nav - 4)));
     }
     function panInto(it) {

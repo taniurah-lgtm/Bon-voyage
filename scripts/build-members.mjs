@@ -322,8 +322,7 @@ ${issueHTML}
   <p class="note" style="margin-top:1.6rem"><b>📅</b> は Google カレンダーに直接ひらく形、<b>📄</b> はカレンダーのファイル(.ics)を保存する形です（iPhone・Apple カレンダーの方は 📄、Android の方もどちらでも使えます）。リマインダーはカレンダー側でお好みに設定できます。日程・料金は変わることがあるので、おでかけ前に各公式でご確認ください。</p>`;
 
 // ---- ページ本体のCSS（カレンダー・地図の見た目は外部ファイル）------------------
-const CSS = `:root{--ground:#FBFAF5;--surface:#FFFFFF;--surface-2:#F5F2EA;--ink:#34434C;--ink-soft:#63727B;--ink-faint:#97A2AA;--sky:#4FA3C4;--sky-deep:#2C7C9E;--sky-wash:#E9F4F7;--marigold:#EBA24A;--marigold-wash:#FBEEDA;--marigold-ink:#8A5A12;--on-sky:#FFFFFF;--danger-ink:#B4453C;--leaf:#74AE71;--line:#ECE7DB;--line-strong:#DCD5C6;--radius:18px;--radius-sm:14px;--shadow-soft:0 2px 20px rgba(52,67,76,.05);--maru:"Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans JP","Segoe UI",sans-serif;--body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP","Segoe UI",Meiryo,sans-serif;--script:Georgia,"Times New Roman",serif;}
-@media (prefers-color-scheme:dark){:root{--ground:#131F28;--surface:#1A2831;--surface-2:#21333D;--ink:#ECF2F4;--ink-soft:#AAB9C1;--ink-faint:#7B8C95;--sky:#6FBAD9;--sky-deep:#9AD4EA;--sky-wash:#1D3944;--marigold:#F0AE5E;--marigold-wash:#362F1F;--marigold-ink:#F0AE5E;--on-sky:#0E1A22;--danger-ink:#F2938A;--leaf:#8FC489;--line:#293B45;--line-strong:#38505C;--shadow-soft:0 2px 22px rgba(0,0,0,.22);}}
+const CSS = `:root{--ground:#FBF7EF;--surface:#FFFFFF;--surface-2:#F4EEE3;--ink:#2F3E48;--ink-soft:#56656E;--ink-faint:#5F6C74;--sky:#4FA3C4;--sky-deep:#246E8C;--sky-wash:#E9F4F7;--marigold:#EBA24A;--marigold-wash:#FBEEDA;--marigold-ink:#8A5A12;--on-sky:#FFFFFF;--danger-ink:#B4453C;--leaf:#74AE71;--line:#EBE3D4;--line-strong:#DAD0BE;--radius:18px;--radius-sm:14px;--shadow-soft:0 2px 18px rgba(47,62,72,.06);--maru:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Segoe UI",sans-serif;--mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","游明朝",serif;--body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP","Segoe UI",Meiryo,sans-serif;--script:Georgia,"Times New Roman",serif;}
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1;}
@@ -338,13 +337,14 @@ body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);
 .toc a{font-size:.85rem;font-weight:700;color:var(--sky-deep);text-decoration:none;background:var(--sky-wash);border:1px solid var(--line);border-radius:999px;padding:.4rem .85rem;}
 .wrap{max-width:44rem;margin:0 auto;padding:0 1.25rem;}
 a{color:var(--sky-deep);}
-header.h{background:linear-gradient(160deg,var(--sky-wash),var(--marigold-wash));border-bottom:1px solid var(--line);}
+header.h{background:var(--surface-2);border-bottom:1px solid var(--line);}
 .h-in{max-width:44rem;margin:0 auto;padding:1rem 1.25rem .75rem;}
-.eyebrow{font-family:var(--script);font-style:italic;color:var(--marigold);font-size:1rem;}
-h1{font-family:var(--maru);font-weight:800;font-size:1.35rem;margin:.1rem 0 .25rem;letter-spacing:.02em;}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-family:"Klee One",var(--maru);font-weight:600;color:var(--ink-soft);font-size:.95rem;}
+.eyebrow::before{content:"";width:20px;height:28px;background:url("/assets/brand/logo-mark.svg") no-repeat center/contain;}
+h1{font-family:var(--mincho);font-weight:800;font-size:1.4rem;margin:.1rem 0 .25rem;letter-spacing:.04em;}
 .h-in .sub{color:var(--ink-soft);font-size:.93rem;margin:0;}
 main{padding:1.6rem 0 1rem;}
-h2.sec{font-family:var(--maru);font-weight:800;font-size:1.2rem;margin:2.2rem 0 .3rem;display:flex;align-items:center;gap:.4rem;scroll-margin-top:3.6rem;}
+h2.sec{font-family:var(--mincho);font-weight:800;font-size:1.2rem;margin:2.2rem 0 .3rem;display:flex;align-items:center;gap:.4rem;scroll-margin-top:3.6rem;}
 /* 最初の見出しだけ詰める。カレンダーの表が初回スクロールなしで見えるように。 */
 h2.sec-first{margin-top:.4rem;}
 .sec-first + .sec-note{margin-bottom:.2rem;}
@@ -390,15 +390,15 @@ h2.sec-first{margin-top:.4rem;}
 footer{color:var(--ink-soft);font-size:.8rem;text-align:center;padding:2rem 1.25rem 3rem;line-height:1.7;}
 .fmark{font-family:var(--maru);font-weight:800;color:var(--ink-soft);}
 .gate{max-width:24rem;margin:3rem auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.4rem;text-align:center;box-shadow:0 2px 16px rgba(52,67,76,.06);}
-.gate h2{font-family:var(--maru);font-weight:800;font-size:1.15rem;margin:0 0 .4rem;}
+.gate h2{font-family:var(--mincho);font-weight:800;font-size:1.15rem;margin:0 0 .4rem;}
 .gate p{color:var(--ink-soft);font-size:.9rem;margin:0 0 1rem;}
 .gate input{width:100%;font-size:1.05rem;padding:.7rem .8rem;border:1px solid var(--line-strong);border-radius:12px;background:var(--ground);color:var(--ink);}
-.gate button{margin-top:.8rem;width:100%;font-family:var(--maru);font-weight:800;font-size:1.05rem;color:var(--on-sky);background:var(--sky-deep);border:none;border-radius:999px;padding:.75rem;cursor:pointer;}
+.gate button{margin-top:.8rem;width:100%;font-family:var(--maru);font-weight:800;font-size:1.05rem;color:#fff;background:var(--ink);border:none;border-radius:999px;padding:.75rem;cursor:pointer;}
 .gate .err{color:#C0554E;font-size:.86rem;margin-top:.7rem;min-height:1.1em;}
 .gate .hint{font-size:.8rem;color:var(--ink-soft);margin-top:.9rem;}
 .gate .cta{margin-top:1.3rem;padding-top:1.15rem;border-top:1px solid var(--line);}
 .gate .cta .lead{font-size:.85rem;color:var(--ink-soft);margin:0 0 .8rem;line-height:1.7;}
-.gate .join{display:block;font-family:var(--maru);font-weight:800;font-size:1rem;color:#3a2408;background:var(--marigold);border:none;border-radius:999px;padding:.72rem;text-decoration:none;}
+.gate .join{display:flex;align-items:center;justify-content:center;min-height:52px;font-family:var(--maru);font-weight:800;font-size:1rem;color:#fff;background:#00853A;border:none;border-radius:999px;padding:.6rem;text-decoration:none;}
 .gate .more{display:inline-block;margin-top:.75rem;font-size:.82rem;color:var(--sky-deep);text-decoration:none;}
 .gate .peek{margin-top:1rem;font-size:.82rem;color:var(--ink-soft);}
 .gate .peek a{font-weight:700;}
@@ -431,6 +431,7 @@ const page = `<!doctype html>${buildStamp()}
 <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="/assets/bv-calendar.css">
 <link rel="stylesheet" href="/assets/bv-map.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Klee+One:wght@600&display=swap">
 <style>${CSS}</style>
 </head>
 <body>

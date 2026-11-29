@@ -46,7 +46,11 @@ function lastSentReport() {
   }
   return path;
 }
-const REPORT_PATH = process.argv[3] || lastSentReport();
+// 2026-11-29 オーナー「11/18のみんデパの時の配信をプレビューで表示しましょう。もっとちゃんとLINE画面っぽく」
+//   → トップの見本は 11/18号に固定する（毎週は差し替えない）。読者より先に今週号が出ることも、もう無い。
+//     別の号に替えるときは、ここの1行を替える（配信済み＝sent.log にある号だけにする）
+const SAMPLE = 'reports/free/2026-11-18.md';
+const REPORT_PATH = process.argv[3] || (existsSync(SAMPLE) ? SAMPLE : lastSentReport());
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // 全角括弧に寄せ、通信のプレーンテキストをHTML向けに整える
@@ -119,60 +123,51 @@ function itemHtml(body) {
           </div>`;
 }
 
-function buildHtml({ dateLabel, sections }) {
-  const find = (re) => sections.find(s => re.test(s.title));
-  const weather = find(/天気/) && !/室内/.test(find(/天気/).title) ? find(/天気/) : sections.find(s => /天気/.test(s.title) && !/室内/.test(s.title));
-  const indoor = sections.find(s => /室内|雨/.test(s.title));
-  const pick = sections.find(s => /一推し|おすすめ/.test(s.title) && !/室内|雨/.test(s.title));
-  const ahead = sections.find(s => /先取り/.test(s.title));
-
-  const blocks = [];
-  if (weather) {
-    blocks.push(`        <div class="blk">
-          <h3>${tidy(weather.title)}</h3>
-          <p class="item m">${tidy(weather.body.join(' '))}</p>
-        </div>`);
-  }
-  if (indoor) {
-    blocks.push(`        <div class="blk">
-          <h3>${tidy(indoor.title)}</h3>
-${splitItems(indoor.body).map(itemHtml).join('\n')}
-        </div>`);
-  }
-  if (pick) {
-    blocks.push(`        <div class="blk">
-          <h3>${tidy(pick.title)}</h3>
-${splitItems(pick.body).map(itemHtml).join('\n')}
-        </div>`);
-  }
-  if (ahead) {
-    const items = ahead.body.filter(l => /^[・･]/.test(l)).map(l => `            <li>${tidy(l.replace(/^[・･]\s*/, ''))}</li>`);
-    if (items.length) {
-      blocks.push(`        <div class="blk">
-          <h3>${tidy(ahead.title)}</h3>
-          <ul class="takeaway">
-${items.join('\n')}
-          </ul>
-        </div>`);
-    }
-  }
-
-  return `    <article class="issue">
-      <div class="issue-top">
-        <span class="t">ぼんぼやーじゅ通信</span>
-        <span class="d">${esc(dateLabel)}</span>
-      </div>
-      <div class="issue-body">
-        <p class="issue-asof">この号は <b>${esc(dateLabel.replace(/号$/, ''))}</b> にお届けした内容です。「今週末」「本日」はその時点のことなので、いまの予定は<a href="/calendar.html">おでかけカレンダー</a>でご確認ください。</p>
-        <p class="issue-legend">〔目安〕👶あかちゃん(0-2) ／ 🧒未就学(3-6) ／ 🎒小学生　◎ぴったり ○だいじょうぶ △ひと工夫</p>
-
-${blocks.join('\n\n')}
-      </div>
-    </article>`;
+// 2026-11-29 作り直し: 「こんなふうに届きます」。実際に送った号の本文を、そのまま LINE のトーク画面の形で見せる
+//   （上のバー・日付・アイコンと吹き出し・時刻・下の入力欄）。本文の中のホームページのURLは、サイトの中のリンクにする
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5"/></svg>',
+};
+function lineHtml(text) {
+  return text.split(/\r?\n/).map((l) => {
+    const t = esc(l.replace(/\s+$/, ''));
+    return t.replace(/https:\/\/bonvoya\.nicomaru\.tokyo(\/[^\s<]*)?/g, (u, p) => `<a href="${p || '/'}">${u}</a>`);
+  }).join('<br>');
+}
+function buildHtml({ dateLabel, raw }) {
+  const body = raw.replace(/^\s+|\s+$/g, '').replace(/\n{3,}/g, '\n\n');
+  const sent = sentAt(REPORT_PATH);
+  const day = dateLabel.replace(/^\d{4} \/ /, '').replace(/ \/ /g, '/').replace(/号$/, '');
+  return `        <figure class="phone" aria-label="${esc(day)}にLINEで届いた号">
+          <div class="ph-screen">
+            <div class="ln-top" aria-hidden="true"><span class="ln-i">${ICON.back}</span><b>ぼんぼやーじゅ通信</b><span class="ln-i">${ICON.search}</span><span class="ln-i">${ICON.menu}</span></div>
+            <div class="ln-body">
+              <p class="ln-day"><span>${esc(day)}</span></p>
+              <div class="ln-msg">
+                <span class="ph-av" aria-hidden="true"></span>
+                <div class="ln-bubble">${lineHtml(body)}</div>
+                ${sent ? `<span class="ln-time">${esc(sent)}</span>` : ''}
+              </div>
+            </div>
+            <div class="ln-input" aria-hidden="true"><span class="ln-i">${ICON.plus}</span><span class="ln-field">Aa</span><span class="ln-i">${ICON.mic}</span></div>
+          </div>
+        </figure>`;
 }
 
-// PCのトップの右の列（最新号の抜き書き＋バックナンバー）。2026-10-26 オーナー: PCは3列に。スマホには出さない
-// ★プレビューと同じく、送った号（sent.log）だけから作る
+// 送った時刻（sent.log の3列目・UTC）を、日本時間の「9:01」に
+function sentAt(path) {
+  try {
+    const row = readFileSync('reports/free/sent.log', 'utf8').split(/\r?\n/).map((l) => l.split('\t')).find((c) => c[1] === path);
+    if (!row || !row[2]) return '';
+    const d = new Date(Date.parse(row[2]) + 9 * 3600e3);
+    return `${d.getUTCHours()}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+  } catch { return ''; }
+}
+
 function sentReports() {
   const log = 'reports/free/sent.log';
   if (!existsSync(log)) return [];
@@ -208,30 +203,18 @@ function sideHtml(latestPath, { dateLabel, sections }) {
     t = t.split(/\s*〜|\s+(?=\d{1,2}\/\d|\d{1,2}:\d{2}|土日)/)[0];
     return { md: mdOf(p), t: t.length > 30 ? t.slice(0, 29) + '…' : t };
   });
-  const issueMd = dateLabel.replace(/^\d{4} \/ /, '').replace(/ \/ /g, '/');
-  return `    <section class="pc-card pc-latest" aria-labelledby="latest-h">
-      <p class="pc-kicker">LATEST</p>
-      <h2 class="pc-h" id="latest-h">最新号　${esc(issueMd)}</h2>
-${title ? `      <div class="pc-latest-box">
-        <span class="pc-tag">今週の一推し</span>
-        <h3>${tidy(title)}</h3>
-        ${excerpt ? `<p>${tidy(excerpt)}</p>` : ''}
-        ${agesHtml(ages)}
-      </div>
-` : ''}      <a class="pc-more" href="#issue">この号をぜんぶ読む →</a>
-    </section>
-    <section class="pc-card pc-backs" aria-labelledby="back-h">
-      <p class="pc-kicker">BACK NUMBERS</p>
-      <h2 class="pc-h" id="back-h">バックナンバー</h2>
-      <ul class="pc-backlist">
-${backs.map((b) => `        <li><a href="/issues.html"><span class="bd">${esc(b.md)}号</span><span class="bt">${tidy(b.t)}</span></a></li>`).join('\n')}
-      </ul>
-      <a class="pc-more" href="/issues.html">バックナンバーをすべて見る →</a>
-    </section>`;
+  const issueMd = dateLabel.replace(/^\d{4} \/ /, '').replace(/ \/ /g, '/').replace(/号$/, '');
+  // 2026-11-29 作り直し: トップの写真に重ねる札（最新号の一推し）。押すと、下の「こんなふうに届きます」へ
+  void desc; void excerpt; void backs;
+  return `    <a class="pick" href="#sample">
+      <span class="tag">最新号 ${esc(issueMd)}・今週の一推し</span>
+      <b>${tidy(title || '今週の号')}</b>
+      <small><span>${esc(ages)}</span><i>中を見る ↓</i></small>
+    </a>`;
 }
 
 const report = readFileSync(REPORT_PATH, 'utf8');
-const parsed = parseReport(report);
+const parsed = { ...parseReport(report), raw: report.replace(/<!--[\s\S]*?-->/g, '') };
 if (!parsed.sections.length) { console.error(`レポートに ■ セクションがありません: ${REPORT_PATH}`); process.exit(1); }
 
 const html = readFileSync(HTML_PATH, 'utf8');

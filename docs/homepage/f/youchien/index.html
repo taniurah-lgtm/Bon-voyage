@@ -6,22 +6,29 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ぼんぼやーじゅ通信｜LINEで友だち追加</title>
 <style>
+/* 2026-11-29 作り直し: チラシから来た人が、1秒だけ見る画面。ロゴとチラシと同じ言葉で「ここで合っている」と分かるように */
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;background:#FBFAF5;color:#34434C;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;background:#FBF7EF;color:#2F3E48;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;}
 .card{max-width:420px;width:100%;}
-.brand{font-size:26px;font-weight:800;letter-spacing:1px;color:#2C7C9E;}
-.sub{font-size:15px;color:#63727B;margin-top:6px;}
-.lead{font-size:17px;line-height:1.6;margin:22px 0 20px;}
-.btn{display:inline-block;background:#2C7C9E;color:#fff;font-size:19px;font-weight:800;text-decoration:none;border-radius:999px;padding:16px 40px;box-shadow:0 8px 22px rgba(44,124,158,.28);}
-.hint{font-size:13px;color:#8a97a0;margin-top:16px;line-height:1.6;}
+.mk{width:44px;height:auto;display:block;margin:0 auto 8px;}
+.wm{font-family:"Klee One",sans-serif;font-weight:600;font-size:18px;letter-spacing:.04em;color:#56656E;margin-bottom:14px;}
+h1{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;font-size:21px;line-height:1.6;letter-spacing:.03em;}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:22px;padding:0 26px;border-radius:999px;background:#2F3E48;color:#fff;font-size:16px;font-weight:800;text-decoration:none;}
+.dots{display:inline-flex;gap:5px;margin-top:18px;}
+.dots i{width:7px;height:7px;border-radius:50%;background:#EE7C64;opacity:.3;animation:b 1s infinite;}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes b{50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.7}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&text=%E3%81%BC%E3%82%93%E3%82%84%E3%83%BC%E3%81%98%E3%82%85%E9%80%9A%E4%BF%A1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&text=%E5%AE%B6%E6%97%8F%E3%81%AE%E5%A4%A7%E5%88%87%E3%81%AA%E9%80%B1%E6%9C%AB%E3%81%AB%E3%80%81%E3%81%99%E3%81%A6%E3%81%8D%E3%81%AA%E6%97%85%E3%82%92&display=swap">
 </head><body>
 <div class="card">
-  <div class="brand">ぼんぼやーじゅ通信</div>
-  <div class="sub">小平の 週末おでかけ便</div>
-  <div class="lead">未就学児・小学生のいるご家庭へ🎈<br>週末のおでかけ情報を、毎週おとどけしています。<br>まずはどんな通信か、ホームページでのぞいてみてください。</div>
-  <a class="btn" id="go" href="/?from=youchien">ホームページを見る →</a>
-  <div class="hint">自動でうつらない場合は、上のボタンを押してください。</div>
+  <img class="mk" src="/assets/brand/logo-mark.svg" alt="" width="44" height="61">
+  <p class="wm">ぼんぼやーじゅ通信</p>
+  <h1>家族の大切な週末に、<br>すてきな旅を</h1>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div><a class="go" id="go" href="/?from=youchien">ひらく →</a></div>
 </div>
 <script src="/assets/analytics.js"></script>
 <script>

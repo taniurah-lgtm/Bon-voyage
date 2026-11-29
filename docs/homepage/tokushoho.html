@@ -21,18 +21,7 @@
     --body: "Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","游ゴシック","Noto Sans JP","Segoe UI",Meiryo,sans-serif;
     --script: Georgia,"Times New Roman","Hiragino Mincho ProN",serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground:#131F28; --surface:#1A2831; --surface-2:#21333D;
-      --ink:#ECF2F4; --ink-soft:#AAB9C1; --ink-faint:#7B8C95;
-      --sky:#6FBAD9; --sky-deep:#9AD4EA; --sky-wash:#1D3944;
-      --marigold:#F0AE5E; --marigold-wash:#362F1F;
-      --line:#293B45; --line-strong:#38505C;
-      --shadow-soft:0 2px 22px rgba(0,0,0,.22);
-    }
-  }
   :root[data-theme="light"]{--ground:#FBFAF5;--surface:#FFFFFF;--surface-2:#F5F2EA;--ink:#34434C;--ink-soft:#63727B;--ink-faint:#97A2AA;--sky:#4FA3C4;--sky-deep:#2C7C9E;--sky-wash:#E9F4F7;--marigold:#EBA24A;--marigold-wash:#FBEEDA;--line:#ECE7DB;--line-strong:#DCD5C6;--shadow-soft:0 2px 20px rgba(52,67,76,.05);}
-  :root[data-theme="dark"]{--ground:#131F28;--surface:#1A2831;--surface-2:#21333D;--ink:#ECF2F4;--ink-soft:#AAB9C1;--ink-faint:#7B8C95;--sky:#6FBAD9;--sky-deep:#9AD4EA;--sky-wash:#1D3944;--marigold:#F0AE5E;--marigold-wash:#362F1F;--line:#293B45;--line-strong:#38505C;--shadow-soft:0 2px 22px rgba(0,0,0,.22);}
 
   * { box-sizing: border-box; }
   body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--body); line-height:1.85; -webkit-font-smoothing:antialiased; font-feature-settings:"palt" 1; }
@@ -43,8 +32,9 @@
   .ghead { background: linear-gradient(160deg, var(--sky-wash), var(--marigold-wash)); border-bottom: 1px solid var(--line); }
   .ghead-in { max-width: 44rem; margin: 0 auto; padding: 2.8rem 1.35rem 2rem; }
   .eyebrow { font-family: var(--script); font-style: italic; font-size: 1.05rem; color: var(--marigold); margin-bottom: .3rem; }
-  h1 { font-family: var(--maru); font-weight: 800; font-size: clamp(1.5rem, 5.4vw, 2.1rem); letter-spacing: .02em; line-height: 1.3; margin: 0 0 .5rem; }
+  h1 { font-family: var(--maru); font-weight: 800; font-size: clamp(1.32rem, 5.4vw, 2.1rem); letter-spacing: .02em; line-height: 1.3; margin: 0 0 .5rem; }
   .ghead .sub { color: var(--ink-soft); font-size: .95rem; }
+  .ghead h1 { font-size: clamp(1.4rem, 6.4vw, 2.1rem); }
 
   main { padding: 2.2rem 0 1rem; }
   h2 { font-family: var(--maru); font-weight: 800; font-size: 1.15rem; margin: 2.2rem 0 .9rem; }
@@ -76,13 +66,23 @@
   }
 </style>
 <script src="/assets/analytics.js" defer></script>
+<link rel="stylesheet" href="/assets/bv-tokens.css">
+<link rel="stylesheet" href="/assets/bv-nav.css">
 </head>
 <body>
+<nav class="bvnav" aria-label="サイト内">
+  <div class="bvnav-in">
+    <a class="bvnav-brand" href="/">ぼんぼやーじゅ通信</a>
+    <div class="bvnav-links">
+      <a class="bvnav-cta" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" data-pos="ナビ">LINE<span class="bv-lg">で受け取る</span></a>
+    </div>
+  </div>
+</nav>
 <header class="ghead">
   <div class="ghead-in">
     <div class="eyebrow">Bon Voyage,</div>
-    <h1>免責事項・個人情報の取り扱い</h1>
-    <p class="sub">ぼんぼやーじゅ通信は、どなたでも無料でお読みいただけます。<b>料金をいただくことはありません。</b></p>
+    <h1><span>免責事項・</span><span>個人情報の取り扱い</span></h1>
+    <p class="sub"><b>どなたでも無料で読めます。</b></p>
   </div>
 </header>
 

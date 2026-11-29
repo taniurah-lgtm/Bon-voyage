@@ -24,11 +24,29 @@
   .issue > summary::before { content: "＋ "; }
   .issue[open] > summary::before { content: "− "; }
   .issue-fix { background: var(--marigold-wash); border: 1px solid var(--marigold); border-radius: 10px; padding: .6rem .8rem; margin: 0 0 .8rem; font-size: .85rem; line-height: 1.8; white-space: normal; }
+  .issue > summary { flex-wrap: wrap; gap: .1rem .7rem; }
+  .issue-d { flex: none; }
+  .issue-t { flex: 1 1 12rem; min-width: 0; word-break: auto-phrase; font-family: var(--body); font-weight: 700; font-size: .86rem; color: var(--ink); line-height: 1.5; }
   .issue-hasfix { margin-left: .5rem; font-weight: 700; font-size: .7rem; color: var(--marigold-ink); background: var(--marigold-wash); border-radius: 999px; padding: .05rem .5rem; }
   .issue-body { margin: 0; padding: 0 1.05rem 1.05rem; font-size: .9rem; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-soft); }
   .nav-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.8rem 0 0; }
   .nav-pills a { font-family: var(--maru); font-weight: 700; font-size: .84rem; text-decoration: none; color: var(--sky-deep); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: .4rem .9rem; }
   .stamp { font-size: .8rem; color: var(--ink-faint); margin-top: 2rem; }
+</style>
+<style>
+  .lv-slim { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; margin: .6rem 0 0; padding: .55rem .8rem; border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--line); font-size: .82rem; line-height: 1.6; color: var(--ink-soft); }
+  .lv-slim span { white-space: normal; }
+  .lv-slim a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: #00853A; color: #fff !important; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .lv-card { margin: 1.4rem 0; padding: 1.1rem 1.1rem 1rem; border-radius: 16px; background: var(--surface-2); border: 1px solid rgba(0,133,58,.35); }
+  .lv-card h2, .lv-card .lv-h { font-family: var(--maru); font-weight: 800; font-size: 1.02rem; line-height: 1.45; margin: 0 0 .4rem; }
+  .lv-card p { margin: 0 0 .75rem; font-size: .88rem; line-height: 1.75; color: var(--ink-soft); }
+  .lv-bs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+  .lv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .4rem 1.4rem; border-radius: 999px; background: #00853A; color: #fff !important;
+    font-weight: 800; font-size: .95rem; text-decoration: none; box-shadow: 0 4px 14px rgba(0,133,58,.25); }
+  .lv-peek { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; font-size: .86rem; color: var(--link-ink); }
+  .lv-note { display: block; margin-top: .55rem; font-size: .74rem; color: var(--ink-soft); }
+  @media (max-width: 480px) { .lv-btn { width: 100%; } }
 </style>
 </head>
 <body>
@@ -46,17 +64,95 @@
   <div class="ghead-in">
     <div class="eyebrow">Bon Voyage,</div>
     <h1>バックナンバー</h1>
-    <p class="sub">これまでにお届けした号を、そのまま読めます。</p>
+    <p class="sub"><span>全19号。</span><span>お届けした日のまま</span><span>（訂正は📝）。</span></p>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="lead">毎週水曜の朝にお届けしている「ぼんぼやーじゅ通信」の過去号です（全16号）。
-    号は<b>お届けした日のまま</b>置いています。あとから取り下げた記載には、上に📝で訂正を添えました。<br>
-    日程・料金は変わることがあります。おでかけの前に各公式でご確認ください。</p>
 
   <details class="issue">
-    <summary>2026年11月4日(水)号</summary>
+    <summary><span class="issue-d">11/25(水)号</span><span class="issue-t">29日(日)は、中央公園の雑木林でプレーパーク</span></summary>
+    <div class="issue-body">🌦 週末の天気（小平市）: 28(土)は雨の予報・降水60%・最高19℃、29(日)は晴れ時々くもり・降水20%・最高15℃。雨の土曜は、多摩六都科学館のプラネタリウムへ（まだ動きます）。
+
+■今週の一推し
+29日(日)は、中央公園の雑木林でプレーパーク
+穴掘り、木工作、ハンモック、ハイジブランコ。大人が見守るなかで自由に遊べます。10時ごろ〜日没、申込なし（カンパ100円）。鷹の台駅から徒歩2分。
+雑木林での開催は今年最後。汚れてもよい服と着替えを。
+👶△ 🧒◎ 🎒◎
+
+■今週のおでかけ、年齢別に
+29日(日)は天神町で小平マルシェも。子連れで入りやすいカフェ14軒も👇
+👶 赤ちゃん連れ
+<a href="https://bonvoya.nicomaru.tokyo/week/2026-11-25/baby/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/week/2026-11-25/baby/</a>
+🧒 未就学の子
+<a href="https://bonvoya.nicomaru.tokyo/week/2026-11-25/pre/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/week/2026-11-25/pre/</a>
+🎒 小学生
+<a href="https://bonvoya.nicomaru.tokyo/week/2026-11-25/elem/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/week/2026-11-25/elem/</a>
+
+■イベント先取り情報
+・図書館スペシャルおはなし会（12月）喜平・大沼は25日〜、津田は12/1〜受付
+・東村山の親子観劇会（12/6）申込12/4正午まで
+・裂き織りコースター（12/20）申込12/6まで
+
+カレンダー・マップ・過去の号は
+<a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
+  </details>
+  <details class="issue">
+    <summary><span class="issue-d">11/18(水)号</span><span class="issue-t">21日(土)は東部公園のみんデパへ</span></summary>
+    <div class="issue-body">🌤 連休の天気（小平市）: 21(土)〜23(月祝)は晴れ時々くもり・降水20%・最高14〜16℃。朝は2〜3℃まで冷えるので上着を（まだ動きます）。
+
+■今週の一推し
+21日(土)は東部公園のみんデパへ
+花小金井駅から徒歩7分、10:00〜16:00・入場無料。ハンドメイドやグルメのお店、ステージ、ワークショップに、子どもも大人も出られる仮装コンテスト、ピックルボールの体験会も。
+雨の場合は22日(日)に順延です。
+👶○ 🧒◎ 🎒◎
+
+■今週のおでかけ、年齢別に
+22日はわくわくクリーンフェス、22・23日はサークルフェアも。17件はページで👇
+👶 赤ちゃん連れ
+<a href="https://bonvoya.nicomaru.tokyo/week/2026-11-18/baby/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/week/2026-11-18/baby/</a>
+🧒 未就学の子
+<a href="https://bonvoya.nicomaru.tokyo/week/2026-11-18/pre/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/week/2026-11-18/pre/</a>
+🎒 小学生
+<a href="https://bonvoya.nicomaru.tokyo/week/2026-11-18/elem/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/week/2026-11-18/elem/</a>
+
+■イベント先取り情報
+・クリーンフェス（22日）ごみ拾いの締切はきょう18日（午前は満席）
+・図書館スペシャルおはなし会（12月）花小金井は18日〜受付
+・下水道館 リース工作（11/21）締切20日／マラカス（12/19）受付20日〜
+
+カレンダー・マップ・過去の号は
+<a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
+  </details>
+  <details class="issue">
+    <summary><span class="issue-d">11/11(水)号</span><span class="issue-t">14日(土)は産業まつりと、たのつくフェスへ</span></summary>
+    <div class="issue-body">🌤 週末の天気（小平市）: 14(土) くもり時々晴れ・降水30%・最高20℃／15(日) くもり一時雨・降水60%・最高16℃。おでかけは土曜が安心（まだ動きます）。
+
+■今週の一推し
+14日(土)は産業まつりと、たのつくフェスへ
+「小平市産業まつり」（14・15日 10〜15時・市役所）は焼きイモやコロッケ、野菜宝船、12時からコダレンジャーも。
+鷹の台の「たのつくフェス」（14日 10:30〜15時・無料・申込不要・雨天決行）は落ち葉のプールや射的、限定60食の生パスタ。
+👶○ 🧒◎ 🎒◎
+
+■今週のおでかけ、年齢別に
+雨の日曜は多摩六都科学館のプラネタリウムへ。14件はページで👇
+👶 赤ちゃん連れ
+<a href="https://bonvoya.nicomaru.tokyo/week/2026-11-11/baby/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/week/2026-11-11/baby/</a>
+🧒 未就学の子
+<a href="https://bonvoya.nicomaru.tokyo/week/2026-11-11/pre/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/week/2026-11-11/pre/</a>
+🎒 小学生
+<a href="https://bonvoya.nicomaru.tokyo/week/2026-11-11/elem/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/week/2026-11-11/elem/</a>
+
+■イベント先取り情報
+・図書館のおはなし工作会（11/28）締切11/12
+・津田図書館 親子おえかき（11/29）申込11/14〜
+・ルミネ立川 ピカチュウ抽選（12/12）締切11/18
+
+カレンダー・マップ・過去の号は
+<a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
+  </details>
+  <details class="issue">
+    <summary><span class="issue-d">11/4(水)号</span><span class="issue-t">7日(土)は、昼はたけのこ公園、夕方は小金井公園へ</span></summary>
     <div class="issue-body">☀️ 週末の天気（小平市）: 7(土) 晴れ時々くもり・降水20%・最高18℃／8(日) くもり時々晴れ・降水30%・最高15℃。夕方から冷えるので、夜のおでかけは上着を（まだ動きます）。
 
 ■今週の一推し
@@ -82,7 +178,7 @@
 <a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
   </details>
   <details class="issue">
-    <summary>2026年10月28日(水)号</summary>
+    <summary><span class="issue-d">10/28(水)号</span><span class="issue-t">小川パレット オープン 11/1(日)〜3(火・祝) 小川駅西口</span></summary>
     <div class="issue-body">🌂 週末の天気（小平市）: 31(土) 降水20%・最高25℃／1(日) 降水40%・最高18℃。土曜は過ごしやすく、日曜はくもりで涼しくなる予報です（まだ動きます）。
 
 ■今週の一推し
@@ -113,7 +209,7 @@
 <a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
   </details>
   <details class="issue">
-    <summary>2026年10月21日(水)号</summary>
+    <summary><span class="issue-d">10/21(水)号</span><span class="issue-t">小金井公園コスモスまつり 10/25(日) 10:00〜15:00 つつじ山広場</span></summary>
     <div class="issue-body">🌂 週末の天気（小平市）: 24(土) 雨・降水80%・最高19℃／25(日) くもり・降水40%・最高24℃。土曜は雨の見込み、日曜は少し持ち直す予報です（まだ動きます）。雨でも開く催しもページに入れました。
 
 ■今週の一推し
@@ -146,7 +242,7 @@
 <a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
   </details>
   <details class="issue">
-    <summary>2026年10月14日(水)号</summary>
+    <summary><span class="issue-d">10/14(水)号</span><span class="issue-t">第48回 小平市民まつり 10/18(日) 9:30〜16:30 あかしあ通り</span></summary>
     <div class="issue-body">🌤 週末の天気（小平市）: 17(土) 晴れ時々くもり 降水20%・最高26℃／18(日) くもり時々晴れ 30%・25℃。どちらもおでかけできそうです（まだ動く予報です）。
 
 ■今週の一推し
@@ -179,7 +275,7 @@
 <a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
   </details>
   <details class="issue">
-    <summary>2026年10月7日(水)号</summary>
+    <summary><span class="issue-d">10/7(水)号</span><span class="issue-t">ミラクルミュージックマーケット 10/12(月・祝) 小平駅前</span></summary>
     <div class="issue-body">🌤 三連休の天気（小平市）: 10(土) 晴れ時々くもり 降水20%・最高26℃／11(日) 晴れ時々くもり 20%・27℃／12(月・祝) 晴れ時々くもり 20%・27℃。おでかけ日和の見込みです（まだ動く予報です）。
 
 ■今週の一推し
@@ -214,7 +310,7 @@
 <a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
   </details>
   <details class="issue">
-    <summary>2026年9月30日(水)号</summary>
+    <summary><span class="issue-d">9/30(水)号</span><span class="issue-t">科学館で学ぶ電車のひみつ 10/3(土)・4(日) 多摩六都科学館</span></summary>
     <div class="issue-body">🌤 週末の天気: 土曜はくもり時々晴れ（降水30%）、日曜はくもり（40%）。朝晩はひんやりするので、羽織るものを一枚。
 
 ■今週の一推し
@@ -249,7 +345,7 @@
 <a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
   </details>
   <details class="issue">
-    <summary>2026年9月23日(水)号</summary>
+    <summary><span class="issue-d">9/23(水)号</span><span class="issue-t">小平の児童館3館(はなみん・おがいち・おがにん) 土日も9:00〜18:00</span></summary>
     <div class="issue-body">今日は秋分の日、雨のちくもりで23℃です。土曜は雨で降水確率80%・21℃、
 日曜はくもりで60%・22℃。まだ動く予報なので、前日にもう一度ご確認ください。
 
@@ -300,7 +396,7 @@
 <a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
   </details>
   <details class="issue">
-    <summary>2026年9月16日(水)号</summary>
+    <summary><span class="issue-d">9/16(水)号</span><span class="issue-t">多摩六都科学館「全国KAPLA大会に応募しよう!」〜9/23(水) 10:00〜</span></summary>
     <div class="issue-body">今日と明日は雨、金曜からくもりに持ち直しそうです。
 9/19(土)〜23(水)は5連休。秋にこれだけ続くのは11年ぶりです。
 予報は19(土)・22(火)がくもり40%、20(日)・21(月)がくもり時々雨50%、25〜27℃。
@@ -369,7 +465,7 @@ ChatGPTなどのAIをお使いの方へ。
 <a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
   </details>
   <details class="issue">
-    <summary>2026年9月9日(水)号</summary>
+    <summary><span class="issue-d">9/9(水)号</span><span class="issue-t">江戸東京たてもの園「伝統工芸の実演」9/12(土)・13(日) 10:30〜16</span></summary>
     <div class="issue-body">木曜・金曜は雨の予報です。週末は曇りに持ち直して、土曜26℃・日曜30℃。
 土曜は降水確率40%なので折りたたみ傘があると安心、日曜は暑くなるので水分を多めに。
 
@@ -429,7 +525,7 @@ ChatGPTなどのAIをお使いの方へ。
 <a href="https://bonvoya.nicomaru.tokyo/" target="_blank" rel="noopener">https://bonvoya.nicomaru.tokyo/</a></div>
   </details>
   <details class="issue">
-    <summary>2026年9月2日(水)号</summary>
+    <summary><span class="issue-d">9/2(水)号</span><span class="issue-t">第52回 せいぶ通り秋まつり 9/5(土)・6(日)17:00〜21:00</span></summary>
     <div class="issue-body">花小金井まわりの週末おでかけ情報を、未就学児・小学生のいるご家庭へお届けします。
 
 〔各イベントの目安〕👶あかちゃん(0-2) / 🧒未就学(3-6) / 🎒小学生　◎ぴったり ○だいじょうぶ △ひと工夫
@@ -482,7 +578,7 @@ ChatGPTなどのAIをお使いの方へ。
 お友だちにも役立ちそうなら、この画面をそのままシェアしてもらえたら嬉しいです。</div>
   </details>
   <details class="issue">
-    <summary>2026年8月26日(水)号</summary>
+    <summary><span class="issue-d">8/26(水)号</span><span class="issue-t">友・遊(ゆう・ゆう)こどもまつり 8/29(土)10:00〜14:30</span></summary>
     <div class="issue-body">花小金井まわりの週末おでかけ情報を、未就学児・小学生のいるご家庭へお届けします。
 
 〔各イベントの目安〕👶あかちゃん(0-2) / 🧒未就学(3-6) / 🎒小学生　◎ぴったり ○だいじょうぶ △ひと工夫
@@ -539,7 +635,7 @@ ChatGPTなどのAIをお使いの方へ。
 お友だちにも役立ちそうなら、この画面をそのままシェアしてもらえたら嬉しいです。</div>
   </details>
   <details class="issue">
-    <summary>2026年8月19日(水)号</summary>
+    <summary><span class="issue-d">8/19(水)号</span><span class="issue-t">こだいら防災救急フェア 8/23(日)10:00〜13:00</span></summary>
     <div class="issue-body">花小金井まわりの週末おでかけ情報を、未就学児・小学生のいるご家庭へお届けします。
 
 〔各イベントの目安〕👶あかちゃん(0-2) / 🧒未就学(3-6) / 🎒小学生　◎ぴったり ○だいじょうぶ △ひと工夫
@@ -587,7 +683,7 @@ ChatGPTなどのAIをお使いの方へ。
 お友だちにも役立ちそうなら、この画面をそのままシェアしてもらえたら嬉しいです。</div>
   </details>
   <details class="issue">
-    <summary>2026年7月29日(水)号</summary>
+    <summary><span class="issue-d">7/29(水)号</span><span class="issue-t">多摩六都科学館(西東京)</span></summary>
     <div class="issue-body">花小金井まわりの週末おでかけ情報を、未就学児・小学生のいるご家庭へお届けします。
 
 〔各イベントの目安〕👶あかちゃん(0-2) / 🧒未就学(3-6) / 🎒小学生　◎ぴったり ○だいじょうぶ △ひと工夫
@@ -621,7 +717,7 @@ ChatGPTなどのAIをお使いの方へ。
 お友だちにも役立ちそうなら、この画面をそのままシェアしてもらえたら嬉しいです。</div>
   </details>
   <details class="issue">
-    <summary>2026年7月22日(水)号</summary>
+    <summary><span class="issue-d">7/22(水)号</span><span class="issue-t">西武園ゆうえんち 大夏祭り・花火(7/25土 19:30〜約6分)</span></summary>
     <div class="issue-body">花小金井まわりの週末おでかけ情報を、未就学児・小学生のいるご家庭へお届けします。
 
 〔各イベントの目安〕👶あかちゃん(0-2) / 🧒未就学(3-6) / 🎒小学生　◎ぴったり ○だいじょうぶ △ひと工夫
@@ -655,7 +751,7 @@ ChatGPTなどのAIをお使いの方へ。
 お友だちにも役立ちそうなら、この画面をそのままシェアしてもらえたら嬉しいです。</div>
   </details>
   <details class="issue">
-    <summary>2026年7月11日(土)号</summary>
+    <summary><span class="issue-d">7/11(土)号</span><span class="issue-t">八坂神社 天王祭(東村山)7/11(土)-12(日)</span></summary>
     <div class="issue-body">花小金井まわりの週末おでかけ情報を、未就学児・小学生のいるご家庭へお届けします。
 
 〔各イベントの目安〕👶あかちゃん(0-2) / 🧒未就学(3-6) / 🎒小学生　◎ぴったり ○だいじょうぶ △ひと工夫
@@ -693,7 +789,7 @@ ChatGPTなどのAIをお使いの方へ。
 お友だちにも役立ちそうなら、この画面をそのままシェアしてもらえたら嬉しいです。</div>
   </details>
   <details class="issue">
-    <summary>2026年7月8日(水)号<span class="issue-hasfix">訂正あり</span></summary>
+    <summary><span class="issue-d">7/8(水)号</span><span class="issue-hasfix">訂正あり</span></summary>
     <div class="issue-body"><p class="issue-fix">📝 この号にある「カレンダー登録の代行」は、その後<b>ワンタップでご自分のカレンダーに保存いただく形</b>に変わりました。運営が代わりに登録することはしていません。</p><p class="issue-fix">📝 この号でご紹介した小金井公園「わき水広場」は、その後の確認で<b>実在が確かめられなかった</b>ため、掲載を取り下げました。</p><p class="issue-fix">📝 この号にある「フォームからどうぞ」のご案内は、いまは使っていません。</p><p class="issue-fix">📝 この号にある<b>月300円のサポーター制度は、2026年9月4日に廃止</b>しました。通信はこれからも無料でお届けします。</p>花小金井エリアの週末おでかけ情報を無料でお届けします。今週末〜近場の夏まつり・花火・水遊びをまとめました。
 
 ■今週末(7/11-12)
@@ -731,7 +827,7 @@ ChatGPTなどのAIをお使いの方へ。
 → ご希望の方はこのアカウントに「有料版希望」と送るか、フォームからどうぞ。</div>
   </details>
 
-  <p class="stamp">いちばん新しい号: 2026年11月4日(水)</p>
+  <p class="stamp">いちばん新しい号: 2026年11月25日(水)</p>
 
   <div class="nav-pills">
     <a href="/">通信について</a>
@@ -741,6 +837,12 @@ ChatGPTなどのAIをお使いの方へ。
   </div>
 
   <a class="back" href="/">← ぼんぼやーじゅ通信のトップへ</a>
+  <aside class="lv-card" aria-label="LINEの通信のご案内">
+    <p class="lv-h">毎週水曜の朝、LINEに届きます</p>
+    <p>週末のおでかけを、年齢別に。申込の締切も。無料です。</p>
+    <div class="lv-bs"><a class="lv-btn" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" data-pos="ページの下">LINEで受け取る（無料）</a><a class="lv-peek" href="/week/2026-11-25/pre/" data-goatcounter-click="通信の見本｜ページの下">今週の号をのぞいてみる →</a></div>
+    <span class="lv-note">友だち追加だけで届きます。お名前などの入力はいりません。</span>
+  </aside>
 </main>
 
 <footer>

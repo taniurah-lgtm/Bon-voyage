@@ -151,7 +151,7 @@ const page = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>おでかけカレンダー｜ぼんぼやーじゅ通信</title>
-<meta name="description" content="花小金井・小平まわりの子連れで行けるイベントを、日付が見えるカレンダーで。先の予定も申込の締切もまとめて。気になる日をタップして、そのままご自分のカレンダーに保存できます。">
+<meta name="description" content="小平と、となりの市の子連れで行けるイベントを、日付が見えるカレンダーで。先の予定も申込の締切もまとめて。気になる日をタップして、そのままご自分のカレンダーに保存できます。">
 <link rel="canonical" href="https://bonvoya.nicomaru.tokyo/calendar.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bonvoya.nicomaru.tokyo/calendar.html">
@@ -193,9 +193,9 @@ const page = `<!doctype html>
   .bvc-invite-h { font-family: var(--maru); font-weight: 800; font-size: 1.05rem; margin: 0 0 .5rem; }
   .bvc-invite-b { font-size: .88rem; line-height: 1.7; color: var(--ink-soft, #63727B); margin: 0 0 .9rem; }
   .bvc-invite-btn {
-    display: inline-block; background: #06C755; color: #fff; text-decoration: none;
+    display: inline-block; background: #00853A; color: #fff; text-decoration: none;
     font-weight: 800; font-size: 1rem; border-radius: 999px; padding: .85rem 1.8rem;
-    box-shadow: 0 6px 18px rgba(6,199,85,.28); min-height: 44px;
+    box-shadow: 0 6px 18px rgba(0,133,58,.28); min-height: 44px;
   }
   @media (max-width: 480px) { .bvc-invite-btn { display: block; } }
   .stamp { font-size: .8rem; color: var(--ink-faint); margin-top: 2rem; }
@@ -216,12 +216,11 @@ ${navSub('cal')}
   <div class="ghead-in">
     <div class="eyebrow">Bon Voyage,</div>
     <h1>おでかけカレンダー</h1>
-    <p class="sub">花小金井・小平まわりの子連れイベントを、日付から。</p>
+    <p class="sub"><span>小平と となりの市の、</span><span>子連れのおでかけを</span><span>日付から。</span></p>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="lead">点の日に予定あり。タップでその日の予定が出ます。<b>わかっている予定を、先のぶんまで全部</b>のせています。上のボタンで、年齢や種類でしぼれます。</p>
 
   <noscript>
     <div class="noscript">このカレンダーは表示にJavaScriptを使っています。切っている場合は、下の一覧をご覧ください。</div>
@@ -412,11 +411,12 @@ if (internalLeaks.length) {
   for (const e of pub) for (const x of e.dates || []) if (weekend.includes(x)) ids.add(e.id);
   const n = ids.size;
 
-  const label = n > 0 ? `今週末の予定 ${n}件 →` : 'おでかけカレンダーを見る →';
+  // 2026-11-29 作り直し: ヒーローは LINE のボタンが主役。こちらは下の「今週末」へ降りる静かなリンク
+  const label = n > 0 ? `今週末の予定 ${n}件 ↓` : 'カレンダーを見る →';
   // 🔒 目印のコメントは公開ページのソースに出る。スクリプト名・ファイル名を書かない（CLAUDE.md「公開物に書かないこと」）
   const block =
+    // 2026-11-29 オーナー「すぐ下に予定があるので、今週末の予定のボタン不要」→ 目印だけ残して、ボタンは出さない
     '      <!-- HERO-CAL:START 自動で書き換わる。手で直さない -->\n' +
-    `      <a class="btn btn-ghost" href="/calendar.html">${label}</a>\n` +
     '      <!-- HERO-CAL:END -->';
 
   // PCのトップの「今週末のおでかけ」（2026-10-26 オーナー: PCは3列に。スマホには出さない）。
@@ -444,23 +444,50 @@ if (internalLeaks.length) {
       .slice(0, perDay))
     .slice(0, 7)
     .sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
-  const placeShort = (p = '') => p.split(/[（(／/—–]/)[0].trim().slice(0, 22);
+  const placeShort0 = (p = '') => p.split(/[（(／/—–]/)[0].trim().slice(0, 22);
+  // 会場の名前に市の名前が無ければ、会場の書きぶりから市を拾って（西東京）のように添える（行き先は「市名は括弧で添える」）。
+  // 拾えないときは何も足さない（推測で書かない）
+  const CITIES = ['小平', '東村山', '西東京', '東久留米', '小金井', '国分寺', '立川', '武蔵野', '三鷹', '府中', '清瀬', '国立', '調布', '東大和', '武蔵村山', '昭島', '日野', '多摩', '稲城', '狛江', '町田', '八王子', '青梅', '福生', '羽村', 'あきる野', '瑞穂', '所沢', '新座', '狭山', '入間', '朝霞', '和光', '練馬', '杉並', '中野', '新宿', '渋谷', '世田谷', '千代田', '文京', '台東', '江東', '墨田', '品川', '目黒', '大田', '豊島', '板橋', '荒川', '足立', '葛飾', '江戸川'];
+  const cityOf = (e) => {
+    const src = `${e.place || ''} ${e.name || ''}`;
+    let best = null;
+    for (const c of CITIES) { const i = src.search(new RegExp(`${c}(市|区)(?!民|立|役所)`)); if (i >= 0 && (!best || i < best.i)) best = { c, i }; }
+    if (!best) for (const c of CITIES) { const i = src.search(new RegExp(`${c}(市|区)`)); if (i >= 0 && (!best || i < best.i)) best = { c, i }; }
+    return best ? best.c : '';
+  };
+  const placeShort = (p = '', e = {}) => { const s = placeShort0(p); const c = cityOf(e); return c && s && !s.includes(c) ? `${s}（${c}）` : s; };
   const free = (c = '') => (/^入場無料/.test(c) ? '入場無料' : /^無料/.test(c) ? '無料' : '');
+  // 年齢は ◎ の子を絵で（文字を減らす）。◎ が無ければ ○
+  const ICON = { baby: '👶', pre: '🧒', elem: '🎒' };
+  // 3つの年齢の目安を、号と同じ書き方で（👶△ 🧒◎ 🎒◎）。✕と目安なしは出さない
+  const fitIcons = (a = {}) => Object.keys(ICON).filter((k) => ['◎', '○', '△'].includes(a[k])).map((k) => `${ICON[k]}${a[k]}`).join(' ');
   const wkItems = wkList.map(({ e, day }) => {
-    const sub = [placeShort(e.place), e.start ? `${e.start}〜` : '', free(e.cost)].filter(Boolean).join('・');
-    const f = fit(e.ages);
-    return `        <li><span class="wk-d"><b>${md(day).md}</b>${md(day).wd}</span><span class="wk-t"><b>${esc(e.name)}</b><span>${esc(sub)}</span></span>${f ? `<span class="wk-fit">${esc(f)}</span>` : ''}</li>`;
+    const sub = [placeShort(e.place, e), free(e.cost)].filter(Boolean).join('・');
+    const f = fitIcons(e.ages);
+    // 名前の終わりの（会場名）は、下の行に会場があるので外す（文字を減らす）
+    const nm = e.name.replace(/\s*[（(][^（）()]*[）)]\s*$/, '') || e.name;
+    // 押すと、カレンダーのその日が開く（#日付）
+    const okAges = Object.keys(ICON).filter((k) => ['◎', '○'].includes((e.ages || {})[k])).join(' ');
+    return { day, html: `        <li data-ages="${okAges}"><a href="/calendar.html#${day}"><span class="wk-tm">${e.start ? esc(e.start) : '<small>終日</small>'}</span><span class="wk-t"><b>${esc(nm)}</b><small>${esc(sub)}</small>${f ? `<span class="wk-fit" aria-label="${esc(Object.keys(ICON).filter((k) => ['◎', '○', '△'].includes((e.ages || {})[k])).map((k) => `${AGE_JA[k]} ${({ '◎': 'ぴったり', '○': 'だいじょうぶ', '△': 'ひと工夫' })[e.ages[k]]}`).join('・'))}">${esc(f)}</span>` : ''}</span></a></li>` };
+  });
+  // 日ごとに見出しを1つ（同じ日付の札を並べない）
+  const wkGroups = weekend.filter((d) => wkItems.some((x) => x.day === d)).map((d) => {
+    const sun = new Date(d + 'T00:00:00Z').getUTCDay() === 0;
+    return `      <div class="wk-g" data-day="${d}"><h3 class="wk-day${sun ? ' sun' : ''}">${md(d).md}<small>（${md(d).wd}）</small></h3>\n      <ul class="wk-list">\n${wkItems.filter((x) => x.day === d).map((x) => x.html).join('\n')}\n      </ul></div>`;
   });
   const wkDays = weekend.map((x) => `${md(x).md}(${md(x).wd})`).join('・');
   const wkBlock =
     '    <!-- WEEKEND:START 自動で書き換わる。手で直さない -->\n' +
     (wkItems.length
-      ? '    <section class="weekend" aria-labelledby="wk-h">\n' +
-        '      <div class="wk-top"><div><p class="pc-kicker">THIS WEEKEND</p><h2 class="pc-h2" id="wk-h">今週末のおでかけ</h2></div>' +
-        `<p class="wk-days">${wkDays}　おでかけカレンダーから</p></div>\n` +
-        `      <ul class="wk-list">\n${wkItems.join('\n')}\n      </ul>\n` +
-        '      <a class="pc-more" href="/calendar.html">おでかけカレンダーで、先の予定まで見る →</a>\n' +
-        '    </section>\n'
+      ? '    <section class="wk" id="weekend" aria-labelledby="wk-h"><div class="in">\n' +
+        `      <h2 class="h2" id="wk-h">今週末のおでかけ</h2>\n` +
+        `      <div class="wk-f" role="group" aria-label="しぼる"><button type="button" data-f="" aria-pressed="true">すべて</button>${weekend.length > 1 ? weekend.map((d) => `<button type="button" data-f="d:${d}" aria-pressed="false">${md(d).wd}</button>`).join('') : ''}<button type="button" data-f="a:baby" aria-pressed="false">👶 赤ちゃん</button><button type="button" data-f="a:pre" aria-pressed="false">🧒 未就学</button><button type="button" data-f="a:elem" aria-pressed="false">🎒 小学生</button></div>\n` +
+        '      <p class="wk-key"><span>◎ ぴったり</span> <span>○ だいじょうぶ</span> <span>△ ひと工夫</span></p>\n' +
+        `${wkGroups.join('\n')}\n` +
+        '      <p class="wk-none" hidden>この条件の予定は、カレンダーで先の週もどうぞ</p>\n' +
+
+        `      <a class="more" href="/calendar.html">${ids.size > wkItems.length ? `ほかに${ids.size - wkItems.length}件。カレンダーで見る` : 'カレンダーで先の予定まで見る'}</a>\n` +
+        '    </div></section>\n'
       : '') +
     '    <!-- WEEKEND:END -->';
 

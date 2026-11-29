@@ -21,6 +21,7 @@
  *   位置は住所から国土地理院の住所検索で取った緯度経度（geo）。重ならないように、ずれの合計が最小になる並べ方を選ぶ。
  */
 import { navSub } from './lib/nav.mjs';
+import { INVITE_CSS, inviteCard, latestIssue } from './lib/line-invite.mjs';
 import { layoutTiles } from './lib/tilemap.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -286,20 +287,6 @@ const html = `<!doctype html>
     --soudan-wash:#EEEAF4; --soudan-ink:#5B4F7A;
     --map-ground:#F3F6EE;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --oyako-wash:#22362A; --oyako-ink:#A9D6A3;
-      --gyouji-wash:#3A2826; --gyouji-ink:#E8A39B;
-      --soudan-wash:#2C2A3A; --soudan-ink:#C7BEE4;
-      --map-ground:#1C2B26;
-    }
-  }
-  :root[data-theme="dark"] {
-    --oyako-wash:#22362A; --oyako-ink:#A9D6A3;
-    --gyouji-wash:#3A2826; --gyouji-ink:#E8A39B;
-    --soudan-wash:#2C2A3A; --soudan-ink:#C7BEE4;
-    --map-ground:#1C2B26;
-  }
   main { padding: 1.2rem 0 1rem; }
   .ghead-in { padding-top: 1.4rem; padding-bottom: 1.2rem; }
   .ghead h1 { font-size: clamp(1.45rem, 4.8vw, 2rem); margin-bottom: .35rem; }
@@ -334,7 +321,7 @@ const html = `<!doctype html>
   .soon { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-soft); padding: .9rem 1rem; }
   .soon h3 { font-family: var(--maru); font-weight: 800; font-size: .92rem; margin: 0 0 .45rem; color: var(--sky-deep); }
   .filt { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .5rem; }
-  .filt button { font: inherit; font-size: .76rem; font-weight: 700; min-height: 34px; padding: 0 .75rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+  .filt button { font: inherit; font-size: .8rem; font-weight: 700; min-height: 44px; padding: 0 .75rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
   .filt button[aria-pressed="true"] { background: var(--sky-deep); border-color: var(--sky-deep); color: var(--on-sky); }
   .soon ul { list-style: none; margin: 0 0 .8rem; padding: 0; }
   .soon li { display: flex; gap: .7rem; padding: .42rem 0; border-top: 1px dashed var(--line); font-size: .88rem; line-height: 1.55; }
@@ -346,7 +333,7 @@ const html = `<!doctype html>
   .soon small .tag { margin-left: 0; }
   .soon .empty { color: var(--ink-soft); font-size: .86rem; }
   .soon .wk { font-size: .78rem; color: var(--ink-faint); margin-top: .2rem; }
-  .morebtn { font: inherit; font-size: .8rem; font-weight: 700; color: var(--link-ink); background: none; border: 1px solid var(--line-strong); border-radius: 999px; min-height: 36px; padding: 0 .9rem; cursor: pointer; margin: -.3rem 0 .8rem; }
+  .morebtn { font: inherit; font-size: .8rem; font-weight: 700; color: var(--link-ink); background: none; border: 1px solid var(--line-strong); border-radius: 999px; min-height: 44px; padding: 0 .9rem; cursor: pointer; margin: -.3rem 0 .8rem; }
 
   .kc { display: inline-block; font-size: .66rem; font-weight: 700; border-radius: 6px; padding: 0 .4rem; line-height: 1.7; white-space: nowrap; }
   .k-asobi { background: var(--sky-wash); color: var(--sky-deep); }
@@ -393,7 +380,7 @@ const html = `<!doctype html>
   .en-f { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; margin-top: .7rem; padding-top: .5rem; border-top: 1px solid var(--line); }
   .chk { font-size: .72rem; color: var(--ink-faint); line-height: 1.6; }
   .acts { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
-  .lk { display: inline-flex; align-items: center; min-height: 36px; font-size: .78rem; font-weight: 700; text-decoration: none; color: var(--link-ink); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 .75rem; background: var(--surface); white-space: nowrap; }
+  .lk { display: inline-flex; align-items: center; min-height: 44px; font-size: .78rem; font-weight: 700; text-decoration: none; color: var(--link-ink); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 .75rem; background: var(--surface); white-space: nowrap; }
 
 
   .tips { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .9rem 1.1rem; }
@@ -404,6 +391,7 @@ const html = `<!doctype html>
   .nav-pills a { font-family: var(--maru); font-weight: 700; font-size: .84rem; text-decoration: none; color: var(--sky-deep); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: .4rem .9rem; }
   [hidden] { display: none !important; }
 </style>
+<style>${INVITE_CSS}</style>
 </head>
 <body>
 <nav class="bvnav" aria-label="サイト内">
@@ -420,7 +408,7 @@ ${navSub('entei')}
   <div class="ghead-in">
     <div class="eyebrow">Bon Voyage,</div>
     <h1>こだいら幼稚園だより</h1>
-    <p class="sub">小平市内の私立幼稚園・こども園${n}園の、入園前の親子に開いている会。園庭開放・未就園児の会・説明会・行事を、園ごとにまとめました。</p>
+    <p class="sub"><span>小平の私立幼稚園・こども園${n}園の、</span><span>入園前の親子に開いている会。</span></p>
   </div>
 </header>
 
@@ -428,10 +416,7 @@ ${navSub('entei')}
   <h2 class="sec">幼稚園マップ</h2>
   ${mapHtml}
   <p class="mapcap"><b>園の四角をタップすると、その園のホームページが開きます。</b></p>
-  ${K ? `<aside class="kyo" aria-label="${esc(K.name)}">
-    <p class="kyo-t"><b>${esc(K.name)}</b>市内の私立幼稚園・認定こども園${n}園すべてが加盟している団体です。園選びの案内や、幼稚園の補助金・預かり保育のことは、協会のホームページにまとまっています。ぼんぼやーじゅ通信は、毎月の各園のお知らせを、協会を通じていただいています。</p>
-    <a class="lk" href="${esc(K.url)}" target="_blank" rel="noopener" data-goatcounter-click="幼稚園｜協会">協会のホームページ</a>
-  </aside>` : ''}
+
 
   <h2 class="sec">今後の行事</h2>
   <section class="soon" aria-label="今後の行事">
@@ -474,6 +459,11 @@ ${navSub('entei')}
     <a href="/issues.html">バックナンバー</a>
   </div>
   <a class="back" href="/">← ぼんぼやーじゅ通信のトップへ</a>
+  ${K ? `<aside class="kyo" aria-label="${esc(K.name)}">
+    <p class="kyo-t"><b>${esc(K.name)}</b>市内の私立幼稚園・認定こども園${n}園すべてが加盟している団体です。園選びの案内や、幼稚園の補助金・預かり保育のことは、協会のホームページにまとまっています。ぼんぼやーじゅ通信は、毎月の各園のお知らせを、協会を通じていただいています。</p>
+    <a class="lk" href="${esc(K.url)}" target="_blank" rel="noopener" data-goatcounter-click="幼稚園｜協会">協会のホームページ</a>
+  </aside>` : ''}
+  ${inviteCard({ head: '毎週水曜の朝、LINEに届きます', body: '週末のおでかけを、年齢別に。申込の締切も。無料です。', pos: 'ページの下', issue: latestIssue() })}
 </main>
 
 <footer>

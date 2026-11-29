@@ -24,6 +24,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { publicUrl } from './lib/city-site.mjs';
+import { navSub } from './lib/nav.mjs';
 
 const OUT_DIR = 'docs/homepage/ai';
 mkdirSync(OUT_DIR, { recursive: true });
@@ -339,58 +340,53 @@ const html = `<!doctype html>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>AIに聞くためのおでかけ一覧｜ぼんぼやーじゅ通信</title>
 <meta name="description" content="ChatGPTやGeminiなど、チャット型のAIに読ませるための、小平まわりのおでかけ一覧。イベント・季節の遊び場・おでかけ先あわせて${upcoming.length + standing.length + pending.length + spots.length}件を、公式サイトのリンクつきでまとめたテキストです。無料。">
+<link rel="stylesheet" href="/assets/bv-tokens.css">
+<link rel="stylesheet" href="/assets/bv-nav.css">
 <style>
-:root{
-  --ground:#FBFAF5; --surface:#FFFFFF; --surface-2:#F5F2EA;
-  --ink:#34434C; --ink-soft:#63727B; --sky:#4FA3C4; --sky-deep:#2C7C9E;
-  --sky-wash:#E9F4F7; --marigold-wash:#FBEEDA; --marigold-ink:#8A5A12;
-}
-*{box-sizing:border-box;}
-body{margin:0;background:var(--ground);color:var(--ink);
-  font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
-  line-height:1.8;-webkit-text-size-adjust:100%;}
-.wrap{max-width:720px;margin:0 auto;padding:28px 20px 64px;}
-a{color:var(--sky-deep);}
-h1{font-size:1.5rem;line-height:1.45;margin:6px 0 10px;}
-h2{font-size:1.08rem;margin:34px 0 10px;}
-.lede{color:var(--ink-soft);margin:0 0 22px;}
-.back{font-size:.9rem;}
-.card{background:var(--surface);border-radius:14px;padding:18px 18px 20px;
-  box-shadow:0 1px 3px rgba(52,67,76,.08);margin:0 0 18px;}
-.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;
-  background:var(--sky-deep);color:#fff;border-radius:999px;padding:13px 26px;
-  text-decoration:none;box-shadow:0 6px 16px rgba(44,124,158,.24);}
+/* 2026-11-29 作り直し: ほかのページと同じ部品（ナビ・見出しの帯・明朝の見出し）。色は bv-tokens.css から */
+.wrap{max-width:46rem;margin:0 auto;padding:1.6rem 1.35rem 4rem;}
+h2{font-size:1.12rem;margin:2.2rem 0 .7rem;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 18px 20px;
+  box-shadow:var(--shadow-soft);margin:0 0 18px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:0;cursor:pointer;font:inherit;font-weight:800;
+  background:var(--ink);color:#fff;border-radius:999px;padding:0 24px;text-decoration:none;}
 .btn:active{transform:translateY(1px);}
-.btn.sub{background:var(--surface-2);color:var(--ink);box-shadow:none;font-weight:700;}
+.btn.sub{background:var(--surface);color:var(--ink);border:1.5px solid var(--line-strong);}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px;}
 ol.steps{padding-left:1.3em;margin:0;}
 ol.steps li{margin:0 0 8px;}
-.q{background:var(--surface-2);border-radius:12px;padding:12px 14px;margin:0 0 10px;}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;margin:0 0 10px;}
 .q p{margin:0 0 8px;font-size:.95rem;}
-.copy-s{border:0;cursor:pointer;font:inherit;font-size:.84rem;font-weight:700;
-  background:var(--surface);color:var(--sky-deep);border-radius:999px;padding:6px 14px;}
-.note{background:var(--marigold-wash);color:var(--marigold-ink);border-radius:12px;
-  padding:14px 16px;font-size:.94rem;}
+.copy-s{min-height:40px;border:1.5px solid var(--line-strong);cursor:pointer;font:inherit;font-size:.84rem;font-weight:700;
+  background:var(--surface);color:var(--ink);border-radius:999px;padding:0 14px;}
+.note{background:var(--sun-wash);color:var(--ink);border-radius:var(--radius-sm);padding:14px 16px;font-size:.94rem;}
+.lede{color:var(--ink-soft);margin:0 0 22px;}
 .tiny{font-size:.84rem;color:var(--ink-soft);}
+.tiny a{color:var(--link-ink);}
 .counts{list-style:none;margin:0 0 22px;padding:0;display:grid;
   grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;}
-.counts li{background:var(--surface-2);border-radius:10px;padding:9px 12px;
+.counts li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;
   display:flex;align-items:baseline;gap:7px;font-size:.9rem;}
-.counts b{font-size:1.15rem;color:var(--sky-deep);}
+.counts b{font-family:var(--mincho);font-weight:800;font-size:1.2rem;color:var(--ink);}
 .counts span{color:var(--ink-soft);}
 .ok{color:#2F6B34;font-weight:800;font-size:.9rem;}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --ground:#171E22; --surface:#1F282D; --surface-2:#263137;
-    --ink:#E7EDF0; --ink-soft:#A9B6BD; --sky-deep:#8FCFE6;
-    --marigold-wash:#3A2E18; --marigold-ink:#F0C88A;
-  }
-}
 </style>
 </head><body>
+<nav class="bvnav" aria-label="サイト内">
+  <div class="bvnav-in">
+    <a class="bvnav-brand" href="/">ぼんぼやーじゅ通信</a>
+    <div class="bvnav-links">
+      <a class="bvnav-cta" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener">LINE<span class="bv-lg">で受け取る</span></a>
+    </div>
+  </div>
+${navSub('')}
+</nav>
+<header class="ghead">
+  <div class="ghead-in">
+    <h1><span>AIに聞くための</span><span>おでかけ一覧</span></h1>
+  </div>
+</header>
 <div class="wrap">
-  <p class="back"><a href="/">← ぼんぼやーじゅ通信</a></p>
-  <h1>AIに聞くための<br>おでかけ一覧</h1>
   <p class="lede">ChatGPTやGeminiなど、チャット型のAIをお使いの方へ。小平まわりのおでかけ情報を、
   <b>ぜんぶで${upcoming.length + standing.length + pending.length + spots.length}件</b>、公式サイトのリンクつきで1つのテキストにまとめました。
   これを貼りつけて「今週どこ行こう？」と聞いてみてください。無料です。</p>

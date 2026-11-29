@@ -8,19 +8,23 @@
 <title>ページが見つかりません｜ぼんぼやーじゅ通信</title>
 <link rel="stylesheet" href="/assets/bv-tokens.css">
 <style>
-  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; }
-  .card { max-width: 420px; }
-  .brand { font-family: var(--maru); font-weight: 800; font-size: 1.3rem; color: var(--sky-deep); }
-  h1 { font-family: var(--maru); font-size: 1.05rem; margin: 1.2rem 0 .6rem; }
-  p { font-size: .9rem; color: var(--ink-soft); line-height: 1.9; }
+  /* 2026-11-29 作り直し: ほかのページと同じ（ロゴマーク・明朝の見出し・濃い色のボタン） */
+  body { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+  .card { max-width: 420px; width: 100%; }
+  .mk { display: block; width: 50px; height: auto; margin: 0 auto .5rem; }
+  .brand { font-family: "Klee One", var(--maru); font-weight: 600; font-size: 1.1rem; color: var(--ink-soft); letter-spacing: .04em; }
+  h1 { font-size: 1.2rem; margin: 1.1rem 0 .6rem; }
+  p { font-size: .92rem; color: var(--ink-soft); line-height: 1.9; }
   .btns { display: flex; flex-direction: column; gap: .6rem; margin-top: 1.4rem; }
-  .btns a { display: block; border-radius: 999px; padding: .8rem 1rem; font-weight: 700; text-decoration: none; }
-  .again { background: var(--sky-deep); color: var(--on-sky); }
-  .home { border: 1px solid var(--line-strong); color: var(--sky-deep); }
+  .btns a { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; padding: 0 1rem; font-weight: 800; text-decoration: none; }
+  .again { background: var(--ink); color: #fff; }
+  .home { background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--ink); }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&text=%E3%81%BC%E3%82%93%E3%82%84%E3%83%BC%E3%81%98%E3%82%85%E9%80%9A%E4%BF%A1&display=swap">
 </head>
 <body>
 <div class="card">
+  <img class="mk" src="/assets/brand/logo-mark.svg" alt="" width="50" height="70">
   <div class="brand">ぼんぼやーじゅ通信</div>
   <div id="week" hidden>
     <h1>今週号のページを、いま準備しています</h1>

@@ -286,10 +286,12 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="/assets/bv-post.css">
 <link rel="stylesheet" href="/assets/bv-nav.css">
 <style>
-  .om-head { padding: .7rem 0 0; }
+  .om-head { position: relative; padding: .9rem 4rem .8rem 0; }
+  .om-head::after { content: ""; position: absolute; right: .2rem; top: .6rem; width: 33px; height: 46px; background: url("/assets/brand/logo-mark.svg") no-repeat center / contain; }
   .om-head h1 { font-size: clamp(1.2rem, 4.6vw, 1.7rem); margin: 0 0 .1rem; line-height: 1.3; }
   .om-lead { margin: 0; font-size: .8rem; color: var(--ink-soft); line-height: 1.5; }
   .om-lead b { color: var(--ink); }
+  .om-lead span { display: inline-block; }
 
   /* 種類のボタン。折り返して全部見せる（横に流すと、右のほうがあることに気づかない） */
   /* 4つずつ2段。横に流すと、右のほうがあることに気づかない */
@@ -460,11 +462,9 @@ const page = `<!doctype html>
   .bvc-invite { margin: 1.8rem 0 .4rem; padding: 1.2rem 1.1rem; border-radius: 16px; background: var(--surface-2, #F3F7F9); border: 1px solid rgba(44,124,158,.22); text-align: center; }
   .bvc-invite-h { font-family: var(--maru); font-weight: 800; font-size: 1.05rem; margin: 0 0 .5rem; }
   .bvc-invite-b { font-size: .88rem; line-height: 1.7; color: var(--ink-soft, #63727B); margin: 0 0 .9rem; }
-  .bvc-invite-btn { display: inline-block; background: #06C755; color: #fff; text-decoration: none; font-weight: 800; font-size: 1rem; border-radius: 999px; padding: .85rem 1.8rem; box-shadow: 0 6px 18px rgba(6,199,85,.28); min-height: 44px; }
+  .bvc-invite-btn { display: inline-block; background: #00853A; color: #fff; text-decoration: none; font-weight: 800; font-size: 1rem; border-radius: 999px; padding: .85rem 1.8rem; box-shadow: 0 6px 18px rgba(0,133,58,.28); min-height: 44px; }
   @media (max-width: 480px) { .bvc-invite-btn { display: block; } }
   #post { margin: 2.2rem 0 0; scroll-margin-top: 1.5rem; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .om-age-c.m1 { background: #22402a; } :root:not([data-theme="light"]) .om-age-c.m2 { background: #2b3a25; } :root:not([data-theme="light"]) .om-when b { color: #F49A6B; } }
-  :root[data-theme="dark"] .om-age-c.m1 { background: #22402a; } :root[data-theme="dark"] .om-age-c.m2 { background: #2b3a25; } :root[data-theme="dark"] .om-when b { color: #F49A6B; }
 </style>
 </head>
 <script src="/assets/analytics.js" defer></script>
@@ -483,7 +483,7 @@ ${navSub('map')}
 <main class="wrap">
   <header class="om-head">
     <h1>みんなのおでかけマップ</h1>
-    <p class="om-lead">小平と となりの市の公園・児童館・図書館・カフェ・<b>催し</b></p>
+    <p class="om-lead"><span>小平と となりの市の</span><span>公園・児童館・図書館・</span><span>カフェ・<b>催し</b></span></p>
   </header>
 
   <div class="om-chips" role="group" aria-label="種類でしぼる">${chips}</div>

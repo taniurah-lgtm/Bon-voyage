@@ -19,21 +19,22 @@ export function latestIssue(today = new Date(Date.now() + 9 * 3600e3).toISOStrin
 export const INVITE_CSS = `
   .lv-slim { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; margin: .6rem 0 0; padding: .55rem .8rem; border-radius: 12px;
     background: var(--surface-2); border: 1px solid var(--line); font-size: .82rem; line-height: 1.6; color: var(--ink-soft); }
-  .lv-slim a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: #057A39; text-decoration: underline; text-underline-offset: 3px; }
-  .lv-card { margin: 1.4rem 0; padding: 1.1rem 1.1rem 1rem; border-radius: 16px; background: var(--surface-2); border: 1px solid rgba(6,199,85,.35); }
+  .lv-slim span { white-space: normal; }
+  .lv-slim a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: #00853A; color: #fff !important; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .lv-card { margin: 1.4rem 0; padding: 1.1rem 1.1rem 1rem; border-radius: 16px; background: var(--surface-2); border: 1px solid rgba(0,133,58,.35); }
   .lv-card h2, .lv-card .lv-h { font-family: var(--maru); font-weight: 800; font-size: 1.02rem; line-height: 1.45; margin: 0 0 .4rem; }
   .lv-card p { margin: 0 0 .75rem; font-size: .88rem; line-height: 1.75; color: var(--ink-soft); }
   .lv-bs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
-  .lv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .4rem 1.4rem; border-radius: 999px; background: #06C755; color: #fff !important;
-    font-weight: 800; font-size: .95rem; text-decoration: none; box-shadow: 0 4px 14px rgba(6,199,85,.25); }
-  .lv-peek { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; font-size: .86rem; color: var(--sky-deep); }
+  .lv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .4rem 1.4rem; border-radius: 999px; background: #00853A; color: #fff !important;
+    font-weight: 800; font-size: .95rem; text-decoration: none; box-shadow: 0 4px 14px rgba(0,133,58,.25); }
+  .lv-peek { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; font-size: .86rem; color: var(--link-ink); }
   .lv-note { display: block; margin-top: .55rem; font-size: .74rem; color: var(--ink-soft); }
   @media (max-width: 480px) { .lv-btn { width: 100%; } }
 `;
 
 // ページの上の1行
 export function inviteSlim({ text, pos = 'ページの上' }) {
-  return `<p class="lv-slim"><span>📮 ${esc(text)}</span><a href="${LINE_URL}" target="_blank" rel="noopener" data-pos="${esc(pos)}">LINEで受け取る（無料）</a></p>`;
+  return `<p class="lv-slim"><span>${esc(text)}</span><a href="${LINE_URL}" target="_blank" rel="noopener" data-pos="${esc(pos)}">LINEで受け取る（無料）</a></p>`;
 }
 
 // 一覧のとちゅう・ページの下のカード

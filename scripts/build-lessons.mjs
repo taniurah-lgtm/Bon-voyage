@@ -406,18 +406,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<link rel="
   }
   /* 白いページに固定（2026-11-27 オーナー「スマホ設定の色にしないで。ホワイトページで見たい」）。
      サイト共通の色（明るいほう）を、端末が暗い設定のときにも当てる。地は白 */
-  :root, :root[data-theme="dark"] { ${LIGHT} --ground:#FFFFFF; color-scheme: light; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { ${LIGHT} --ground:#FFFFFF; color-scheme: light; }
-    .bvnav { border-bottom-color: #E6E0D4; }
-    .bvnav-links a { color: #44555F; }
-    .bvnav-cal { background: #EAF4F8; color: #2C7C9E !important; }
-    .bvnav-links a:hover, .bvnav-links a[aria-current="page"] { background: #EAF4F8; color: #2C7C9E; }
-    .bvnav-sub { border-top-color: #EFEAE0; }
-    .bvnav-sub a { background: #EAF4F8; color: #2C7C9E; }
-    .bvnav-sub a[aria-current="page"] { background: #2C7C9E; color: #fff; }
-  }
-  /* 上のナビ: 1段目だけが場所をとり、2段目はその下に重ねる（下へ読み進めるあいだは隠す。ページの見出しは2段目のぶん下げる） */
+  :root,  /* 上のナビ: 1段目だけが場所をとり、2段目はその下に重ねる（下へ読み進めるあいだは隠す。ページの見出しは2段目のぶん下げる） */
   .bvnav-sub { position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #E6E0D4; transition: opacity .18s, visibility .18s; }
   .bvnav.sub-off .bvnav-sub { opacity: 0; visibility: hidden; }
   .ghead { margin-top: var(--subh, 46px); }

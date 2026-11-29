@@ -16,6 +16,7 @@
  *   児童館・子育てひろばは月ごとのおたよりなので、毎月の第1水曜の巡回で取り直す（docs/sources.md）。
  */
 import { navSub } from './lib/nav.mjs';
+import { INVITE_CSS, inviteCard, latestIssue } from './lib/line-invite.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { publicUrl } from './lib/city-site.mjs';
 import { spotSlug } from './lib/spot-slug.mjs';
@@ -457,6 +458,7 @@ const html = `<!doctype html>
   .otas li a.nx { border-style: dashed !important; color: var(--marigold-ink); }
   .otas li a small { font-size: .66rem; font-weight: 800; }
 </style>
+<style>${INVITE_CSS}</style>
 </head>
 <body>
 <nav class="bvnav" aria-label="サイト内">
@@ -472,7 +474,7 @@ ${navSub('teirei')}
 <header class="ghead">
   <div class="ghead-in">
     <h1>児童館・図書館・こども広場</h1>
-    <p class="sub">小平市内、ぜんぶ無料。四角を押すと、その場所の会とおたよりへ。</p>
+    <p class="sub"><span>小平市内、ぜんぶ無料。</span><span>四角を押すと、</span><span>その場所の会とおたよりへ。</span></p>
   </div>
 </header>
 
@@ -529,6 +531,7 @@ ${navSub('teirei')}
     <a href="/issues.html">バックナンバー</a>
   </div>
   <a class="back" href="/">← ぼんぼやーじゅ通信のトップへ</a>
+  ${inviteCard({ head: '毎週水曜の朝、LINEに届きます', body: '週末のおでかけを、年齢別に。申込の締切も。無料です。', pos: 'ページの下', issue: latestIssue() })}
 </main>
 
 <footer>

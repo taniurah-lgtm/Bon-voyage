@@ -178,8 +178,6 @@ const html = `<!doctype html>
 <script src="/assets/analytics.js" defer></script>
 <style>
   :root { --map-ground:#F6F2EA; --kid-dot:#C98A3A; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --map-ground:#2A2620; --kid-dot:#F0AE5E; } }
-  :root[data-theme="dark"] { --map-ground:#2A2620; --kid-dot:#F0AE5E; }
   main { padding: 1.2rem 0 1rem; }
   .ghead-in { padding-top: 1.4rem; padding-bottom: 1.2rem; }
   .ghead h1 { font-size: clamp(1.45rem, 4.8vw, 2rem); margin-bottom: .35rem; }
@@ -222,7 +220,7 @@ const html = `<!doctype html>
   .tic { width: 14px; height: 14px; margin-top: 2px; color: var(--marigold-ink); }
   .cf-t.dim { opacity: .28; }
   .filt { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .8rem; }
-  .filt button { font: inherit; display: inline-flex; align-items: center; gap: .3rem; font-size: .76rem; font-weight: 700; min-height: 36px; padding: 0 .7rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+  .filt button { font: inherit; display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 700; min-height: 44px; padding: 0 .8rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
   .filt button .ic { width: 16px; height: 16px; color: var(--marigold-ink); }
   .filt button small { font-size: .7rem; color: var(--ink-faint); font-weight: 700; }
   .filt button[aria-pressed="true"] { background: var(--sky-deep); border-color: var(--sky-deep); color: var(--on-sky); }
@@ -249,7 +247,7 @@ const html = `<!doctype html>
   .cf-f { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; margin-top: .7rem; padding-top: .5rem; border-top: 1px solid var(--line); }
   .chk { font-size: .72rem; color: var(--ink-faint); line-height: 1.6; }
   .acts { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
-  .lk { display: inline-flex; align-items: center; min-height: 36px; font-size: .78rem; font-weight: 700; text-decoration: none; color: var(--link-ink); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 .75rem; background: var(--surface); white-space: nowrap; }
+  .lk { display: inline-flex; align-items: center; min-height: 44px; font-size: .78rem; font-weight: 700; text-decoration: none; color: var(--link-ink); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 .75rem; background: var(--surface); white-space: nowrap; }
 
   .ask { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; margin-top: 1.2rem; padding: .85rem 1rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
   .ask p { flex: 1 1 15rem; font-size: .86rem; line-height: 1.75; color: var(--ink-soft); }
@@ -276,8 +274,8 @@ ${navSub('cafe')}
 <header class="ghead">
   <div class="ghead-in">
     <div class="eyebrow">Bon Voyage,</div>
-    <h1>子連れで入りやすいカフェ</h1>
-    <p class="sub">花小金井から30分ほどの、キッズスペースや子ども用の席があるカフェ${n}軒。お店のホームページやInstagramに書いてある子連れのことと、家族で行って確かめたことをまとめました。</p>
+    <h1><span>子連れで</span><span>入りやすい</span><span>カフェ</span></h1>
+    <p class="sub"><span>キッズスペースや</span><span>子ども用の席がある</span><span>カフェ${n}軒。</span></p>
   </div>
 </header>
 
@@ -288,7 +286,7 @@ ${navSub('cafe')}
   <p class="mapcap"><b>お店の四角をタップすると、下の案内が開きます。</b><br>${icon('play', 'tic')} はキッズスペースやおもちゃのあるお店です。</p>
 
   <h2 class="sec">お店ごとの案内</h2>
-  <p class="lead">花小金井駅から近い順です。キッズスペース・子ども用の椅子・おむつ替えなど、お店の案内に書いてあることを載せ、書いていないことは「要確認」としています。家族で行って確かめたことは、分けて書いています。<b>お店の名前をタップすると、くわしい案内が開きます。</b><br>下のボタンで、設備のあるお店だけにしぼれます。</p>
+  <p class="lead">花小金井駅から近い順。お店の案内に無いことは「要確認」。</p>
   <div class="filt" role="group" aria-label="設備でしぼる">
     <button type="button" data-f="all" aria-pressed="true">すべて</button>
     ${Object.keys(TAGS).filter((t) => cafes.some((c) => (c.tags || []).includes(t))).map((t) => `<button type="button" data-f="${t}" aria-pressed="false">${icon(t)}${esc(TAGS[t].label)}<small>${cafes.filter((c) => (c.tags || []).includes(t)).length}</small></button>`).join('\n    ')}

@@ -1,15 +1,21 @@
+/* 見出しは明朝（チラシの雰囲気を少し）。書体は端末のものを使う（重い字の読み込みをしない・2026-11-29） */
 /* ぼんぼやーじゅ通信 — 共通の色・書体
  * 既存ページ（index / guide / map）が各自インラインで持っているものと同じ値。
  * 新しいページはこのファイルを読み込む。 */
+/* 2026-11-29 明るい表示に固定（端末が暗い表示でも、白っぽいまま。オーナー） */
 :root {
-  --ground:#FBFAF5; --surface:#FFFFFF; --surface-2:#F5F2EA;
-  --ink:#34434C; --ink-soft:#63727B; --ink-faint:#97A2AA;
+  color-scheme: light;
+  /* ロゴの色（2026-11-29）: 墨 #2F3E48・風船 #EE7C64・花 ピンク #F3A9B9／黄 #F2BE62／水色 #A6D2E6・葉 #A3CC93。地はチラシのクラフト紙に寄せた生成り */
+  --ground:#FBF7EF; --surface:#FFFFFF; --surface-2:#F4EEE3;
+  --ink:#2F3E48; --ink-soft:#56656E; --ink-faint:#5F6C74;
+  --coral:#EE7C64; --coral-ink:#B04A35; --coral-wash:#FCE9E3;
+  --pink-wash:#FBE7EC; --sun-wash:#FCF0D6; --leaf-wash:#E8F2E2; --blue-wash:#E6F2F8;
   /* 予定のある土日のマスの文字色。地の明暗で反転させる必要があるのでトークンにする。
      生値で書いていたため、ライトだけ測って直した結果、ダークで 1.81:1 / 2.07:1 になっていた。 */
   --sat-ink:#1F6280; --sun-ink:#9E4C43;
   /* 生地（--ground）の上のリンク。--sky-deep だと 4.48 で 4.5 に届かない */
   --link-ink:#226881;
-  --sky:#4FA3C4; --sky-deep:#2C7C9E; --sky-wash:#E9F4F7;
+  --sky:#4FA3C4; --sky-deep:#246E8C; --sky-wash:#E9F4F7;
   --marigold:#EBA24A; --marigold-wash:#FBEEDA; --leaf:#74AE71;
   /* --marigold は面に塗る色。文字に使うと白地で2.1:1しかないので、文字用は濃いほうを使う */
   --marigold-ink:#8A5A12;
@@ -17,29 +23,14 @@
   --on-sky:#FFFFFF;
   /* 警告の文字色。ダークでは濃赤が背景に沈むので明るくする */
   --danger-ink:#B4453C;
-  --line:#ECE7DB; --line-strong:#DCD5C6;
-  --shadow-soft:0 2px 20px rgba(52,67,76,.05);
+  --line:#EBE3D4; --line-strong:#DAD0BE;
+  --shadow-soft:0 2px 18px rgba(47,62,72,.06);
   --radius:20px; --radius-sm:14px;
-  --maru:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN W4","Yu Gothic","游ゴシック","Noto Sans JP","Segoe UI",sans-serif;
+  /* --maru は（名前は昔のまま）ボタンや札に使う太めのゴシック。見出しは --mincho */
+  --maru:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","游ゴシック","Noto Sans JP","Segoe UI",sans-serif;
+  --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","游明朝","Noto Serif JP","Noto Serif CJK JP",serif;
   --body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","游ゴシック","Noto Sans JP","Segoe UI",Meiryo,sans-serif;
   --script:Georgia,"Times New Roman","Hiragino Mincho ProN",serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ground:#131F28; --surface:#1A2831; --surface-2:#21333D;
-    --ink:#ECF2F4; --ink-soft:#AAB9C1; --ink-faint:#7B8C95; --sat-ink:#8CC3DE; --sun-ink:#E8A39B; --link-ink:#9AD4EA; --sat-ink:#8CC3DE; --sun-ink:#E8A39B; --link-ink:#9AD4EA;
-    --sky:#6FBAD9; --sky-deep:#9AD4EA; --sky-wash:#1D3944;
-    --marigold:#F0AE5E; --marigold-wash:#362F1F; --leaf:#8FC489;
-    --marigold-ink:#F0AE5E; --on-sky:#0E1A22; --danger-ink:#F2938A;
-    --line:#293B45; --line-strong:#38505C; --shadow-soft:0 2px 22px rgba(0,0,0,.22);
-  }
-}
-:root[data-theme="dark"] {
-  --ground:#131F28; --surface:#1A2831; --surface-2:#21333D;
-  --ink:#ECF2F4; --ink-soft:#AAB9C1; --ink-faint:#7B8C95; --sat-ink:#8CC3DE; --sun-ink:#E8A39B; --link-ink:#9AD4EA;
-  --sky:#6FBAD9; --sky-deep:#9AD4EA; --sky-wash:#1D3944;
-  --marigold:#F0AE5E; --marigold-wash:#362F1F; --marigold-ink:#F0AE5E; --on-sky:#0E1A22; --danger-ink:#F2938A; --leaf:#8FC489;
-  --line:#293B45; --line-strong:#38505C; --shadow-soft:0 2px 22px rgba(0,0,0,.22);
 }
 
 * { box-sizing: border-box; }
@@ -51,15 +42,23 @@ body {
 a { color: var(--sky-deep); }
 p { margin: 0; }
 .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.35rem; }
-.ghead { background: linear-gradient(160deg, var(--sky-wash), var(--marigold-wash)); border-bottom: 1px solid var(--line); }
-.ghead-in { max-width: 46rem; margin: 0 auto; padding: 2.6rem 1.35rem 2rem; }
-.eyebrow { font-family: var(--script); font-style: italic; font-size: 1.1rem; color: var(--marigold); margin-bottom: .3rem; }
+.ghead { position: relative; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.ghead::after { content: ""; position: absolute; right: max(1rem, calc(50% - 22rem)); top: .9rem; width: 44px; height: 61px; background: url("/assets/brand/logo-mark.svg") no-repeat center / contain; pointer-events: none; }
+.ghead-in { position: relative; max-width: 46rem; margin: 0 auto; padding: 1.1rem 4.6rem 1rem 1.35rem; }
+.ghead .eyebrow { display: none; }
+.ghead h1 { margin-bottom: .3rem; }
+.ghead h1 { font-weight: 900; }
+.eyebrow { font-family: "Lora", Georgia, serif; font-style: italic; font-size: 1.05rem; color: var(--coral-ink); margin-bottom: .2rem; }
+h1, h2, h3 { font-family: var(--mincho) !important; letter-spacing: .04em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 h1 { font-family: var(--maru); font-weight: 800; font-size: clamp(1.7rem,5.6vw,2.4rem); letter-spacing: .02em; line-height: 1.25; margin: 0 0 .6rem; }
 .ghead .sub { color: var(--ink); font-size: 1.02rem; max-width: 32rem; }
 footer { color: var(--ink-faint); font-size: .82rem; text-align: center; padding: 2.4rem 1.35rem 3rem; line-height: 1.7; }
 footer .fmark { font-family: var(--maru); font-weight: 800; color: var(--ink-soft); }
-.back { display: inline-block; margin-top: 2rem; font-family: var(--maru); font-weight: 800; font-size: .95rem; text-decoration: none; }
-@media (max-width: 40rem) { html { font-size: 112.5%; } .wrap, .ghead-in { padding-left: 1.15rem; padding-right: 1.15rem; } }
+.back { display: inline-block; margin-top: 2rem; font-family: var(--maru); font-weight: 800; font-size: .95rem; text-decoration: none; color: var(--link-ink); }
+footer a { color: var(--ink-soft); }
+.ghead h1 span { display: inline-block; }
+.ghead .sub span { display: inline-block; }
+@media (max-width: 40rem) { html { font-size: 112.5%; } .wrap { padding-left: 1.15rem; padding-right: 1.15rem; } .ghead-in { padding-left: 1.15rem; padding-right: 4.3rem; } .ghead::after { width: 38px; height: 52px; right: .9rem; } }
 
 /* 二次リンクも指で押せる大きさにする（実測 16〜32px だった） */
 .back, footer a { min-height: 44px; display: inline-flex; align-items: center; }

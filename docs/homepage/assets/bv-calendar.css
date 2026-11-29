@@ -42,7 +42,7 @@
   font-family: var(--maru); font-weight: 700; font-size: .74rem;
   color: var(--ink-faint); padding: .3rem 0; font-feature-settings: normal;
 }
-.bvc-grid th.sun { color: #C0736B; }
+.bvc-grid th.sun { color: var(--sun-ink); }
 .bvc-grid th.sat { color: var(--sky-deep); }
 
 .bvc-cell {
@@ -57,7 +57,7 @@
 /* 終わった予定の点は、これからの予定と見分けがつくように白抜きにする */
 .bvc-dot.is-past { background: transparent; box-shadow: inset 0 0 0 1px var(--ink-soft); }
 .bvc-more.is-past { color: var(--ink-soft); }
-.bvc-cell.sun:not(.out) { color: #C0736B; }
+.bvc-cell.sun:not(.out) { color: var(--sun-ink); }
 .bvc-cell.sat:not(.out) { color: var(--sky-deep); }
 .bvc-cell.has { cursor: pointer; background: var(--sky-wash); font-weight: 800; }
 .bvc-cell.has:hover { background: var(--surface-2); }
@@ -295,12 +295,12 @@
   color: var(--sky-deep); background: var(--surface);
   border: 1px solid var(--line-strong); border-radius: 999px;
   /* 指で押せる高さを確保する。ほかのボタン（44px）と揃える */
-  padding: .42rem .8rem; min-height: 40px; cursor: pointer; line-height: 1;
+  padding: .42rem .8rem; min-height: 44px; cursor: pointer; line-height: 1;
 }
 .bvc-agebtn:hover, .bvc-catbtn:hover { background: var(--surface-2); }
 .bvc-agebtn:focus-visible, .bvc-catbtn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 .bvc-agebtn.is-on, .bvc-catbtn.is-on {
-  background: var(--sky-deep); color: #fff; border-color: var(--sky-deep);
+  background: var(--sky-deep); color: var(--on-sky); border-color: var(--sky-deep);
 }
 .bvc-catfilter { margin-top: .1rem; }
 .bvc-catbtn { font-size: .78rem; padding: .38rem .7rem; }
@@ -328,5 +328,20 @@
 .bvc-pr { margin: 0 0 .35rem; font-size: .86rem; color: var(--ink); }
 .bvc-pr span, .bvc-prtag {
   display: inline-block; margin-right: .45rem; padding: .02rem .5rem; border-radius: .25rem;
-  background: var(--ink); color: #fff; font-weight: 700; font-size: .74rem; letter-spacing: .08em;
+  background: var(--ink); color: var(--ground); font-weight: 700; font-size: .74rem; letter-spacing: .08em;
 }
+
+/* 2026-11-29 申込の締切の欄が、狭い画面で横にはみ出していた（360・390幅で 458px）。中身を折り返す */
+.bvc-dlrow > * { min-width: 0; }
+.bvc-dlname, .bvc-dlhow { overflow-wrap: anywhere; word-break: normal; }
+.bvc-dl, .bvc-dlrow { max-width: 100%; }
+
+/* 360幅で予定の下のボタンが2pxはみ出していた（2026-11-29） */
+.bvc-slotpair { flex-wrap: wrap; max-width: 100%; }
+.bvc-slotpair .bvc-btn, .bvc-btn { max-width: 100%; white-space: normal; }
+
+/* 2026-11-29 絞り込みは1行ずつ。はみ出す分は横に流す（月の表を早く見せる） */
+.bvc-agefilter { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.bvc-agefilter::-webkit-scrollbar { display: none; }
+.bvc-agefilter > * { flex: none; }
+.bvc-agenote { flex: none !important; white-space: normal; }
