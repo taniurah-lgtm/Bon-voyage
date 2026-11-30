@@ -6316,7 +6316,10 @@
    "target": "4歳から小学生とその保護者",
    "url": "https://library.kodaira.ed.jp/viewer/info.html?id=402",
    "tentative": false,
-   "deadline": null,
+   "deadline": {
+    "date": "2026-11-12",
+    "raw": "2026-12-01 再確認: 8館の日程・定員・受付開始日・時間（15:30〜16:00）・対象（4歳〜小学生と保護者）・申込（受付開始日の開館時間から各館へ・電話可・先着順）は台帳と完全に一致。題名は「『スペシャルおはなし会』のお知らせ」のままで、「【定員に達しました】」は付いていない。中止・日程変更・満員の記載も無い。参加料金の記載も無い（掲載 令和8年11月12日のまま・更新日の記載なし）"
+   },
    "cat": "public"
   },
   {
@@ -6524,13 +6527,13 @@
    "kidsNote": "",
    "caution": "",
    "lastEntry": "",
-   "hours": "",
+   "hours": "10:00〜17:00（マルシェは 10:00〜15:30）。休館は月曜と年末年始で、12/5(土)は開館日",
    "ages": {
     "baby": "○",
     "pre": "○",
     "elem": "○"
    },
-   "cost": "記載なし（要確認）。買い物・ワークショップは別",
+   "cost": "ガスミュージアムは入館無料（公式の「開館情報・アクセス」に入館料「無料」）。買い物・ワークショップは別",
    "discount": "",
    "target": "",
    "url": "https://www.gasmuseum.jp/blog/20261118/",
@@ -6681,7 +6684,10 @@
    "target": "",
    "url": "https://www.threads.com/@onpunomahou/post/DfOUQGqk8AI",
    "tentative": false,
-   "deadline": null,
+   "deadline": {
+    "date": "2026-12-06",
+    "raw": "🆕 2026-12-01 見直し: 主催 @onpunomahou の Threads を見た。新しい順に「開催まであと6日」「あと3組様のご予約を受け付けています」「1.2部合わせて3組ご予約承れます」「まだご予約受付中です」「残り3組です！」。満席・予約締切・中止・日程変更の告知は無く、まだ受付中。申込は Instagram の DM か公式LINE で台帳と一致。出演者 @naoi.piano.kyoshitsu の Threads にも 12/6 への言及・中止の告知は無い"
+   },
    "cat": "other"
   },
   {
