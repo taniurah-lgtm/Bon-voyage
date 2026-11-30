@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "events": [
   {
    "id": "E16",
@@ -6611,6 +6611,44 @@
    "cat": "fest"
   },
   {
+   "id": "E293",
+   "name": "ムジカベベ0才からの音楽会「クリスマスコンサート」",
+   "dates": [
+    "2026-12-05",
+    "2026-12-21",
+    "2026-12-24"
+   ],
+   "span": null,
+   "when": "2026年12月5日(土)・12月21日(月)・12月24日(木) 各10:40開演（12/5は開場10:15、12/21・12/24は開場10:20）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 3,
+   "start": "10:40",
+   "end": null,
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "",
+   "mapq": "ムジカベベ0才からの音楽会「クリスマスコンサート」",
+   "summary": "歌（2人）・ピアノ・フルート・クラリネットの生演奏のクリスマスコンサート。約45分。クリスマスメドレー、アヴェ・マリア、トルコ行進曲、キッチンオーケストラ、ぽよよん行進曲、いのちのうた ほか。「お野菜の色が無くなったクリスマスのスープ」の色を探す物語仕立て。途中でマラカスを使う演出があり、手作りの楽器を持っていく（作り方は主催のサイトの動画）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "◎",
+    "pre": "◎",
+    "elem": "○"
+   },
+   "cost": "1人1,000円（0才から料金が要る）。当日払い（PayPay か現金）",
+   "discount": "",
+   "target": "",
+   "url": "https://zerosai-ongakukai.com/concert/12371/",
+   "tentative": false,
+   "deadline": null,
+   "cat": "other"
+  },
+  {
    "id": "E210",
    "name": "おんぷコンサート vol.2「クリスマスの音楽」（新小金井駅前 シェアリウム）",
    "dates": [
@@ -7289,6 +7327,42 @@
    "cat": "fest"
   },
   {
+   "id": "E294",
+   "name": "ことりクリスマスマルシェ（ことり キッチンスタジオ・小平市栄町）",
+   "dates": [
+    "2026-12-13"
+   ],
+   "span": null,
+   "when": "2026年12月13日(日) 10:00〜16:00。室内・屋根付き、雨天決行",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:00",
+   "end": "16:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "ことり キッチンスタジオ（小平市栄町。番地は投稿の見えた範囲に無い・要確認）。駐車場あり（主催の投稿「駐車場完備」）",
+   "mapq": "ことり キッチンスタジオ",
+   "summary": "出店（主催の投稿のチラシ）:",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "○",
+    "pre": "◎",
+    "elem": "○"
+   },
+   "cost": "入場料の記載なし（要確認）。ワークショップの料金・対象も記載なし（要確認）",
+   "discount": "",
+   "target": "",
+   "url": "https://www.instagram.com/kotori1037/",
+   "tentative": false,
+   "deadline": null,
+   "cat": "fest"
+  },
+  {
    "id": "E239",
    "name": "ぽろんどんぐり「ぽろんひろばスペシャルDAY クリスマス親子コンサート」（西東京市南町）",
    "dates": [
@@ -7862,6 +7936,42 @@
     "raw": "12月21日(月)までに、市の申込みフォーム（フォームのID 131037）"
    },
    "cat": "public"
+  },
+  {
+   "id": "E295",
+   "name": "おやこ広場 mi-ilo「入園前のちいさなおはなし会」",
+   "dates": [
+    "2027-01-29"
+   ],
+   "span": null,
+   "when": "2027年1月29日(金) 10:15〜11:00（広場の開放は 9:50〜11:45）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:15",
+   "end": "11:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "おやこ広場 mi-ilo（チラシの場所の欄はスクショで読み切れていない・要確認。同じ主催のベビーマッサージは「梶野LiNK・東小金井駅から徒歩8分」）",
+   "mapq": "おやこ広場 mi-ilo",
+   "summary": "元保育園看護師が、保育園での過ごし方や生活リズム、体調管理、慣らし保育のことを話す。「ママさんに質問です」のコーナーも",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "◎",
+    "pre": "△",
+    "elem": "✕"
+   },
+   "cost": "700円/組",
+   "discount": "",
+   "target": "0〜3歳のお子さまとご家族（2027年4月から入園を予定している、慣らし保育について知りたい、などの方へ）／定員: 4組",
+   "url": "https://www.threads.com/@ns__hono/post/DgMqwEzgZNI",
+   "tentative": false,
+   "deadline": null,
+   "cat": "class"
   }
  ],
  "standing": [
