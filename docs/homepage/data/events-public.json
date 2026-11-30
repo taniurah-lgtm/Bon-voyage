@@ -6356,6 +6356,81 @@
    "cat": "public"
   },
   {
+   "id": "E274",
+   "name": "多摩六都科学館「たまろくとウィーク2026」",
+   "dates": [
+    "2026-12-01"
+   ],
+   "span": {
+    "from": "2026-12-01",
+    "to": "2026-12-20"
+   },
+   "when": "2026年12月1日(火)〜12月20日(日) 9:30〜17:00",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "09:30",
+   "end": "17:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "多摩六都科学館（西東京市芝久保町5-10-64）",
+   "mapq": "多摩六都科学館",
+   "summary": "",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "期間中の月曜2日（7日・14日）",
+   "ages": {
+    "baby": "○",
+    "pre": "◎",
+    "elem": "◎"
+   },
+   "cost": "期間中、小平市・東村山市・清瀬市・東久留米市・西東京市に在住・在学・在勤の方は入館料が半額（大人 520円→260円／小人〈4歳〜高校生〉210円→100円）。プラネタリウム・大型映像は別に料金",
+   "discount": "",
+   "target": "",
+   "url": "https://www.tamarokuto.or.jp/blog/rokuto-report/2026/09/22/tamarokuto_week/",
+   "tentative": false,
+   "deadline": null,
+   "cat": "spot"
+  },
+  {
+   "id": "E279",
+   "name": "小川町二丁目児童館（おがにん）「パンダ」寝相アート",
+   "dates": [
+    "2026-12-04"
+   ],
+   "span": null,
+   "when": "2026年12月4日(金) 10:00〜10:30",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:00",
+   "end": "10:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "小平市立小川町二丁目児童館（小平市小川町2-1154）",
+   "mapq": "小平市立小川町二丁目児童館",
+   "summary": "毎月ちがう寝相アートで、自由に撮影できる。今月は「クリスマス」（おたより）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "◎",
+    "pre": "✕",
+    "elem": "✕"
+   },
+   "cost": "無料（児童館の利用は無料・はじめての日に利用登録）／受付: 自由参加（窓口で整理券を受け取る）",
+   "discount": "",
+   "target": "ねんねの赤ちゃん（と保護者）",
+   "url": "https://www.city.kodaira.tokyo.jp/kurashi/files/83769/083769/att_0000254.pdf",
+   "tentative": false,
+   "deadline": null,
+   "cat": "public"
+  },
+  {
    "id": "E204",
    "name": "小平でのウクライナのクリスマス 2026",
    "dates": [
@@ -6659,6 +6734,78 @@
    "cat": "other"
   },
   {
+   "id": "E280",
+   "name": "東久留米市立中央図書館「おはなし会」",
+   "dates": [
+    "2026-12-06"
+   ],
+   "span": null,
+   "when": "2026年12月6日(日) 11:00〜11:30",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "11:00",
+   "end": "11:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "東久留米市立中央図書館 絵本の森",
+   "mapq": "東久留米市立中央図書館 絵本の森",
+   "summary": "絵本の読み聞かせや素話（すばなし）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "△",
+    "pre": "◎",
+    "elem": "○"
+   },
+   "cost": "記載なし（要確認）",
+   "discount": "",
+   "target": "3歳から小学生",
+   "url": "https://www.city.higashikurume.lg.jp/library/1025035/1025036.html",
+   "tentative": false,
+   "deadline": null,
+   "cat": "public"
+  },
+  {
+   "id": "E277",
+   "name": "子ども家庭支援センターの出張ひろば「0歳（ハイハイ前）さんとプレママパパあつまれ」（東部市民センター）",
+   "dates": [
+    "2026-12-08"
+   ],
+   "span": null,
+   "when": "2026年12月8日(火) 10:00〜11:30（10:00 受付、10:20 からお話会）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:00",
+   "end": "11:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "東部市民センター 和室",
+   "mapq": "東部市民センター 和室",
+   "summary": "手遊びやわらべうたを楽しみながら、親子で交流する。プレママパパは、先輩のママ・パパから育児の話を聞ける（おたより）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "◎",
+    "pre": "✕",
+    "elem": "✕"
+   },
+   "cost": "おたよりに記載なし（要確認）／受付: 予約なし（当日、直接）",
+   "discount": "",
+   "target": "ハイハイ前の0歳の子と保護者、妊娠中の方とその家族。小平市在住の方（プログラムの対象）",
+   "url": "https://fukushi.unchusha.com/kodomokatei_kodaira/otayori/202612.pdf",
+   "tentative": false,
+   "deadline": null,
+   "cat": "public"
+  },
+  {
    "id": "E248",
    "name": "おふろの王様 花小金井店 リニューアルオープン",
    "dates": [
@@ -6693,6 +6840,42 @@
    "tentative": false,
    "deadline": null,
    "cat": "other"
+  },
+  {
+   "id": "E278",
+   "name": "子ども家庭支援センター「0歳さんあつまれ」（おひさま）",
+   "dates": [
+    "2026-12-10"
+   ],
+   "span": null,
+   "when": "2026年12月10日(木) 10:00〜11:30（初めての方は10:00、2回目からは10:30に受付）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:00",
+   "end": "11:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "小平市子ども家庭支援センター 子育て交流ひろば「おひさま」（小平元気村おがわ東の2階・西武拝島線 萩山駅から徒歩約5分）",
+   "mapq": "小平市子ども家庭支援センター 子育て交流ひろば「おひさま」",
+   "summary": "手遊びやわらべうたを楽しみながら、親子で交流する（おたより）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "◎",
+    "pre": "✕",
+    "elem": "✕"
+   },
+   "cost": "おたよりに記載なし（要確認）／受付: 予約なし（当日、会場へ直接）",
+   "discount": "",
+   "target": "0歳の子と保護者、妊娠中の方とその家族。小平市在住の方（プログラムの対象）",
+   "url": "https://fukushi.unchusha.com/kodomokatei_kodaira/otayori/202612.pdf",
+   "tentative": false,
+   "deadline": null,
+   "cat": "public"
   },
   {
    "id": "E220",
@@ -6845,6 +7028,49 @@
    "tentative": false,
    "deadline": null,
    "cat": "spot"
+  },
+  {
+   "id": "E276",
+   "name": "こだいら手話フェス2026 〜目で見よう！楽しむ手話〜",
+   "dates": [
+    "2026-12-13"
+   ],
+   "span": null,
+   "when": "2026年12月13日(日) 12:30〜15:30",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "12:30",
+   "end": "15:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "小平市中央公民館 2階（小平市小川町2-1325）",
+   "mapq": "小平市中央公民館",
+   "summary": "メインイベント「手話人形劇 一寸法師」と「おたのしみ交流会」13:30〜14:30（デフ・パペットシアター・ひとみ。公演のあとに劇団の方々との交流会）",
+   "kidsNote": "",
+   "caution": "",
+   "contact": {
+    "tel": "042-346-9540",
+    "who": ""
+   },
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "○",
+    "pre": "◎",
+    "elem": "◎"
+   },
+   "cost": "記載なし（要確認）",
+   "discount": "",
+   "target": "",
+   "url": "https://www.city.kodaira.tokyo.jp/kurashi/131/131090.html",
+   "tentative": false,
+   "deadline": {
+    "date": "2026-11-20",
+    "raw": "メインイベントだけ定員80人（先着）。申込フォームか、障がい者支援課へ電話・FAX。11/20(金)から受付中"
+   },
+   "cat": "fest"
   },
   {
    "id": "E239",
@@ -7043,6 +7269,49 @@
    "cat": "public"
   },
   {
+   "id": "E275",
+   "name": "小平二水会・FC東京「親子サッカー教室」",
+   "dates": [
+    "2026-12-20"
+   ],
+   "span": null,
+   "when": "2026年12月20日(日) 14:00〜15:00（受付 13:30〜）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "14:00",
+   "end": "15:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "ブリヂストン南グラウンド（小平市小川東町3-3）",
+   "mapq": "小平市ブリヂストン南グラウンド",
+   "summary": "FC東京普及部のコーチが、親子でサッカーの楽しさを伝える。運動のできる服装で、水筒・タオルを持って",
+   "kidsNote": "",
+   "caution": "",
+   "contact": {
+    "tel": "042-341-1211",
+    "who": ""
+   },
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "✕",
+    "pre": "◎",
+    "elem": "✕"
+   },
+   "cost": "500円",
+   "discount": "",
+   "target": "市内在住の4〜5歳の未就学児と保護者のペア／定員: 15組（多い場合は抽選・結果は全員に通知）",
+   "url": "https://www.city.kodaira.tokyo.jp/event/130/130278.html",
+   "tentative": false,
+   "deadline": {
+    "date": "2026-12-04",
+    "raw": "12月4日(金)までに、市の申込みフォーム"
+   },
+   "cat": "class"
+  },
+  {
    "id": "E227",
    "name": "おやこ広場 mi-ilo「足形アート 1月カレンダーワークショップ」（東小金井・梶野LiNK）",
    "dates": [
@@ -7186,6 +7455,46 @@
    "tentative": false,
    "deadline": null,
    "cat": "spot"
+  },
+  {
+   "id": "E281",
+   "name": "中央公民館 ジュニア講座「みんなでつくろう こだいら野菜でお料理大会」（全2回）",
+   "dates": [
+    "2027-01-23",
+    "2027-02-06"
+   ],
+   "span": null,
+   "when": "2027年1月23日(土)・2月6日(土) 10:00〜12:00（全2回）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 2,
+   "start": "10:00",
+   "end": "12:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "中央公民館（問い合わせ先。会場の部屋・収穫体験の畑の場所は記載なし・要確認）",
+   "mapq": "中央公民館",
+   "summary": "小平産の野菜の収穫体験と、小平産の野菜を使った料理づくり（講師: にごりや農園）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "✕",
+    "pre": "✕",
+    "elem": "◎"
+   },
+   "cost": "記載なし（要確認）",
+   "discount": "",
+   "target": "市内在住・在学の小学3年〜6年生とその保護者／定員: 12組24人（抽選）",
+   "url": "https://www.city.kodaira.tokyo.jp/shihou/131/131256.html",
+   "tentative": false,
+   "deadline": {
+    "date": "2026-12-21",
+    "raw": "12月21日(月)までに、市の申込みフォーム（フォームのID 131037）"
+   },
+   "cat": "public"
   }
  ],
  "standing": [
