@@ -7246,43 +7246,6 @@
    "cat": "class"
   },
   {
-   "id": "E290",
-   "name": "所沢市 わかば児童館「クリスマス会」（12/12）・「乳幼児クリスマス会」（12/18）",
-   "dates": [
-    "2026-12-12",
-    "2026-12-18"
-   ],
-   "span": null,
-   "when": "2026年12月12日(土) 13:30〜14:30（クリスマス会）／2026年12月18日(金) 10:00〜10:50（乳幼児クリスマス会）",
-   "rainDates": [],
-   "exceptions": null,
-   "programs": null,
-   "totalDates": 2,
-   "start": "13:30",
-   "end": "14:30",
-   "allDay": false,
-   "timeUncertain": false,
-   "place": "所沢市 わかば児童館（トコハピわかば）",
-   "mapq": "所沢市 わかば児童館",
-   "summary": "",
-   "kidsNote": "",
-   "caution": "",
-   "lastEntry": "",
-   "hours": "",
-   "ages": {
-    "baby": "○",
-    "pre": "◎",
-    "elem": "◎"
-   },
-   "cost": "記載なし（要確認）",
-   "discount": "",
-   "target": "",
-   "url": "https://www.instagram.com/p/DgMDKmmnSoK/",
-   "tentative": false,
-   "deadline": null,
-   "cat": "public"
-  },
-  {
    "id": "E276",
    "name": "こだいら手話フェス2026 〜目で見よう！楽しむ手話〜",
    "dates": [
