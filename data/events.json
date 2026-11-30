@@ -7443,6 +7443,84 @@
    "source": "events/2026-12.md"
   },
   {
+   "id": "E283",
+   "name": "多摩六都科学館「親子でチャレンジ‼ イメージして、つくって遊ぼう」",
+   "dates": [
+    "2026-12-06"
+   ],
+   "span": null,
+   "when": "2026年12月6日(日) ①12:30〜13:30 ②14:30〜15:30",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "12:30",
+   "end": "13:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "多摩六都科学館 イベントホール（西東京市芝久保町5-10-64）",
+   "mapq": "多摩六都科学館 イベントホール",
+   "summary": "親子それぞれが、紙などの身近な材料を使って描いたり、つくったりして遊ぶ（講師: 花原幹夫さん・白梅学園短期大学名誉教授）",
+   "kidsNote": "",
+   "caution": "",
+   "contact": null,
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "✕",
+    "pre": "◎",
+    "elem": "○"
+   },
+   "cost": "1組200円（入館料が別に要るかは、案内に書いていない・要確認）",
+   "discount": "",
+   "target": "4歳〜小学2年生とその保護者／定員: 各20組40人",
+   "url": "https://www.tamarokuto.or.jp/event/index.html?c=event&info=3710&day=2026-12-06",
+   "status": "候補",
+   "confidence": "公式確認済み（2026-11-30）",
+   "tentative": false,
+   "deadline": null,
+   "source": "events/2026-12.md"
+  },
+  {
+   "id": "E284",
+   "name": "第7回 ぶんじふれあい市（国分寺市立第一中学校）",
+   "dates": [
+    "2026-12-06"
+   ],
+   "span": null,
+   "when": "2026年12月6日(日) 10:30〜14:30",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:30",
+   "end": "14:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "国分寺市立第一中学校",
+   "mapq": "国分寺市立第一中学校",
+   "summary": "市内の商店・農家・観光ブースの出店（こくベジ・飲食・焼き菓子など）、ステージ。子ども向けには フワフワドーム（エア遊具）、消防車の乗車体験・防火衣の着用体験・消火器体験・けむり体験ハウス（国分寺消防署戸倉出張所・消防団）、ゲームとくじ引き、「国分寺かるた」、壊れたプラレールを直して走らせる（持ち込みOK）、スライム作り、人形すくい・ヨーヨー釣り、参加型の紙芝居",
+   "kidsNote": "",
+   "caution": "",
+   "contact": null,
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "○",
+    "pre": "◎",
+    "elem": "◎"
+   },
+   "cost": "入場料の記載なし（要確認）。販売・体験はお店ごと",
+   "discount": "",
+   "target": "",
+   "url": "https://www.city.kokubunji.tokyo.jp/business/keizai/1035537/1038244.html",
+   "status": "候補",
+   "confidence": "公式確認済み（2026-11-30）",
+   "tentative": false,
+   "deadline": null,
+   "source": "events/2026-12.md"
+  },
+  {
    "id": "E277",
    "name": "子ども家庭支援センターの出張ひろば「0歳（ハイハイ前）さんとプレママパパあつまれ」（東部市民センター）",
    "dates": [
@@ -7724,6 +7802,45 @@
    "source": "events/2026-12.md"
   },
   {
+   "id": "E287",
+   "name": "東久留米市立東部図書館「クリスマスおはなし会」",
+   "dates": [
+    "2026-12-12"
+   ],
+   "span": null,
+   "when": "2026年12月12日(土) 11:00〜12:00",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "11:00",
+   "end": "12:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "東部地域センター 1階 講習室（東久留米市）・駐車場なし",
+   "mapq": "東久留米市立東部図書館「クリスマスおはなし会」",
+   "summary": "ボランティアと図書館スタッフによる、クリスマスの絵本の読み聞かせやパネルシアター",
+   "kidsNote": "",
+   "caution": "",
+   "contact": null,
+   "lastEntry": "",
+   "hours": "11/15(日)〜12/10(木)に、電話か東部図書館のカウンターで（毎週金曜は休館）",
+   "ages": {
+    "baby": "△",
+    "pre": "◎",
+    "elem": "○"
+   },
+   "cost": "記載なし（要確認）",
+   "discount": "",
+   "target": "保護者同伴の幼児、小学生／定員: 先着30人（保護者を含む）",
+   "url": "https://www.city.higashikurume.lg.jp/library/1024999/1030028.html",
+   "status": "候補",
+   "confidence": "公式確認済み（2026-11-30）",
+   "tentative": false,
+   "deadline": null,
+   "source": "events/2026-12.md"
+  },
+  {
    "id": "E276",
    "name": "こだいら手話フェス2026 〜目で見よう！楽しむ手話〜",
    "dates": [
@@ -7939,6 +8056,48 @@
    "source": "events/2026-12.md"
   },
   {
+   "id": "E285",
+   "name": "多摩六都科学館「天体観望会【12月】」",
+   "dates": [
+    "2026-12-19"
+   ],
+   "span": null,
+   "when": "2026年12月19日(土) 18:00〜19:30（受付 17:40〜）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "18:00",
+   "end": "19:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "多摩六都科学館 サイエンスエッグと屋上（事前の解説のあと、屋上で月や土星などを観望）",
+   "mapq": "多摩六都科学館 サイエンスエッグと屋上",
+   "summary": "",
+   "kidsNote": "",
+   "caution": "",
+   "contact": null,
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "✕",
+    "pre": "✕",
+    "elem": "◎"
+   },
+   "cost": "1人100円",
+   "discount": "",
+   "target": "小学生〜大人（小学生は保護者と）。小平市・東村山市・清瀬市・東久留米市・西東京市の市民だけ申し込める／定員: 50人（参加者以外は同伴できない）",
+   "url": "https://www.tamarokuto.or.jp/event/index.html?c=event&info=3713&day=2026-12-19",
+   "status": "候補",
+   "confidence": "公式確認済み（2026-11-30）",
+   "tentative": false,
+   "deadline": {
+    "date": "2026-12-07",
+    "raw": "館のフォームから・抽選・締切 12/7(月)必着。参加できる人にだけ、締切から3日以内に参加券が届く（落選の連絡はない）"
+   },
+   "source": "events/2026-12.md"
+  },
+  {
    "id": "E224",
    "name": "ガールスカウト東京都第76団「アップサイクル織物体験＆ガールスカウト76団見学会」（鈴木公民館）",
    "dates": [
@@ -8023,6 +8182,48 @@
    "deadline": {
     "date": "2026-12-04",
     "raw": "12月4日(金)までに、市の申込みフォーム"
+   },
+   "source": "events/2026-12.md"
+  },
+  {
+   "id": "E286",
+   "name": "多摩六都科学館「分光器でいろいろな光をわけてみよう」",
+   "dates": [
+    "2026-12-20"
+   ],
+   "span": null,
+   "when": "2026年12月20日(日) 13:30〜15:00",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "13:30",
+   "end": "15:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "多摩六都科学館 科学学習室",
+   "mapq": "多摩六都科学館 科学学習室",
+   "summary": "自分で作った分光器で、いろいろな光を観測して、光の色の並び方や組み合わせを観察する（館のボランティア会の企画・運営）",
+   "kidsNote": "",
+   "caution": "",
+   "contact": null,
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "✕",
+    "pre": "✕",
+    "elem": "○"
+   },
+   "cost": "400円",
+   "discount": "",
+   "target": "小学4年生〜中学生（保護者1人まで同伴可）／定員: 18人",
+   "url": "https://www.tamarokuto.or.jp/event/index.html?c=event&info=3720&day=2026-12-20",
+   "status": "候補",
+   "confidence": "公式確認済み（2026-11-30）",
+   "tentative": false,
+   "deadline": {
+    "date": "2026-12-07",
+    "raw": "館のフォームから・抽選・締切 12/7(月)必着"
    },
    "source": "events/2026-12.md"
   },
@@ -8743,7 +8944,9 @@
    "E254",
    "E255",
    "E258",
-   "E280"
+   "E280",
+   "E283",
+   "E284"
   ],
   "2026-12-13": [
    "E236",
@@ -8755,7 +8958,8 @@
    "E236",
    "E237",
    "E224",
-   "E275"
+   "E275",
+   "E286"
   ],
   "2026-11-23": [
    "E249",
@@ -8814,7 +9018,8 @@
   ],
   "2026-12-12": [
    "E223",
-   "E244"
+   "E244",
+   "E287"
   ],
   "2026-12-14": [
    "E239"
@@ -8823,7 +9028,8 @@
    "E271"
   ],
   "2026-12-19": [
-   "E247"
+   "E247",
+   "E285"
   ],
   "2026-12-22": [
    "E227"
