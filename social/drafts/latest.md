@@ -1,39 +1,29 @@
-# 2026-12-01 SNSドラフト（承認待ち・まだ投稿していません）
+# 2026-12-02 SNSドラフト（承認待ち・まだ投稿していません）
 
 【Threads・紹介 1/2】
-今週末の12/6(日)、国分寺市立第一中学校で「第7回 ぶんじふれあい市」が開かれます🎈
-10:30〜14:30の開催です。
+今週末の12/5(土)、小平市中央公園で「小平でのウクライナのクリスマス」が開かれます🎈
+12:00〜18:00の開催です。
 
-フワフワドームや消防車の乗車体験など子どもが喜ぶ企画が並びますが、電車好きの子がいるなら見逃せないのが、
+ボルシチなどの温かい料理や手作り雑貨のマーケット、音楽公演などが集まるお祭りですが、夕方からの企画で気になったのが、
 
 【Threads・紹介 2/2】
-壊れて動かなくなったプラレールを持っていくと、その場で修理して走らせてくれるコーナーがあるところです。
+手づくりの星を掲げてみんなで歩く「星の行列」があり、こちらは事前登録をすれば誰でも無料で参加できるところです。
 
-第7回 ぶんじふれあい市
-日時：12/6(日) 10:30〜14:30（荒天中止・小雨決行）
-場所：国分寺市立第一中学校
-費用：入場料の記載なし（体験や買い物は実費）
-https://www.city.kokubunji.tokyo.jp/business/keizai/1035537/1038244.html
+小平でのウクライナのクリスマス 2026
+日時：12/5(土) 12:00〜18:00
+場所：小平市中央公園（西武国分寺線 鷹の台駅からすぐ）
+費用：星の行列は無料（要事前登録）／伝統工芸の体験ワークショップは各1,500円／ほか飲食等は実費
+https://www.ukrainehouse.jp/ja/event-details/ukrainian-christmas-in-kodaira-2026
 
-フワフワドームやスライム作り、消防車の試乗や消火器体験など、体験型の催しが充実しています。開催の判断は12/4(金)正午以降に市のサイトなどで発表されます。
+伝統の切り絵や刺繍などのワークショップのほか、子ども向けのクリスマス会も予定されています。夕方からは冷え込みますので、あたたかい上着を着てお出かけくださいね。
 
 くわしくは → https://bonvoya.nicomaru.tokyo/th
-#ぶんじふれあい市 #国分寺 #プラレール #消防車 #体験イベント #子連れおでかけ
-
-【Threads・問いかけ】
-東久留米にある、保育園が運営している「MammaCafe」が気になっています。
-
-お座敷やおもちゃがあって過ごしやすそうだなと思いつつ、
-駐車場が4台分とのことで、停められるか少し心配で。
-
-お昼どきに行く場合、車はすんなり停められますか🤔
+#ウクライナのクリスマス #小平中央公園 #小平 #鷹の台 #クリスマスマーケット #子連れおでかけ
 
 ---
-※自動生成（model: gemini-3.7-flash）。投稿前に日付・事実・トーンを目視確認してください。
+※自動生成（model: gemini-flash-lite-latest）。投稿前に日付・事実・トーンを目視確認してください。
 ※【紹介 1/2】を投稿し、その**返信として【紹介 2/2】**をぶら下げる。1/2にリンクを入れない。
-※【問いかけ】は「MammaCafe（まんまカフェ）」について。**紹介とは別の対象**なので、同じ日でも重ならない。
-※【問いかけ】にリンクやハッシュタグを足さない（宣伝に見えると返事が来ない）。
-※返事が来たら「MammaCafe（まんまカフェ）」の fromReader に入れる（手順は scripts/social/README.md）。
+※今日は【紹介】だけの日です（問いかけは隔日）。
 ※飛び先は https://bonvoya.nicomaru.tokyo/th に統一（【紹介】のみ）。
 
 
@@ -42,11 +32,11 @@ https://www.city.kokubunji.tokyo.jp/business/keizai/1035537/1038244.html
 **よさそうな投稿があったら、その URL か本文を Claude に貼る** → 返信の案（ネタ帳の事実だけで）と、催しなら台帳への起票。
 
 いつもの言葉:
-- [小平 おでかけ](https://www.threads.com/search?q=%E5%B0%8F%E5%B9%B3%20%E3%81%8A%E3%81%A7%E3%81%8B%E3%81%91&serp_type=default&filter=recent)
-- [小平 公園](https://www.threads.com/search?q=%E5%B0%8F%E5%B9%B3%20%E5%85%AC%E5%9C%92&serp_type=default&filter=recent)
-- [小平 児童館](https://www.threads.com/search?q=%E5%B0%8F%E5%B9%B3%20%E5%85%90%E7%AB%A5%E9%A4%A8&serp_type=default&filter=recent)
+- [東久留米 子連れ](https://www.threads.com/search?q=%E6%9D%B1%E4%B9%85%E7%95%99%E7%B1%B3%20%E5%AD%90%E9%80%A3%E3%82%8C&serp_type=default&filter=recent)
+- [西東京 子連れ](https://www.threads.com/search?q=%E8%A5%BF%E6%9D%B1%E4%BA%AC%20%E5%AD%90%E9%80%A3%E3%82%8C&serp_type=default&filter=recent)
+- [小平 イベント](https://www.threads.com/search?q=%E5%B0%8F%E5%B9%B3%20%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88&serp_type=default&filter=recent)
 
 これから10日の催し（ほかの人の感想・写真が出ていないか）:
 - [小平でのウクライナのクリスマス 2026](https://www.threads.com/search?q=%E5%B0%8F%E5%B9%B3%E3%81%A7%E3%81%AE%E3%82%A6%E3%82%AF%E3%83%A9%E3%82%A4%E3%83%8A%E3%81%AE%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%202026&serp_type=default&filter=recent)
 - [けやきまつり](https://www.threads.com/search?q=%E3%81%91%E3%82%84%E3%81%8D%E3%81%BE%E3%81%A4%E3%82%8A&serp_type=default&filter=recent)
-- [たまろくとウィーク2026](https://www.threads.com/search?q=%E3%81%9F%E3%81%BE%E3%82%8D%E3%81%8F%E3%81%A8%E3%82%A6%E3%82%A3%E3%83%BC%E3%82%AF2026&serp_type=default&filter=recent)
+- [チャリティPeaceフェスタ‼ 2026](https://www.threads.com/search?q=%E3%83%81%E3%83%A3%E3%83%AA%E3%83%86%E3%82%A3Peace%E3%83%95%E3%82%A7%E3%82%B9%E3%82%BF%E2%80%BC%202026&serp_type=default&filter=recent)
