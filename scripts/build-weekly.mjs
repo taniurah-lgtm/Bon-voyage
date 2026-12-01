@@ -522,9 +522,9 @@ for (const f of files) {
         <a class="btn solid" href="${esc(mapUrl(c.mapq || c.name))}" target="_blank" rel="noopener" data-goatcounter-click="${esc('カフェ地図｜' + c.name)}">地図</a>
       </div>
     </div>
-    <p class="fine">${(c.visited || []).length ? 'お店の案内に書いてあることと、家族で行って確かめたことを載せています' : 'お店の案内に書いてあることだけを載せています'}（${y}年${m}月${d}日に確認）。行く前に、営業日をお店でご確認ください。</p>
   </article>`;
   };
+  // 2026-12-01 オーナー「ここの注意書きなくて良い」: カフェのカードの下の注意書き（お店の案内に…・確認日・営業日の確認）は出さない
   const cafeSec = cafes.length
     ? `<div class="sec"><p class="kicker">CAFE</p><h2>子連れで入りやすいカフェ</h2></div>${cafes.slice(0, 2).map(cafeCard).join('')}${
       cafes.length > 2
