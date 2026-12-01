@@ -6652,6 +6652,42 @@
    "cat": "other"
   },
   {
+   "id": "E296",
+   "name": "多摩きた生活クラブ「チャリティPeaceフェスタ‼ 2026」（小平センター OPEN CENTER 冬）",
+   "dates": [
+    "2026-12-05"
+   ],
+   "span": null,
+   "when": "2026年12月5日(土) 11:00〜13:30",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "11:00",
+   "end": "13:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "生活クラブ小平センター（小平市花小金井8-13-4）。西武バス「花小金井駅入口」バス停（西友の向かい、小金井街道を渡ったところ）か、武蔵小金井駅北口3番乗り場から西武バス 武21系統（東久留米駅西口行き・錦城高校経由）で「小西」下車すぐ",
+   "mapq": "小平市生活クラブ小平センター",
+   "summary": "昨年に続く平和のチャリティイベント。子どもワークショップもある。いろいろな国の文化にふれる出展:",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "○",
+    "pre": "◎",
+    "elem": "◎"
+   },
+   "cost": "",
+   "discount": "",
+   "target": "どなたでも／料金: 参加費無料（ブースは上の料金）／申込: 不要（そのまま会場へ）",
+   "url": "https://tokyo.seikatsuclub.coop/tamakita/news/detail.html?nid=1000032585",
+   "tentative": false,
+   "deadline": null,
+   "cat": "fest"
+  },
+  {
    "id": "E210",
    "name": "おんぷコンサート vol.2「クリスマスの音楽」（新小金井駅前 シェアリウム）",
    "dates": [
@@ -6953,6 +6989,42 @@
    "discount": "",
    "target": "",
    "url": "https://www.city.kokubunji.tokyo.jp/business/keizai/1035537/1038244.html",
+   "tentative": false,
+   "deadline": null,
+   "cat": "other"
+  },
+  {
+   "id": "E297",
+   "name": "カモミールぷらす「ママのための心の時間 ママだって、自分を愛していい。」",
+   "dates": [
+    "2026-12-06"
+   ],
+   "span": null,
+   "when": "2026年12月6日(日) 10:00〜12:00",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:00",
+   "end": "12:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "カモミールぷらす（小平市花小金井1-7-17）",
+   "mapq": "小平市カモミールぷらす",
+   "summary": "母親向けの、自分の気持ちに気づき、心を大切にする時間（「本当はどうしたい？」自分の心の声に耳を傾ける、自分と子どもの関係を見つめ直す、など。チラシ）。講師: まいさん",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "△",
+    "pre": "✕",
+    "elem": "✕"
+   },
+   "cost": "1,000円（ハーブティー付き）",
+   "discount": "",
+   "target": "ママ（子どもを連れて参加できるかは、告知に書いていない・要確認）",
+   "url": "",
    "tentative": false,
    "deadline": null,
    "cat": "other"
