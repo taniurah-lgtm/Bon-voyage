@@ -22,6 +22,8 @@
  *     消費者庁のステマの運用基準（令和5年3月28日）は「広告」「宣伝」「プロモーション」「PR」の文言で事業者の表示と明瞭になる、としている。
  *     掲載料の一文は、いちばん下の小さな「このページについて」にだけ残す
  *
+ * 🔁 2026-12-02 オーナー決定「PR不要。掲載は体操などのカテゴリ別に、あいうえお順で表示は変えず、情報量を増やすだけなので要りません。もうこの方向でいくので変えないでください」
+ *   → くわしいカードの「PR」の札を外した（見本・確認中の札は残す）。ページ下の「載せ方について」も PR の言葉を外した。**PR を付け直さない**
  * 決まり（§16・11/23。11/27 の形では「載せるのは掲載料をいただいた教室だけ」「見出しに PR」が変わる）:
  *   - 書くのは公式か、教室からいただいた事実だけ。「おすすめ」「No.1」など比べる言葉は書かない（止める）
  *   - 場所は町名と駅まで（自宅の教室があるので、番地と地図は無料の欄に出さない。PRは教室が出してよいと言った範囲）
@@ -326,7 +328,7 @@ function prCard(l) {
   const src = l.sample ? '見本です（教室名・写真・中身は例）。' : `教室からいただいた内容です${l.checked ? `（${fmtDay(l.checked)}）` : ''}。`;
   return `<article class="prc" data-item id="${esc(l.id)}" data-genre="${esc(l.genre)}" data-ages="${esc(l.ages.length ? l.ages.join(' ') : '?')}" data-st="${esc(l._st.join(' '))}" data-place="${esc(l._pl.join(' '))}" data-trial="${l._tr}">
       <div class="prc-h">
-        <div class="prc-top"><a class="prt" href="#about" aria-label="PRについて（ページ下の説明へ）">PR${SVG.info}</a>${flag}</div>
+        ${flag ? `<div class="prc-top">${flag}</div>` : ''}
         <h3 class="prc-n">${esc(l.name)}</h3>
         <span class="row-m"><span class="mt">${SVG.who}<span>${nb(l.who)}</span></span><span class="mt">${SVG.where}<span>${whereHtml(l)}</span></span></span>
         ${l.seats ? `<p class="seat"><b>空き</b><span>${nb(l.seats)}</span></p>` : ''}
@@ -724,9 +726,9 @@ ${navSub('lessons')}
   <section class="about" id="about">
     <h2>載せ方について</h2>
     <ul>
-      <li><b>並び順</b>習い事ごとの五十音順です。PRかどうかで順番は変えません</li>
-      <li><b>PR</b>掲載料をいただいた教室です。写真・曜日・費用・空き・体験の日を載せています</li>
-      <li><b>PRのない教室</b>教室の案内に書いてあることだけを、無料で載せています${lastChecked ? `（${lastChecked}に確認）` : ''}</li>
+      <li><b>並び順</b>習い事ごとの五十音順です。載せている情報の多さで順番は変えません</li>
+      <li><b>くわしいカード</b>掲載料をいただき、教室からいただいた写真・曜日・費用・空き・体験の日を載せています</li>
+      <li><b>そのほかの教室</b>教室の案内に書いてあることだけを、無料で載せています${lastChecked ? `（${lastChecked}に確認）` : ''}</li>
       <li><b>チェーンの教室</b>小平にある教室を1行にまとめています。押すと、教室ごとに出ます</li>
       <li><b>駅エリア</b>駅の書いていない教室は、町の位置から近い駅のエリアに入れています</li>
       <li><b>申し込む前に</b>費用や曜日は変わることがあります。教室の案内でご確認ください</li>
