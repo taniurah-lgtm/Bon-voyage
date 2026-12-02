@@ -233,6 +233,22 @@
   .more-info .body a { color: var(--link-ink); font-weight: 700; }
   .more-info .mail { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
 
+  /* ── ⑧ いちばん下: 載せてほしい方へ（たたまない。2026-12-02 オーナー「＋を押さなくても、いちばん下でメールとフォームがすぐ見られるように」） ── */
+  .keisai { padding: 0 0 2.6rem; }
+  .keisai-box { border: 1.5px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); padding: 1.5rem 1.25rem 1.3rem; }
+  .keisai-k { font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--coral-ink); margin: 0 0 .3rem; }
+  .keisai .h2 { margin-bottom: .6rem; }
+  .keisai-lead { font-size: .95rem; margin: 0 0 1.1rem; }
+  .keisai-btns { display: flex; flex-wrap: wrap; gap: .7rem; }
+  .keisai-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: 0 1.4rem; border-radius: 999px; font-weight: 800; font-size: 1rem; text-decoration: none; flex: 1 1 14rem; max-width: 22rem; }
+  .keisai-btn svg { width: 1.15em; height: 1.15em; flex: none; }
+  .keisai-btn.form-btn { background: var(--ink); color: var(--surface); }
+  .keisai-btn.mail-btn { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+  .keisai-mail { font-size: .85rem; color: var(--ink-soft); margin: .7rem 0 0; overflow-wrap: anywhere; }
+  .keisai-notes { margin: 1rem 0 0; padding-left: 1.1rem; font-size: .85rem; color: var(--ink-soft); line-height: 1.8; }
+  .keisai-notes li + li { margin-top: .3rem; }
+  .keisai-notes a { color: var(--link-ink); font-weight: 700; }
+
   footer { text-align: center; padding: 2rem 1.15rem 3rem; color: var(--ink-faint); font-size: .8rem; }
   footer .fmark { display: flex; justify-content: center; margin: 0 0 .4rem; }
   footer .fmark img { width: 132px; height: auto; display: block; }
@@ -477,8 +493,8 @@
     <!-- NUMS:END -->
       <h3 class="biz-h3">施設・お店・事業者の方へ</h3>
       <div class="biz-grid">
-        <a class="biz-card" href="#contact"><b>催しを載せてほしい</b><span>チラシのPDFやページのURLをお送りください。日程を確かめて載せます。掲載は無料です。</span></a>
-        <a class="biz-card" href="#contact"><b>チラシを置いていただける</b><span>施設・お店に置いていただける場合は、こちらからお届けします。</span></a>
+        <a class="biz-card" href="#keisai"><b>催しを載せてほしい</b><span>チラシのPDFやページのURLをお送りください。日程を確かめて載せます。掲載は無料です。</span></a>
+        <a class="biz-card" href="#keisai"><b>チラシを置いていただける</b><span>施設・お店に置いていただける場合は、こちらからお届けします。</span></a>
         <a class="biz-card" href="/kyosan/"><b>協賛のご案内</b><span>小平の子育て家庭に届く場をお探しの方へ。掲載のしかたと料金をまとめています。</span></a>
       </div>
       <p class="pub">発行：ぼんぼやーじゅ通信の会（小平市）／小平市民活動支援センター あすぴあ 登録団体（第254号）</p>
@@ -567,12 +583,32 @@
       </details>
       <details class="faq">
         <summary>載せてほしい催しがあります。</summary>
-        <div class="body"><p>チラシのPDFやページのURLを、メールかLINEのトークでお送りください。日程を確かめて、通信とカレンダーに載せます。掲載は無料です。</p></div>
+        <div class="body"><p>チラシのPDFやページのURLを、このページのいちばん下の<a href="#keisai">「催しの情報を、お寄せください」</a>からお送りください（LINEのトークでも）。日程を確かめて、通信とカレンダーに載せます。掲載は無料です。</p></div>
       </details>
       <details class="faq">
         <summary>だれが書いていますか？</summary>
         <div class="body"><p>小平市で子育て中の親です。小平市民活動支援センター あすぴあの登録団体（第254号）として発行しています。</p></div>
       </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="keisai" id="keisai" aria-labelledby="keisai-h">
+    <div class="in">
+      <div class="keisai-box">
+        <p class="keisai-k">施設・お店・教室・主催の方へ</p>
+        <h2 class="h2" id="keisai-h">催しの情報を、お寄せください</h2>
+        <p class="keisai-lead">親子で参加できる催し・講座・教室の体験会などを、毎週のLINE通信とホームページのカレンダーで紹介します。<b>掲載は無料です。</b></p>
+        <div class="keisai-btns">
+          <!-- KEISAI-FORM: フォームのURLが届いたら、ここに「フォームで送る」ボタン（.keisai-btn.form-btn）を入れる -->
+          <a class="keisai-btn mail-btn" href="mailto:tokyo.papa.home@gmail.com?subject=%E6%8E%B2%E8%BC%89%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC&amp;body=%E5%9B%A3%E4%BD%93%E3%83%BB%E3%81%8A%E5%BA%97%E3%83%BB%E6%95%99%E5%AE%A4%E3%81%AE%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E5%82%AC%E3%81%97%E3%81%AE%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E6%97%A5%E6%99%82%EF%BC%9A%0A%E5%A0%B4%E6%89%80%EF%BC%9A%0A%E5%AF%BE%E8%B1%A1%E3%83%BB%E6%96%99%E9%87%91%E3%83%BB%E7%94%B3%E8%BE%BC%EF%BC%9A%0A%E5%91%8A%E7%9F%A5%E3%81%AE%E3%83%9A%E3%83%BC%E3%82%B8%E3%83%BBSNS%E3%81%AEURL%EF%BC%9A%0A%E8%BC%89%E3%81%9B%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%0A%EF%BC%88%E3%83%81%E3%83%A9%E3%82%B7%E3%81%AEPDF%E3%81%8C%E3%81%82%E3%82%8C%E3%81%B0%E6%B7%BB%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%89%0A" data-goatcounter-click="掲載｜メール"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>メールで送る</a>
+        </div>
+        <p class="keisai-mail">メール：tokyo.papa.home@gmail.com</p>
+        <ul class="keisai-notes">
+          <li>チラシのPDFや、告知のページ・SNSのURLがあると、早く載せられます。日程を確かめてから載せます。</li>
+          <li>チラシを置いていただける施設・お店の方、載っている内容の訂正も、こちらからどうぞ。</li>
+          <li>地域の子育て家庭に届く場をお探しの事業者の方へ：<a href="/kyosan/">協賛のご案内</a></li>
+        </ul>
       </div>
     </div>
   </section>
