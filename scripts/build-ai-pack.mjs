@@ -436,7 +436,7 @@ ${PROMPTS.map((p, i) => `  <div class="q">
   <p class="tiny" style="margin-top:0">
     ご家庭で、ご自身のおでかけを決めるためにAIに読ませるのは、ご自由にどうぞ。<br>
     <b>内容の全部または一部を、転載・再配布・二次利用することはご遠慮ください</b>（メディア・アプリ・他のまとめへの掲載を含みます）。<br>
-    掲載のご依頼・間違いのご指摘は <a href="mailto:tokyo.papa.home@gmail.com">tokyo.papa.home@gmail.com</a> へ。掲載は無料です。
+    掲載のご依頼・間違いのご指摘は <a href="mailto:tokyo.papa.home@gmail.com">tokyo.papa.home@gmail.com</a> へ。
   </p>
 
   <p class="tiny" style="margin-top:28px">
