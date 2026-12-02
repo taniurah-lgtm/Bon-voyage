@@ -139,13 +139,16 @@ https://bonvoya.nicomaru.tokyo/
 - **紹介文(説明)** … ホーム → 「ビジネスプロフィール」→ 基本情報の「紹介文」に貼付 → 公開
 - **背景画像・ボタン・プラグイン** … 「プロフィール」メニュー。背景を差し替え、ボタンに「ホームページ」= https://bonvoya.nicomaru.tokyo/ を追加すると◎
 - **あいさつメッセージ** … 上記「2」(友だち追加時に自動送信)
-- **リッチメニュー** … `docs/homepage/assets/richmenu.png`（**2500×843・3ボタン**／2026-09-04 更新）
+- **リッチメニュー** … 🆕 **2026-12-02 から4ボタン** `docs/school-guide-richmenu-4.png`（**2500×1686・テンプレート「大」の4分割**）。オーナー「ホームページを消して、カフェとスクールガイドに」
 
   | # | 位置 | ボタン | リンク先 |
   |---|---|---|---|
-  | 1 | 左 | **カレンダー** | https://bonvoya.nicomaru.tokyo/calendar.html |
-  | 2 | 中 | **おでかけマップ** | https://bonvoya.nicomaru.tokyo/map.html |
-  | 3 | 右 | **ホームページ** | https://bonvoya.nicomaru.tokyo/ |
+  | 1 | 左上 | **カレンダー** | https://bonvoya.nicomaru.tokyo/calendar.html |
+  | 2 | 右上 | **おでかけマップ** | https://bonvoya.nicomaru.tokyo/map.html |
+  | 3 | 左下 | **子連れカフェ** | https://bonvoya.nicomaru.tokyo/cafe.html |
+  | 4 | 右下 | **スクールガイド** | https://bonvoya.nicomaru.tokyo/school.html |
+
+  - それまで（2026-09-04〜12-02）は3ボタン（カレンダー／おでかけマップ／ホームページ・`docs/homepage/assets/richmenu.png`）
 
   > ⚠️ **テンプレート「小」(2500×843) は最大3分割。**4分割は「大」(2500×1686) にしかない。
 
