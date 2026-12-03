@@ -320,24 +320,6 @@
       "checked": "2026-11-26"
     },
     {
-      "id": "f-17",
-      "kind": "fact",
-      "verified": true,
-      "name": "Musica Sonovie ピアノ教室",
-      "yomi": "むじかそのゔぃえぴあのきょうしつ",
-      "genre": "music",
-      "ages": [
-        "baby",
-        "pre",
-        "elem"
-      ],
-      "who": "2歳〜",
-      "where": "喜平町（一橋学園駅11分）",
-      "trial": "体験あり（有料・3,000円）",
-      "url": "https://www.sonovie-piano.com/",
-      "checked": "2026-11-26"
-    },
-    {
       "id": "f-18",
       "kind": "fact",
       "verified": true,
@@ -459,9 +441,10 @@
       "genre": "music",
       "ages": [
         "baby",
-        "pre"
+        "pre",
+        "elem"
       ],
-      "who": "0〜3歳",
+      "who": "0歳〜小学6年生",
       "where": "中央公民館（小川町）",
       "trial": "1回ずつ予約して参加できる（1回1,000円）",
       "url": "http://2011wakuwaku.blog.fc2.com/",
@@ -1088,10 +1071,10 @@
         "pre",
         "elem"
       ],
-      "who": "4歳ごろ〜中学生",
+      "who": "3歳〜（いまは中学生まで。高校生も募集中）",
       "where": "美園町（美園地域センター）",
-      "trial": "体験あり",
-      "url": "https://dancelabregulus.jimdofree.com/",
+      "trial": "無料の体験あり",
+      "url": "https://www.instagram.com/dance_lab_regulus/",
       "checked": "2026-12-03",
       "st": [
         "小平"
