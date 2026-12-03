@@ -408,11 +408,8 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<link rel="
   }
   /* 白いページに固定（2026-11-27 オーナー「スマホ設定の色にしないで。ホワイトページで見たい」）。
      サイト共通の色（明るいほう）を、端末が暗い設定のときにも当てる。地は白 */
-  :root,  /* 上のナビ: 1段目だけが場所をとり、2段目はその下に重ねる（下へ読み進めるあいだは隠す。ページの見出しは2段目のぶん下げる） */
-  .bvnav-sub { position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #E6E0D4; transition: opacity .18s, visibility .18s; }
-  .bvnav.sub-off .bvnav-sub { opacity: 0; visibility: hidden; }
-  .ghead { margin-top: var(--subh, 46px); }
-  @media (prefers-reduced-motion: reduce) { .bvnav-sub { transition: none; } }
+  /* 🔧 2026-12-03 オーナーのスマホで真っ白になっていた。11/29 の作り直しで消し残った「:root,」がナビの2段目の指定（position:absolute; top:100%）を html にも当て、
+     ページ全体が画面1つ分下にずれていた。あわせて、ナビの2段目を重ねる指定も外した（11/29 からナビは display:contents になり、ほかのページと同じ並びで足りる） */
   /* 固定のナビは不透明に（下の文字が透けてにじむ） */
   .bvnav, .bvnav { background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
