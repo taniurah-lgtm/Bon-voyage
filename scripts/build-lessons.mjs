@@ -138,7 +138,7 @@ for (const l of units) { l._st = stationsOf(l); l._stx = STATION_RE.test(l.where
 for (const c of chains) c._tr = trialKind(c.trial);
 
 // ── 地図（2026-11-27 オーナー「〇教室を見るの下に、一覧になる前にスクールだけのマップを」）──
-// 無料の欄は町名まで（自宅の教室が多い）なので、教室ごとのピンは立てない。町ごとの教室の数を丸で出し、押すとその町の教室だけになる。
+// 無料の欄は町名まで（自宅の教室が多い）。🔁 2026-12-03 ご自宅でない教室だけ、拡大したときにピン（下の PINS）。町ごとの教室の数を丸で出し、押すとその町の教室だけになる。
 // 置き場所: mapAt（配列）→ where の町名 → where の駅（「〇〇駅のまわり」）→ 無ければ地図に出ない（一覧には出る）
 // 下地はおでかけマップと同じ: GMAPS_KEY（GitHub の Variables）があれば Googleマップ、無い・読めないときは OpenStreetMap
 const GMAPS_KEY = (process.env.GMAPS_KEY || '').trim();
@@ -175,6 +175,17 @@ const bopt = (b, g) => `<option value="${g}:${esc(b.name)}">${esc(b.name)}</opti
 const PLACES = {};
 for (const l of units) for (const k of l._pl) if (!PLACES[k]) { const [lat, lng] = k.startsWith('駅:') ? MAP.stations[k.slice(2)] : MAP.towns[k]; PLACES[k] = { label: placeLabel(k), lat, lng, st: k.startsWith('駅:') ? 1 : 0 }; }
 const offMap = units.filter((l) => !l._pl.length);
+// ピン（2026-12-03 オーナー「拡大したら、その教室の場所がピンポイントで出るべき」→「施設＋詳細掲載だけ」）:
+// ご自宅でない教室（data の pins）だけ。同じ場所の教室は1本にまとめる（市民総合体育館など）。拡大したときだけ出し、そのあいだ町の丸はピンの教室を数えない
+const PINS = [];
+for (const l of units) for (const p of (l.pins || [])) {
+  if (!(p.lat > 35.69 && p.lat < 35.76 && p.lng > 139.43 && p.lng < 139.53)) { console.error(`🔴 ${l.name}: pins の場所が小平の外（${p.lat}, ${p.lng}）`); process.exit(1); }
+  const key = `${p.lat},${p.lng}`;
+  let g = PINS.find((x) => x.key === key);
+  if (!g) PINS.push(g = { key, lat: p.lat, lng: p.lng, at: [], items: [] });
+  if (!g.at.includes(p.at)) g.at.push(p.at);
+  g.items.push({ id: l.id, name: l.name });
+}
 // 折り返し（2026-11-27 評価役「語の途中で折れる」）: ページの文字は word-break: keep-all にして、
 // 改行してよいところに <wbr> を入れる。区切りは Node の Intl.Segmenter（日本語の単語）で、
 // 助詞だけの語（の・は・を…）のあとに、漢字・カタカナで始まる語が来るところだけ（文節の切れ目。「ご｜一緒に」「歩き｜始め」のような語の中には入れない）
@@ -278,7 +289,7 @@ function whereHtml(l) {
 function factRow(l) {
   const flag = l.verified !== true ? '<span class="flag">確認中</span>' : '';
   const tl = trialLabel(l.trial);
-  return `<a class="row" data-item id="${esc(l.id)}" href="${esc(l.url)}" target="_blank" rel="noopener" data-genre="${esc(l.genre)}" data-ages="${esc(l.ages.length ? l.ages.join(' ') : '?')}" data-st="${esc(l._st.join(' '))}" data-place="${esc(l._pl.join(' '))}" data-trial="${l._tr}" data-goatcounter-click="${esc('スクール公式｜' + l.name)}">
+  return `<a class="row" data-item id="${esc(l.id)}" href="${esc(l.url)}" target="_blank" rel="noopener" data-genre="${esc(l.genre)}" data-ages="${esc(l.ages.length ? l.ages.join(' ') : '?')}" data-st="${esc(l._st.join(' '))}" data-place="${esc(l._pl.join(' '))}"${l.pins && l.pins.length ? ' data-pinned' : ''} data-trial="${l._tr}" data-goatcounter-click="${esc('スクール公式｜' + l.name)}">
       <span class="row-b">
         <span class="row-n">${esc(l.name)}${flag}</span>
         <span class="row-m"><span class="mt">${SVG.who}<span>${fromLabel(whoText(l)) ? `<span class="from">${fromLabel(whoText(l))}</span>` : ''}${nb(whoText(l))}</span></span><span class="mt">${SVG.where}<span>${whereHtml(l)}</span></span></span>
@@ -326,7 +337,7 @@ function prCard(l) {
   const line = (x) => { const i = String(x).indexOf('　'); return i > 0 ? `<span class="cls">${esc(x.slice(0, i))}</span><span class="tm">${nb(x.slice(i + 1))}</span>` : `<span class="tm">${nb(x)}</span>`; };
   const kv = (k, v) => (v ? `<div class="kv"><dt>${k}</dt><dd>${Array.isArray(v) ? `<span class="lines">${v.map(line).join('')}</span>` : nb(v)}</dd></div>` : '');
   const src = l.sample ? '見本です（教室名・写真・中身は例）。' : `教室からいただいた内容です${l.checked ? `（${fmtDay(l.checked)}）` : ''}。`;
-  return `<article class="prc" data-item id="${esc(l.id)}" data-genre="${esc(l.genre)}" data-ages="${esc(l.ages.length ? l.ages.join(' ') : '?')}" data-st="${esc(l._st.join(' '))}" data-place="${esc(l._pl.join(' '))}" data-trial="${l._tr}">
+  return `<article class="prc" data-item id="${esc(l.id)}"${l.pins && l.pins.length ? ' data-pinned' : ''} data-genre="${esc(l.genre)}" data-ages="${esc(l.ages.length ? l.ages.join(' ') : '?')}" data-st="${esc(l._st.join(' '))}" data-place="${esc(l._pl.join(' '))}" data-trial="${l._tr}">
       <div class="prc-h">
         ${flag ? `<div class="prc-top">${flag}</div>` : ''}
         <h3 class="prc-n">${esc(l.name)}</h3>
@@ -512,6 +523,10 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<link rel="
   .smap-b.on { background: #34434C; border-color: #FBEBC8; box-shadow: 0 0 0 3px #34434C, 0 2px 8px rgba(0,0,0,.3); }
   .smap-b:focus-visible { outline: 3px solid #E6B45E; outline-offset: 2px; }
   .smap-st { pointer-events: none; }
+  .smap-pin i { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #C8553D; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: pointer; }
+  .smap-pin span { position: absolute; left: 11px; top: -10px; white-space: nowrap; font-size: .7rem; font-weight: 800; color: #34434C; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 4px #fff; cursor: pointer; }
+  .leaflet-popup-content ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+  .leaflet-popup-content a { color: #1F6F8C; font-weight: 700; }
   .smap-st i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; box-sizing: border-box; background: #fff; border: 2.5px solid #34434C; border-radius: 3px; }
   .smap-st span { position: absolute; left: 8px; top: -9px; white-space: nowrap; font-size: .68rem; font-weight: 800; color: #34434C; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 4px #fff; }
   .smap-cap { display: flex; align-items: center; gap: .3rem .6rem; flex-wrap: wrap; min-height: 44px; margin: .2rem 0 0; font-size: .78rem; color: var(--ink-soft); }
@@ -683,7 +698,7 @@ ${navSub('lessons')}
   </section>
 
   <section class="smap" id="smap" aria-labelledby="smap-h">
-    <div class="smap-top"><h2 id="smap-h">地図で見る</h2><p>丸の数字は、町ごとの教室の数</p></div>
+    <div class="smap-top"><h2 id="smap-h">地図で見る</h2><p>丸の数字は、町ごとの教室の数。拡大すると、ご自宅以外の教室はピンで出ます</p></div>
     <div class="sf" role="group" aria-label="どこから探すか">
       <button type="button" id="sf-geo">📍 現在地から</button>
       <select id="sf-sel" aria-label="駅・町を選んで、その近くの教室にしぼる">
@@ -698,7 +713,7 @@ ${navSub('lessons')}
       <span id="sf-name"></span><button type="button" data-km="1">1km</button><button type="button" data-km="2">2km</button><button type="button" data-km="3">3km</button><button type="button" data-km="0">しぼらない</button>
     </div>
     <div class="smap-c" id="smap-c" role="application" aria-label="町ごとの教室の数の地図"></div>
-    <p class="sf-note" id="sf-note" hidden>距離は、教室のある町の真ん中までの、だいたいの直線距離です（教室の番地は載せていません）。</p>
+    <p class="sf-note" id="sf-note" hidden>距離は、教室のある町の真ん中までの、だいたいの直線距離です。ご自宅で開いている教室は番地を載せていないので、拡大しても町の丸のままです。</p>
     <p class="smap-cap" id="smap-cap">丸を押すと、その町の教室だけになります</p>
   </section>
   </div>
@@ -778,6 +793,24 @@ ${GMAPS_KEY ? '<script src="/assets/leaflet/Leaflet.GoogleMutant.js?v=0.16.0"></
   var STN = ${JSON.stringify(MAP.stations)};
   var GKEY = ${JSON.stringify(GMAPS_KEY)};
   var smap = null, marks = {}, z0 = 0, clus = null, cnt = {};
+  var PINS = ${JSON.stringify(PINS)}, pinLayer = null, lastN = 0;
+  /* 拡大したとき（はじめの縮尺より1段）だけ、ご自宅でない教室をピンで出す。そのあいだ町の丸はピンの教室を数えない */
+  function zoomed() { return smap && smap.getZoom() >= z0 + 1; }
+  function escH(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function drawPins() {
+    if (!pinLayer) return;
+    pinLayer.clearLayers();
+    if (!zoomed()) return;
+    PINS.forEach(function (p) {
+      var vis = p.items.filter(function (it) { var el = document.getElementById(it.id); return el && ok(el); });
+      if (!vis.length) return;
+      var label = vis.length === 1 ? vis[0].name : p.at.join('・') + '（' + vis.length + '教室）';
+      var m = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: 'smap-pin', html: '<i></i><span>' + escH(label) + '</span>', iconSize: [0, 0] }), keyboard: true, zIndexOffset: 500 });
+      m.bindPopup('<b>' + escH(p.at.join('・')) + '</b><ul>' + vis.map(function (it) { return '<li><a href="#' + it.id + '">' + escH(it.name) + '</a></li>'; }).join('') + '</ul>');
+      pinLayer.addLayer(m);
+      var e = m.getElement(); if (e) { e.setAttribute('role', 'button'); e.setAttribute('aria-label', label + '（場所）'); }
+    });
+  }
   function rad(c) { return (c >= 20 ? 34 : c >= 10 ? 30 : c >= 5 ? 26 : 23) / 2; }
   function bubble(k, c, on) {
     var d = rad(c) * 2;
@@ -866,9 +899,10 @@ ${GMAPS_KEY ? '<script src="/assets/leaflet/Leaflet.GoogleMutant.js?v=0.16.0"></
       marks[k] = m;
     });
     clus = L.layerGroup().addTo(map);
+    pinLayer = L.layerGroup().addTo(map);
     map.fitBounds(L.latLngBounds(Object.keys(PL).map(function (k) { return [PL[k].lat, PL[k].lng]; })), { paddingTopLeft: [26, 26], paddingBottomRight: [30, 34] });
     z0 = map.getZoom();
-    map.on('zoomend', render);
+    map.on('zoomend', function () { mapUpdate(lastN); });
     if (L.Browser.mobile) map.on('zoomend', function () { if (map.getZoom() > z0 + 0.1) map.dragging.enable(); else map.dragging.disable(); });
     smap = map; el._smap = map;
   }
@@ -877,9 +911,11 @@ ${GMAPS_KEY ? '<script src="/assets/leaflet/Leaflet.GoogleMutant.js?v=0.16.0"></
     Object.keys(marks).forEach(function (k) {
       // 距離でしぼっているときは、円の外の町の丸は出さない（2つの町にまたがる教室が、外の町にも数えられないように）
       if (st.km && near && km([near.lat, near.lng], [PL[k].lat, PL[k].lng]) > st.km) { cnt[k] = 0; return; }
-      cnt[k] = count(function (el) { return has(el, 'data-place', k); }, 'place');
+      cnt[k] = count(function (el) { return has(el, 'data-place', k) && !(zoomed() && el.hasAttribute('data-pinned')); }, 'place');
     });
+    lastN = n;
     render();
+    drawPins();
     $('smap-cap').innerHTML = st.place
       ? '<span><b>' + PL[st.place].label + '</b>の教室 <b>' + n + '</b></span><a href="#results" id="smap-go">一覧を見る</a><button type="button" id="smap-off">町を外す</button>'
       : '丸を押すと、その町の教室だけになります';
