@@ -257,9 +257,33 @@
       ],
       "who": "幼児・小学生・中学生（毛筆は年少から）",
       "where": "美園町（小平駅1〜2分）",
-      "trial": "",
+      "trial": "無料の体験あり",
       "url": "https://koizumi-shodo.jimdofree.com/",
-      "checked": "2026-11-26",
+      "checked": "2026-12-03",
+      "pins": [
+        {
+          "at": "むさしのカルチャー教室",
+          "lat": 35.736298,
+          "lng": 139.489166
+        }
+      ]
+    },
+    {
+      "id": "f-90",
+      "kind": "fact",
+      "verified": true,
+      "name": "むさしのカルチャー教室（造形・絵画・ワークショップ）",
+      "yomi": "むさしのかるちゃーきょうしつぞうけい",
+      "genre": "art",
+      "ages": [
+        "pre",
+        "elem"
+      ],
+      "who": "年中〜中学生（幼児・小学生・小中学生のクラス）",
+      "where": "美園町（小平駅1〜2分）",
+      "trial": "無料の体験あり",
+      "url": "https://koizumi-shodo.jimdofree.com/%E9%80%A0%E5%BD%A2-%E7%B5%B5%E7%94%BB%E6%95%99%E5%AE%A4%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E6%A1%88%E5%86%85/",
+      "checked": "2026-12-03",
       "pins": [
         {
           "at": "むさしのカルチャー教室",
