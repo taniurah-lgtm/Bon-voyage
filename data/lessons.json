@@ -59,7 +59,7 @@
     {
       "id": "f-1",
       "kind": "fact",
-      "verified": false,
+      "verified": true,
       "name": "ロボ団 Knock小平校",
       "yomi": "ろぼだんのっくこだいらこう",
       "genre": "manabi",
@@ -67,11 +67,11 @@
         "pre",
         "elem"
       ],
-      "who": "年長〜小6",
+      "who": "年長から（体験授業は年長〜小4）",
       "where": "喜平町（一橋学園駅）",
-      "trial": "体験あり",
+      "trial": "無料の体験あり",
       "url": "https://robo-done.com/school/knock_kodaira/",
-      "checked": "2026-11-26"
+      "checked": "2026-12-03"
     },
     {
       "id": "f-2",
@@ -196,19 +196,18 @@
     {
       "id": "f-9",
       "kind": "fact",
-      "verified": false,
+      "verified": true,
       "name": "東進こども英語塾 小平天神町教室",
       "yomi": "とうしんこどもえいごじゅくこだいらてんじんまちきょうしつ",
       "genre": "english",
       "ages": [
-        "pre",
         "elem"
       ],
-      "who": "幼児・小学生",
+      "who": "小学生・中学生（幼児は要確認）",
       "where": "天神町",
       "trial": "無料の体験あり",
-      "url": "https://www.toshin.com/kodomo/moushikomi/detail.php?id=514bef353831f&type=lesson",
-      "checked": "2026-11-26"
+      "url": "https://www.instagram.com/toshin_kodomo_english_kodaira/",
+      "checked": "2026-12-03"
     },
     {
       "id": "f-10",
@@ -453,7 +452,7 @@
     {
       "id": "f-23",
       "kind": "fact",
-      "verified": false,
+      "verified": true,
       "name": "リトミック わくわく音楽ランド",
       "yomi": "りとみっくわくわくおんがくらんど",
       "genre": "music",
@@ -463,9 +462,9 @@
       ],
       "who": "0〜3歳",
       "where": "中央公民館（小川町）",
-      "trial": "",
+      "trial": "1回ずつ予約して参加できる（1回1,000円）",
       "url": "http://2011wakuwaku.blog.fc2.com/",
-      "checked": "2026-11-26",
+      "checked": "2026-12-03",
       "st": [
         "新小平"
       ],
@@ -1080,7 +1079,7 @@
     {
       "id": "f-59",
       "kind": "fact",
-      "verified": false,
+      "verified": true,
       "name": "Dance Lab REGULUS",
       "yomi": "だんすらぼれぐるす",
       "genre": "dance",
@@ -1090,9 +1089,12 @@
       ],
       "who": "4歳ごろ〜中学生",
       "where": "美園町（美園地域センター）",
-      "trial": "無料の体験あり",
+      "trial": "体験あり",
       "url": "https://dancelabregulus.jimdofree.com/",
-      "checked": "2026-11-26"
+      "checked": "2026-12-03",
+      "st": [
+        "小平"
+      ]
     },
     {
       "id": "f-60",
