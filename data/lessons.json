@@ -93,18 +93,18 @@
     {
       "id": "f-3",
       "kind": "fact",
-      "verified": false,
+      "verified": true,
       "name": "プログラミング教室ことらぼ 小平校",
       "yomi": "ぷろぐらみんぐきょうしつことらぼこだいらこう",
       "genre": "manabi",
       "ages": [
         "elem"
       ],
-      "who": "小1〜高校生",
+      "who": "小学生〜高校生",
       "where": "花小金井南町（貸しスペースなごみ・花小金井駅5分）",
       "trial": "無料の体験あり",
       "url": "https://labo.cototsumugi.com/cotolabo_info/school_introduction/school_kodaira/",
-      "checked": "2026-11-26"
+      "checked": "2026-12-03"
     },
     {
       "id": "f-4",
