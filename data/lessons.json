@@ -888,23 +888,6 @@
       ]
     },
     {
-      "id": "f-49",
-      "kind": "fact",
-      "verified": true,
-      "name": "高橋ハイテクそろばん塾 花小金井本部教室",
-      "yomi": "たかはしはいてくそろばんじゅくはなこがねいほんぶきょうしつ",
-      "genre": "manabi",
-      "ages": [
-        "pre",
-        "elem"
-      ],
-      "who": "年長〜（個人差で様子を見て決定）",
-      "where": "花小金井",
-      "trial": "",
-      "url": "https://www.t-soroban.com/page3.html",
-      "checked": "2026-11-26"
-    },
-    {
       "id": "f-50",
       "kind": "fact",
       "verified": true,
@@ -1663,6 +1646,98 @@
       ],
       "who": "小学生〜",
       "trial": "体験あり"
+    },
+    {
+      "id": "f-91",
+      "kind": "fact",
+      "verified": true,
+      "name": "ステラ音楽教室 小川駅前教室",
+      "yomi": "すてらおんがくきょうしつ",
+      "genre": "music",
+      "ages": [
+        "baby",
+        "pre",
+        "elem"
+      ],
+      "who": "0歳〜（大人・シニアまで）",
+      "where": "小川駅から徒歩2分",
+      "trial": "無料の体験あり",
+      "url": "https://www.instagram.com/stella_scuola_di_musica/",
+      "st": [
+        "小川"
+      ],
+      "_src": "12/4 教室から掲載の文の提案（小川駅前教室・0歳〜シニア・小川駅徒歩2分・無料体験あり）。Instagram DM",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f-92",
+      "kind": "fact",
+      "verified": true,
+      "name": "小平市少年少女合唱団",
+      "yomi": "こだいらししょうねんしょうじょがっしょうだん",
+      "genre": "music",
+      "ages": [],
+      "who": "子ども（対象の年齢は要確認）",
+      "where": "中央公民館（小川町）",
+      "trial": "体験入団あり（随時）",
+      "url": "https://www.instagram.com/kodaira_jr._chours/",
+      "st": [
+        "新小平"
+      ],
+      "mapAt": [
+        "小川町2丁目"
+      ],
+      "checked": "2026-12-05",
+      "_src": "教室の返事（Instagram DM・12/4〜5）で掲載OK。内容は、教室本人の Instagram の案内（12/3〜4 確認）と、教室に伝えて了承を得たもの"
+    },
+    {
+      "id": "f-93",
+      "kind": "fact",
+      "verified": true,
+      "name": "林かきかた教室",
+      "yomi": "はやしかきかたきょうしつ",
+      "genre": "manabi",
+      "ages": [],
+      "who": "（対象の年齢は要確認）",
+      "where": "花小金井（花小金井駅の近く）",
+      "trial": "",
+      "url": "https://www.instagram.com/hayashikakikata/",
+      "checked": "2026-12-05",
+      "_src": "教室の返事（Instagram DM・12/4〜5）で掲載OK。内容は、教室本人の Instagram の案内（12/3〜4 確認）と、教室に伝えて了承を得たもの"
+    },
+    {
+      "id": "f-94",
+      "kind": "fact",
+      "verified": true,
+      "name": "小平八小SC（女の子のサッカークラブ）",
+      "yomi": "こだいらはっしょうえすしー",
+      "genre": "ball",
+      "ages": [
+        "elem"
+      ],
+      "who": "小学1〜6年生の女の子",
+      "where": "小平第八小学校（近くの小学校からも参加できます）",
+      "trial": "体験・見学あり",
+      "url": "https://www.instagram.com/k0da1ra8sc/",
+      "checked": "2026-12-05",
+      "_src": "教室の返事（Instagram DM・12/4〜5）で掲載OK。内容は、教室本人の Instagram の案内（12/3〜4 確認）と、教室に伝えて了承を得たもの"
+    },
+    {
+      "id": "f-95",
+      "kind": "fact",
+      "verified": true,
+      "name": "小平柔道会",
+      "yomi": "こだいらじゅうどうかい",
+      "genre": "budo",
+      "ages": [
+        "elem"
+      ],
+      "who": "小学生〜大人",
+      "where": "市民総合体育館・花小金井南中学校",
+      "trial": "見学・体験あり",
+      "url": "https://www.instagram.com/kodaira.judo/",
+      "checked": "2026-12-05",
+      "_src": "教室の返事（Instagram DM・12/4〜5）で掲載OK。内容は、教室本人の Instagram の案内（12/3〜4 確認）と、教室に伝えて了承を得たもの"
     }
   ],
   "_near": "🆕 2026-11-27 スクールガイドの「駅でしぼる」用。where に駅が書いていない教室は、町名の中心（国土地理院の住所検索）から直線でいちばん近い駅に入れる。カードには出さない（カードは where のまま）。町名が分からない・複数の場所の教室は入れない（駅を選ばないときだけ出る） ／ facts[].st があれば、それを使う（複数の場所で教えている教室は、どの駅でも出る） ／ 小川町は町域が広い（1丁目は小川駅、2丁目は新小平駅のほう）ので、両方の駅に入れる（2026-11-27）。町名で決まらない教室は「そのほか」",
@@ -2139,44 +2214,6 @@
           ],
           "where": "学園東町（一橋学園駅前）",
           "url": "https://kids.athuman.com/search/detail/?store_id=1654&code=140000"
-        }
-      ]
-    },
-    {
-      "id": "c-fctokyo",
-      "kind": "chain",
-      "verified": true,
-      "name": "FC東京サッカースクール",
-      "yomi": "えふしーとうきょうさっかー",
-      "genre": "ball",
-      "who": "年中〜小6",
-      "trial": "無料の体験あり",
-      "url": "https://www.fctokyo.co.jp/school/list/",
-      "checked": "2026-11-27",
-      "rooms": [
-        {
-          "name": "小平スクール",
-          "who": "年中〜小6",
-          "ages": [
-            "pre",
-            "elem"
-          ],
-          "where": "津田町（小平市民総合体育館・鷹の台駅 徒歩2分）",
-          "url": "https://www.fctokyo.co.jp/school/list/298569/"
-        },
-        {
-          "name": "武蔵野苑スクール",
-          "who": "年中〜小6",
-          "ages": [
-            "pre",
-            "elem"
-          ],
-          "where": "大沼町（東京ガス武蔵野苑多目的グランド・花小金井駅からバス／小平駅 徒歩20分）",
-          "st": [
-            "花小金井",
-            "小平"
-          ],
-          "url": "https://www.fctokyo.co.jp/school/list/298605/"
         }
       ]
     },
