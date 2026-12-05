@@ -4,6 +4,8 @@
   2026-12-06 オーナー「12/9は、配信の前に『行く予定ボタンが増えたよ』という、いつもの案内を追加したい」
   ・11/25 の案内画像（cafe-2026-11-25.html）と同じ色・書体。人の絵（family-3.png）は、マスコットのホンドタヌキの親子に替えた（オーナー）
   ・マスコットの名前は、いつか読者の投票で決める（オーナー）
+  ・12/6 オーナー「まだディテールは決まっていないので『はじめまして』とかはいらない。『おでかけ中』か『ありがとう』が、下の丘のところにさらっと出ているだけでいい」
+    → 吹き出しを外し、Gemini のキャラクター表の「⑤おでかけ中」（子を背に、風船を持って歩く）を丘の上に小さく。名前の話は出さない
   ・オーナー「いつもの案内画像は小さくて気づかれにくい。もっとドカンと」→ 縦長（1040×1386＝3:4）にし、文字を大きくした。
     送り方も、LINEの中で横いっぱいに出る形にした（scripts/line_report.sh）
   ・中の「カード」は見本（催しの名前は灰色の帯）。日付の札と「行く予定」ボタンは、年齢別ページと同じ形・同じ絵
@@ -48,22 +50,15 @@
   .call .tip{ width:0; height:0; border-top:14px solid transparent; border-bottom:14px solid transparent; border-right:22px solid #C88C5C; }
   .call .bubble{ background:#C88C5C; color:#fff; font-weight:700; font-size:32px; border-radius:999px; padding:12px 28px 13px; letter-spacing:.04em; white-space:nowrap; }
 
-  .feat{ position:absolute; left:60px; top:836px; width:920px; list-style:none; display:flex; flex-direction:column; gap:14px; z-index:3; }
+  .feat{ position:absolute; left:60px; top:836px; width:920px; list-style:none; display:flex; flex-direction:column; gap:18px; z-index:3; }
   .feat li{ display:flex; align-items:flex-start; gap:18px; font-size:33px; line-height:1.45; font-weight:500; }
   .dot{ flex:none; width:50px; height:50px; border-radius:50%; background:#E6F2F2; color:#3B8F94;
         display:flex; align-items:center; justify-content:center; font-size:27px; font-weight:700; margin-top:0; }
   .sub{ display:block; font-size:27px; color:#5C7487; margin-top:2px; }
 
   .hills{ position:absolute; left:-20px; width:1080px; bottom:-170px; opacity:.5; z-index:1; }
-  .tanuki{ position:absolute; right:30px; bottom:-170px; width:360px; z-index:2; }
-  .say{ position:absolute; left:60px; top:1160px; width:590px; z-index:3; background:#fff; border:3px solid #2A4B67; border-radius:28px;
-        padding:18px 26px 20px; font-size:29px; line-height:1.5; font-weight:500; }
-  .say::after{ content:""; position:absolute; right:-26px; top:46px; width:0; height:0;
-               border-top:16px solid transparent; border-bottom:16px solid transparent; border-left:26px solid #2A4B67; }
-  .say::before{ content:""; position:absolute; right:-20px; top:49px; width:0; height:0; z-index:1;
-                border-top:13px solid transparent; border-bottom:13px solid transparent; border-left:22px solid #fff; }
-  .say small{ display:block; font-size:23px; color:#5C7487; margin-top:4px; }
-  .next{ position:absolute; left:62px; top:1306px; font-family:"Zen Kurenaido",sans-serif; font-size:36px; white-space:nowrap; letter-spacing:.03em; z-index:3; }
+  .tanuki{ position:absolute; left:760px; top:1078px; height:220px; z-index:2; }  /* 足を丘の稜線（x=850〜950 で y≈1265）の少し下＝草の中に */
+  .next{ position:absolute; left:62px; top:1196px; font-family:"Zen Kurenaido",sans-serif; font-size:36px; white-space:nowrap; letter-spacing:.03em; z-index:3; }
   .next .arr{ color:#C88C5C; margin-right:6px; }
 </style></head><body>
 <div class="page">
@@ -96,11 +91,10 @@
     <li><span class="dot">3</span><span>3人以上になると、ボタンに人数が出ます<span class="sub">「ほかの家族も行くんだ」の目安に</span></span></li>
   </ul>
 
-  <div class="say">はじめまして。名前は、まだないよ。<small>いつか、みなさんの投票で決めます</small></div>
   <div class="next"><span class="arr">↓</span>このあとのリンクから、どうぞ</div>
 
   <img class="hills" src="../../homepage/assets/art/canva/hills.png" alt="">
-  <img class="tanuki" src="../../homepage/assets/brand/mascot-tanuki-hai.png" alt="">
+  <img class="tanuki" src="../../homepage/assets/brand/mascot-tanuki-odekake.png" alt="">
 </div>
 </body>
 </html>
