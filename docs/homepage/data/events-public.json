@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-06",
  "events": [
   {
    "id": "E16",
@@ -5049,48 +5049,6 @@
    "cat": "other"
   },
   {
-   "id": "E228",
-   "name": "ルミネクリスマス×『ぽこ あ ポケモン』「LUMINE Pokémon Christmas 2026」（ルミネ立川）",
-   "dates": [
-    "2026-11-19"
-   ],
-   "span": {
-    "from": "2026-11-19",
-    "to": "2026-12-25"
-   },
-   "when": "2026年11月19日(木)〜12月25日(金)（ルミネ14館。立川はデジタルスタンプラリーとシール貼りのパネル）",
-   "rainDates": [],
-   "exceptions": null,
-   "programs": null,
-   "totalDates": 1,
-   "start": null,
-   "end": null,
-   "allDay": true,
-   "timeUncertain": false,
-   "place": "ルミネ立川（JR立川駅）",
-   "mapq": "ルミネ立川",
-   "summary": "",
-   "kidsNote": "",
-   "caution": "",
-   "lastEntry": "",
-   "hours": "",
-   "ages": {
-    "baby": "△",
-    "pre": "◎",
-    "elem": "◎"
-   },
-   "cost": "",
-   "discount": "",
-   "target": "",
-   "url": "https://www.lumine.ne.jp/tachikawa/topics/detail/?cd=004647",
-   "tentative": false,
-   "deadline": {
-    "date": "2026-11-18",
-    "raw": "ピカチュウのグリーティングは ONE LUMINE アプリから抽選に申し込む。応募期間は公式表記で「11.9mon - 11.18wed」＝11/18(水)まで（当選した人だけ参加）"
-   },
-   "cat": "other"
-  },
-  {
    "id": "E226",
    "name": "おやこ広場 mi-ilo「絵本の秋 －おやこで楽しもう－」（東小金井・梶野LiNK）",
    "dates": [
@@ -7400,42 +7358,6 @@
    "tentative": false,
    "deadline": null,
    "cat": "fest"
-  },
-  {
-   "id": "E239",
-   "name": "ぽろんどんぐり「ぽろんひろばスペシャルDAY クリスマス親子コンサート」（西東京市南町）",
-   "dates": [
-    "2026-12-14"
-   ],
-   "span": null,
-   "when": "2026年12月14日(月) 10:30〜11:30",
-   "rainDates": [],
-   "exceptions": null,
-   "programs": null,
-   "totalDates": 1,
-   "start": "10:30",
-   "end": "11:30",
-   "allDay": false,
-   "timeUncertain": false,
-   "place": "ぽろんどんぐり（西東京市南町5-25-14 2F）",
-   "mapq": "ぽろんどんぐり",
-   "summary": "どんぐりバンドの歌とピアノの生演奏のクリスマス親子コンサート。「見て」「聴いて」「動いて」「歌って」。歌を聞いたり、楽器に触れたり、自由に踊ったり。参加した子にはサンタのマラカスのプレゼント（チラシ・投稿）",
-   "kidsNote": "",
-   "caution": "",
-   "lastEntry": "",
-   "hours": "",
-   "ages": {
-    "baby": "◎",
-    "pre": "○",
-    "elem": "✕"
-   },
-   "cost": "500円",
-   "discount": "",
-   "target": "親子（10組）",
-   "url": "https://www.city.nishitokyo.lg.jp/siseizyoho/npo_kyodo/kikakuteian/R8/R8porondonguri.html",
-   "tentative": false,
-   "deadline": null,
-   "cat": "other"
   },
   {
    "id": "E272",
