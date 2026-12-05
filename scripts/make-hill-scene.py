@@ -13,6 +13,7 @@ HILL_TOP = 1199            # 丘の画像の上端（ページ y）
 HILL_OP = 1.0              # 濃いめ（オーナー）
 SCALE = 220 / 586          # タヌキの絵の高さ 586px → 220px
 P_LEFT = 652               # タヌキ（本体）の左端（ページ x）
+DOWN = 30                  # 丘の線より下げる（12/6 オーナー「タヌキの位置はもう少し下に」→ 線の上ではなく、緑の丘の中を歩く）
 
 # 丘: 左右反転して横 1080（left -20）
 h = ImageOps.mirror(Image.open(hill_p).convert('RGBA'))
@@ -87,7 +88,7 @@ for i, g in enumerate(groups):
         base = sum(feet) / len(feet) + 5
     else:
         base = max(ridge(X) for X in range(int(X0), int(X1) + 1, 3)) + 4   # 浮かないよう、範囲でいちばん低いところに
-    Y0 = base - hgt / K
+    Y0 = base + DOWN - hgt / K
     scene.alpha_composite(im, (round(X0 * K), round((Y0 - TOP) * K)))
     print('piece', i, 'x', round(X0), round(X1), 'base', round(base))
 scene.save(out_p, optimize=True)
