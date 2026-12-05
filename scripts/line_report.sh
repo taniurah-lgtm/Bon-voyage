@@ -72,7 +72,27 @@ print(m.group(1) if m else '')
 PYEOF
 )
 IMG_PREV=""
+IMG_MSG=""
+# ★2026-12-06: オーナー「いつもの案内画像は小さくて気づかれにくい。もっとドカンと表示できないのか」
+#   ふつうの画像（type:image）は、トークの中で画面の半分ほどの小さな四角で出る。
+#   → **横いっぱいの枠（Flex の giga）に、画像の縦横の比のまま大きく出す**。縦長（3:4 など）にするほど大きく見える。
+#   押すと画像だけを大きく開く。通知とトーク一覧には「画像を送信しました」ではなく、下の代わりの文が出る:
+#     号のファイルに  <!-- line-image-alt: 「行く予定」ボタンができました -->（無ければ「ぼんぼやーじゅ通信から、おしらせです」）
+#   🔴 大きい枠が LINE の事前検査に通らないときは、**これまでのふつうの画像**で送る。それも通らなければ本文だけ
 # 🔴 この区間は set -e の下にある。確認が失敗しても**配信そのものは止めない**よう、どのコマンドも || で受ける
+validate() { # validate <messages の JSON>  → 0 なら事前検査に通った
+  local vp="$1" vc
+  [[ -z "$vp" ]] && return 1
+  vc=$(curl -sS -o /tmp/line_validate.json -w '%{http_code}' -m 20 \
+    -X POST https://api.line.me/v2/bot/message/validate/broadcast \
+    -H "Authorization: Bearer ${LINE_CHANNEL_ACCESS_TOKEN}" -H 'Content-Type: application/json' -d "$vp" 2>/dev/null || echo "000")
+  if [[ "$vc" != "200" ]]; then
+    echo "WARN: LINEの事前検査に通りませんでした（HTTP $vc）:" >&2
+    cat /tmp/line_validate.json >&2 2>/dev/null || true; echo >&2
+    return 1
+  fi
+  return 0
+}
 if [[ -n "$IMG_URL" ]]; then
   IMG_PREV="${IMG_URL%.*}-preview.${IMG_URL##*.}"
   img_ok=1
@@ -86,18 +106,52 @@ if [[ -n "$IMG_URL" ]]; then
     fi
   done
   if (( img_ok == 1 )); then
-    vpayload=$(jq -n --arg o "$IMG_URL" --arg p "$IMG_PREV" --rawfile t "${CHUNK_FILES[0]}" \
-      '{messages: [{type:"image", originalContentUrl:$o, previewImageUrl:$p}, {type:"text", text:$t}]}' 2>/dev/null || echo "")
-    vcode=$(curl -sS -o /tmp/line_validate.json -w '%{http_code}' -m 20 \
-      -X POST https://api.line.me/v2/bot/message/validate/broadcast \
-      -H "Authorization: Bearer ${LINE_CHANNEL_ACCESS_TOKEN}" -H 'Content-Type: application/json' -d "$vpayload" 2>/dev/null || echo "000")
-    if [[ -z "$vpayload" || "$vcode" != "200" ]]; then
-      echo "WARN: LINEの事前検査に通りませんでした（HTTP $vcode）。画像を外して本文だけ送ります:" >&2
-      cat /tmp/line_validate.json >&2 2>/dev/null || true; echo >&2
-      img_ok=0
+    # 画像の縦横（例 1040:1386）。手元の docs/homepage/ にある同じ画像から読む。読めなければ、大きい枠は使わない
+    IMG_RATIO=$(python3 - "$IMG_URL" "$(dirname "$0")/../docs/homepage" <<'PYEOF2' 2>/dev/null || echo ""
+import struct, sys, urllib.parse
+path = sys.argv[2] + urllib.parse.urlparse(sys.argv[1]).path
+b = open(path, 'rb').read()
+w = h = 0
+if b[:8] == b'\x89PNG\r\n\x1a\n':
+    w, h = struct.unpack('>II', b[16:24])
+elif b[:2] == b'\xff\xd8':
+    i = 2
+    while i < len(b) - 9:
+        if b[i] != 0xFF: i += 1; continue
+        m = b[i + 1]
+        if m in (0xC0, 0xC1, 0xC2):
+            h, w = struct.unpack('>HH', b[i + 5:i + 9]); break
+        i += 2 + struct.unpack('>H', b[i + 2:i + 4])[0]
+if w > 0 and 0 < h <= 3 * w: print(f'{w}:{h}')
+PYEOF2
+)
+    IMG_ALT=$(python3 - "$1" <<'PYEOF2'
+import re, sys
+t = open(sys.argv[1], encoding='utf-8').read()
+m = re.search(r'<!--\s*line-image-alt:\s*(.+?)\s*-->', t)
+print((m.group(1) if m else 'ぼんぼやーじゅ通信から、おしらせです')[:300])
+PYEOF2
+)
+    big=""
+    if [[ -n "$IMG_RATIO" ]]; then
+      big=$(jq -cn --arg o "$IMG_URL" --arg r "$IMG_RATIO" --arg a "$IMG_ALT" \
+        '{type:"flex", altText:$a, contents:{type:"bubble", size:"giga",
+          hero:{type:"image", url:$o, size:"full", aspectRatio:$r, aspectMode:"cover",
+                action:{type:"uri", label:"画像を大きく見る", uri:$o}}}}' 2>/dev/null || echo "")
     fi
+    small=$(jq -cn --arg o "$IMG_URL" --arg p "$IMG_PREV" '{type:"image", originalContentUrl:$o, previewImageUrl:$p}' 2>/dev/null || echo "")
+    for cand in "$big" "$small"; do
+      [[ -z "$cand" ]] && continue
+      vpayload=$(jq -n --argjson m "$cand" --rawfile t "${CHUNK_FILES[0]}" '{messages: [$m, {type:"text", text:$t}]}' 2>/dev/null || echo "")
+      if validate "$vpayload"; then IMG_MSG="$cand"; break; fi
+      [[ "$cand" == "$big" ]] && echo "WARN: 大きい枠では送れないので、ふつうの画像で試します。" >&2
+    done
+    [[ -z "$IMG_MSG" ]] && { echo "WARN: 画像を外して本文だけ送ります。" >&2; img_ok=0; }
   fi
-  if (( img_ok == 1 )); then echo "（1通目の前に画像を1枚はさみます: $IMG_URL）"; else IMG_URL=""; fi
+  if (( img_ok == 1 )); then
+    if [[ "$IMG_MSG" == "$big" ]]; then echo "（1通目の前に画像を1枚、横いっぱいの大きさで（$IMG_RATIO）はさみます: $IMG_URL）"
+    else echo "（1通目の前に画像を1枚はさみます: $IMG_URL）"; fi
+  else IMG_URL=""; IMG_MSG=""; fi
 fi
 
 # ★2026-10-26: LINE の受付番号（x-line-request-id）を控える（オーナー指示）。
@@ -110,9 +164,8 @@ req_ids=""
 part=0
 for cf in "${CHUNK_FILES[@]}"; do
   part=$(( part + 1 ))
-  if (( part == 1 )) && [[ -n "$IMG_URL" ]]; then
-    payload=$(jq -n --arg o "$IMG_URL" --arg p "$IMG_PREV" --rawfile t "$cf" \
-      '{messages: [{type:"image", originalContentUrl:$o, previewImageUrl:$p}, {type:"text", text:$t}]}')
+  if (( part == 1 )) && [[ -n "$IMG_MSG" ]]; then
+    payload=$(jq -n --argjson m "$IMG_MSG" --rawfile t "$cf" '{messages: [$m, {type:"text", text:$t}]}')
   else
     payload=$(jq -n --rawfile t "$cf" '{messages: [{type: "text", text: $t}]}')
   fi

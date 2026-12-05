@@ -725,7 +725,7 @@ for (const f of files) {
         if (d > 0) mine[k] = ISS; else delete mine[k];
         save();
         each(k, function (x) { x.setAttribute('data-c', Math.max(0, (+x.getAttribute('data-c') || 0) + d)); paint(x); });
-        toast(d > 0 ? '行く予定に入れました。行く人が3人をこえると、アイコンに数が出ます' : '行く予定を取り消しました');
+        toast(d > 0 ? '行く予定に入れました。3人以上になると、ボタンに人数が出ます' : '行く予定を取り消しました');
         try { fetch(URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ k: k, n: b.getAttribute('data-n'), d: d, i: ISS }) }); } catch (err) {}
       });
     })();` : ''}
