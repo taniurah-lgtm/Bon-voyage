@@ -47,6 +47,8 @@ import { createHash } from 'node:crypto';
 //    鍵は台帳IDから作る12文字（ページに台帳IDを出さない）。同じ催しは号をまたいで同じ鍵＝数が続く
 const GOING = existsSync('data/going.json') ? JSON.parse(readFileSync('data/going.json', 'utf8')) : {};
 const goingOn = (date) => Boolean(GOING.url) && date >= (GOING.from || '9999-12-31');
+// 風船の子（ぼんぼやのマスコット・仮。docs/homepage/assets/brand/mascot-go.svg の絵。ボタンは小さいので、ほっぺは外す）
+const GO_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"> <path d="M13.6 25.6c-1.1 1.7 1.3 2.7.2 5" fill="none" stroke="#34414B" stroke-width="1.3" stroke-linecap="round"/> <path d="M22.2 11.6c2.6-1.3 3.9-3.3 4.2-5.8" fill="none" stroke="#34414B" stroke-width="1.8" stroke-linecap="round"/> <ellipse cx="13.6" cy="14" rx="9.6" ry="11" fill="#EE7F6A" stroke="#34414B" stroke-width="1.6"/> <path d="M12.2 24.8 13.6 26.4l1.4-1.6z" fill="#EE7F6A" stroke="#34414B" stroke-width="1.1" stroke-linejoin="round"/> <circle cx="26.6" cy="4.4" r="2.4" fill="#EE7F6A" stroke="#34414B" stroke-width="1.3"/> <path d="M7.6 10.3c.5-2.2 2-3.8 3.9-4.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85"/> <circle cx="10.4" cy="14.2" r="1.3" fill="#34414B"/> <circle cx="16.8" cy="14.2" r="1.3" fill="#34414B"/> <path d="M11.4 17.3q2.2 2 4.4 0" fill="none" stroke="#34414B" stroke-width="1.3" stroke-linecap="round"/> </svg>';
 const goKey = (id) => createHash('sha256').update('bv-going:' + id).digest('hex').slice(0, 12);
 
 const SRC_DIR = 'reports/free/web';
@@ -260,7 +262,7 @@ function card(item, ev, { pick = false, age = '' } = {}) {
     <div class="foot">
       <div class="ages">${ages}</div>
       <div class="acts">
-        ${goingOn(ISSUE) ? `<button type="button" class="btn ghost go" data-k="${goKey(ev.id)}" data-n="${esc(ev.name)}" aria-pressed="false" aria-label="行く予定（行く人の数に入ります。名前は出ません）" title="行く予定" data-goatcounter-click="${esc('行く予定｜' + ev.name)}"><span class="goi" aria-hidden="true">🙋</span><span class="gon" aria-hidden="true"></span></button>` : ''}
+        ${goingOn(ISSUE) ? `<button type="button" class="btn ghost go" data-k="${goKey(ev.id)}" data-n="${esc(ev.name)}" aria-pressed="false" aria-label="行く予定（行く人の数に入ります）" title="行く予定" data-goatcounter-click="${esc('行く予定｜' + ev.name)}"><span class="goi">${GO_ICON}</span><span class="gon" aria-hidden="true"></span></button>` : ''}
         ${ev.url ? `<a class="btn ghost" href="${esc(ev.url)}" target="_blank" rel="noopener" data-goatcounter-click="${esc('公式｜' + ev.name)}">公式</a>` : ''}
         ${cal ? `<button type="button" class="btn ghost cal" aria-label="カレンダーに登録" aria-expanded="false" data-goatcounter-click="${esc('カレンダー｜' + ev.name)}">${ICON.cal}登録</button>` : ''}
         ${ev.mapq ? `<a class="btn solid" href="${esc(mapUrl(ev.mapq))}" target="_blank" rel="noopener" data-goatcounter-click="${esc('地図｜' + ev.name)}">地図</a>` : ''}
@@ -372,11 +374,13 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .btn.solid { color: var(--w-on-accent); background: var(--w-accent-ink); }
   button.btn { cursor: pointer; font-size: .76rem; line-height: 1; color: inherit; }
   button.btn.ghost { color: var(--w-ink); }
-  /* 行く予定（2026-12-05）: 縦に増やさない（オーナー）→ 公式・登録・地図の並びのアイコン。数は右上の小さな丸（3人から） */
+  /* 行く予定（2026-12-05）: 縦に増やさない（オーナー）→ 公式・登録・地図の並びに、風船の子（マスコット・仮）のアイコン。数は右上の小さな丸（3人から） */
   .btn.go { position: relative; min-width: 44px; padding: 0 .55rem; font-size: 1.05rem; }
   .btn.go[aria-pressed="true"] { background: var(--w-wash); border-color: var(--w-accent); }
-  .btn.go .gon { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--w-accent-ink); color: var(--w-on-accent); font-family: var(--w-en); font-size: .62rem; font-weight: 700; line-height: 18px; text-align: center; }
+  .btn.go .gon { position: absolute; bottom: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--w-accent-ink); color: var(--w-on-accent); font-family: var(--w-en); font-size: .62rem; font-weight: 700; line-height: 18px; text-align: center; }
   .btn.go .gon:empty { display: none; }
+  .btn.go .goi { display: inline-flex; }
+  .btn.go .goi svg { width: 26px; height: 26px; }
   /* 幅の狭い画面（360px など）でも1行に収める。行く予定のボタンが増えても、カードを縦に伸ばさない */
   @media (max-width: 379px) { .acts .btn { padding: 0 .45rem; } .acts .btn.go { min-width: 40px; padding: 0 .35rem; } }
   .gotoast { position: fixed; left: 12px; right: 12px; bottom: 18px; margin: 0 auto; z-index: 20; max-width: 420px; padding: .6rem .9rem; border-radius: 12px; background: var(--w-ink); color: #fff; font-size: .78rem; line-height: 1.5; box-shadow: var(--w-shadow); }
@@ -721,7 +725,7 @@ for (const f of files) {
         if (d > 0) mine[k] = ISS; else delete mine[k];
         save();
         each(k, function (x) { x.setAttribute('data-c', Math.max(0, (+x.getAttribute('data-c') || 0) + d)); paint(x); });
-        toast(d > 0 ? '🙋 行く予定に入れました（名前は出ません）。行く人が3人をこえると、アイコンに数が出ます' : '行く予定を取り消しました');
+        toast(d > 0 ? '行く予定に入れました。行く人が3人をこえると、アイコンに数が出ます' : '行く予定を取り消しました');
         try { fetch(URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ k: k, n: b.getAttribute('data-n'), d: d, i: ISS }) }); } catch (err) {}
       });
     })();` : ''}
