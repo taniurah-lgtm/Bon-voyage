@@ -27,6 +27,9 @@ get() { # get <ofl配下のパス>
 
 for f in Regular Medium Bold Black; do get "zenmarugothic/ZenMaruGothic-${f}.ttf"; done
 get "zenkurenaido/ZenKurenaido-Regular.ttf"
+# 2026-12-06 LINEの案内画像の見出し（オーナー「もう少し30代の女性に受ける文字に」）: やわらかい丸文字と、筆記体の英字
+for f in Regular Medium; do get "kiwimaru/KiwiMaru-${f}.ttf"; done
+if [ ! -f "$DEST/DancingScript[wght].ttf" ]; then curl -sSfL -o "$DEST/DancingScript[wght].ttf" "$BASE/dancingscript/DancingScript%5Bwght%5D.ttf" && echo "  DancingScript[wght].ttf"; fi
 # 協賛のご案内（kyosan/print.html・申込書）の本文。Noto Sans JP は可変フォントで、PDF に Type 3 で埋め込まれて重く・粗くなるため
 for f in Regular Medium Bold; do get "zenkakugothicnew/ZenKakuGothicNew-${f}.ttf"; done
 get "mochiypopone/MochiyPopOne-Regular.ttf"

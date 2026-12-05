@@ -5,7 +5,9 @@
   ・11/25 の案内画像（cafe-2026-11-25.html）と同じ色・書体。人の絵（family-3.png）は、マスコットのホンドタヌキの親子に替えた（オーナー）
   ・マスコットの名前は、いつか読者の投票で決める（オーナー）
   ・12/6 オーナー「まだディテールは決まっていないので『はじめまして』とかはいらない。『おでかけ中』か『ありがとう』が、下の丘のところにさらっと出ているだけでいい」
-    → 吹き出しを外し、Gemini のキャラクター表の「⑤おでかけ中」（子を背に、風船を持って歩く）を丘の上に小さく。名前の話は出さない
+    → 吹き出しを外し、Gemini のキャラクター表の「⑤おでかけ中」（子を背に、風船を持って歩く）を丘の上に小さく。名前の話は出さない。
+    花も残す（オーナー「花は抜かなくて良かった」）。「おでかけ中♪」の文字だけ消した
+  ・書体: 見出しと「このあとのリンクから」は Kiwi Maru、New! は Dancing Script（bash scripts/setup-fonts.sh で入る）
   ・オーナー「いつもの案内画像は小さくて気づかれにくい。もっとドカンと」→ 縦長（1040×1386＝3:4）にし、文字を大きくした。
     送り方も、LINEの中で横いっぱいに出る形にした（scripts/line_report.sh）
   ・中の「カード」は見本（催しの名前は灰色の帯）。日付の札と「行く予定」ボタンは、年齢別ページと同じ形・同じ絵
@@ -24,10 +26,13 @@
   .brand{ font-family:"Mochiy Pop One",sans-serif; font-size:52px; letter-spacing:.02em; }
   .balloon{ position:absolute; right:60px; top:20px; width:50px; }
 
-  .catch{ position:absolute; left:60px; top:182px; font-family:"Zen Kurenaido",sans-serif; font-size:84px; line-height:1.18;
-          color:#C88C5C; letter-spacing:.02em; paint-order:stroke fill; -webkit-text-stroke:.03em currentColor; white-space:nowrap; z-index:3; }
-  .catch .q{ color:#94472F; }
-  .lead{ position:absolute; left:62px; top:394px; font-size:34px; font-weight:700; letter-spacing:.02em; z-index:3; }
+  /* 見出し（12/6 オーナー「もう少し30代の女性に受ける文字に」）: Kiwi Maru（やわらかい丸文字）＋「行く予定」にパステルの線＋筆記体の New! */
+  .new{ position:absolute; left:50px; top:160px; font-family:"Dancing Script",cursive; font-weight:700; font-size:60px; color:#E07A5F;
+        transform:rotate(-8deg); transform-origin:left bottom; z-index:4; }
+  .catch{ position:absolute; left:60px; top:206px; font-family:"Kiwi Maru",serif; font-weight:500; font-size:82px; line-height:1.2;
+          color:#7A5444; letter-spacing:.03em; paint-order:stroke fill; -webkit-text-stroke:.012em currentColor; white-space:nowrap; z-index:3; }
+  .catch .q{ color:#D9694F; background:linear-gradient(transparent 62%,#FBE0D2 62%,#FBE0D2 92%,transparent 92%); }
+  .lead{ position:absolute; left:62px; top:417px; font-size:34px; font-weight:700; letter-spacing:.02em; z-index:3; }
 
   /* 見本のカード（年齢別ページのカードを大きくしたもの） */
   .card{ position:absolute; left:60px; top:470px; width:920px; height:330px; background:#fff; border-radius:34px;
@@ -57,8 +62,8 @@
   .sub{ display:block; font-size:27px; color:#5C7487; margin-top:2px; }
 
   .hills{ position:absolute; left:-20px; width:1080px; bottom:-170px; opacity:.5; z-index:1; }
-  .tanuki{ position:absolute; left:760px; top:1078px; height:220px; z-index:2; }  /* 足を丘の稜線（x=850〜950 で y≈1265）の少し下＝草の中に */
-  .next{ position:absolute; left:62px; top:1196px; font-family:"Zen Kurenaido",sans-serif; font-size:36px; white-space:nowrap; letter-spacing:.03em; z-index:3; }
+  .tanuki{ position:absolute; left:700px; top:1078px; height:220px; z-index:2; }  /* 足を丘の稜線（x=850〜950 で y≈1265）の少し下＝草の中に。花も一緒に（12/6 オーナー「花は抜かなくてよかった」） */
+  .next{ position:absolute; left:62px; top:1196px; font-family:"Kiwi Maru",serif; font-weight:500; font-size:34px; color:#7A5444; white-space:nowrap; letter-spacing:.04em; z-index:3; }
   .next .arr{ color:#C88C5C; margin-right:6px; }
 </style></head><body>
 <div class="page">
@@ -68,6 +73,7 @@
     <img class="balloon" src="../../homepage/assets/art/canva/balloon-a.png" alt="">
   </div>
 
+  <div class="new">New!</div>
   <div class="catch"><span class="q">「行く予定」</span>ボタンが<br>できました。</div>
   <p class="lead">年齢別のページの、どの催しにも付いています。</p>
 
