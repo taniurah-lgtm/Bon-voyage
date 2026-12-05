@@ -48,7 +48,7 @@ import { createHash } from 'node:crypto';
 const GOING = existsSync('data/going.json') ? JSON.parse(readFileSync('data/going.json', 'utf8')) : {};
 const goingOn = (date) => Boolean(GOING.url) && date >= (GOING.from || '9999-12-31');
 // 手を上げるホンドタヌキの親子（ぼんぼやのマスコット。2026-12-05 オーナーが Gemini で描いたもの。原画 docs/homepage/assets/brand/mascot-tanuki-hai-512.png。
-// ボタン用は 78px（26px の3倍）。同じ画像なので、ページで1回だけ読まれる）
+// ボタン用は 78px（26px の3倍。いまは 30px で表示）。同じ画像なので、ページで1回だけ読まれる）
 const GO_ICON = '<img src="/assets/brand/mascot-tanuki-go.png" width="26" height="26" alt="" decoding="async">';
 const goKey = (id) => createHash('sha256').update('bv-going:' + id).digest('hex').slice(0, 12);
 
@@ -216,20 +216,23 @@ const markClass = (m) => ({ '◎': 'm-best', '○': 'm-ok', '△': 'm-maybe' }[m
 
 // 日付の札（左の大きい数字）。複数日は「10/3–4」、長い会期は「〜12/27」
 //   ★会期ものに初日を出すと、号より前に始まったもの（10/14号の「10/6 TUE」）が、過ぎた催しに見える。終わりの日を出す
-function dateChip(ev) {
+function dateChip(ev, extra = '') {
   const ds = (ev.dates || []).slice().sort();
   const fmt = (iso) => { const [, m, d] = iso.split('-').map(Number); return { m, d, w: WDJ[new Date(iso + 'T00:00:00Z').getUTCDay()] }; };
-  if (isPeriod(ev)) { const b = fmt(ev.span.to); return `<div class="chip"><span class="md"><small>〜</small>${b.m}/${b.d}</span><span class="wd">UNTIL</span></div>`; }
+  if (isPeriod(ev)) { const b = fmt(ev.span.to); return `<div class="chip"><span class="md"><small>〜</small>${b.m}/${b.d}</span><span class="wd">UNTIL</span>${extra}</div>`; }
   if (ds.length) {
     const a = fmt(ds[0]);
-    if (ds.length === 1) return `<div class="chip"><span class="md">${a.m}/${a.d}</span><span class="wd">${a.w}</span></div>`;
+    if (ds.length === 1) return `<div class="chip"><span class="md">${a.m}/${a.d}</span><span class="wd">${a.w}</span>${extra}</div>`;
     const b = fmt(ds[ds.length - 1]);
     // 月をまたぐとき（11/22–12/20）は札の幅に入らず、となりの題名に重なっていた。終わりの日を次の行に送る（2026-11-11）
     const tail = b.m === a.m ? `<small>–${b.d}</small>` : `<small style="display:block">–${b.m}/${b.d}</small>`;
-    return `<div class="chip"><span class="md">${a.m}/${a.d}${tail}</span><span class="wd">${ds.length}DAYS</span></div>`;
+    return `<div class="chip"><span class="md">${a.m}/${a.d}${tail}</span><span class="wd">${ds.length}DAYS</span>${extra}</div>`;
   }
-  return `<div class="chip"><span class="md">—</span><span class="wd">OPEN</span></div>`;
+  return `<div class="chip"><span class="md">—</span><span class="wd">OPEN</span>${extra}</div>`;
 }
+
+// 行く予定（2026-12-05）。日付の札の下の空いているところに置く（12/6 オーナー「そこじゃなくて、ここ（日付の下）にしたら？『行く予定』みたいな言葉もあると良い」）
+const goBtn = (ev) => `<button type="button" class="go" data-k="${goKey(ev.id)}" data-n="${esc(ev.name)}" aria-pressed="false" title="行く予定" data-goatcounter-click="${esc('行く予定｜' + ev.name)}"><span class="goi">${GO_ICON}</span><span class="gol">行く予定</span><span class="gon" aria-hidden="true"></span></button>`;
 
 function card(item, ev, { pick = false, age = '' } = {}) {
   const a = ev.ages || {};
@@ -245,7 +248,7 @@ function card(item, ev, { pick = false, age = '' } = {}) {
     ${pick ? '<p class="ribbon"><span>PICK UP</span>今週の一推し</p>' : ''}
     ${item.pr ? `<p class="ribbon pr"><span>PR</span>${esc(item.pr)}のご協賛で掲載</p>` : ''}
     <div class="row">
-      ${dateChip(ev)}
+      ${dateChip(ev, goingOn(ISSUE) ? goBtn(ev) : '')}
       <div class="body">
         <h3>${esc(ev.name)}</h3>
         <ul class="facts">
@@ -263,7 +266,6 @@ function card(item, ev, { pick = false, age = '' } = {}) {
     <div class="foot">
       <div class="ages">${ages}</div>
       <div class="acts">
-        ${goingOn(ISSUE) ? `<button type="button" class="btn ghost go" data-k="${goKey(ev.id)}" data-n="${esc(ev.name)}" aria-pressed="false" aria-label="行く予定（行く人の数に入ります）" title="行く予定" data-goatcounter-click="${esc('行く予定｜' + ev.name)}"><span class="goi">${GO_ICON}</span><span class="gon" aria-hidden="true"></span></button>` : ''}
         ${ev.url ? `<a class="btn ghost" href="${esc(ev.url)}" target="_blank" rel="noopener" data-goatcounter-click="${esc('公式｜' + ev.name)}">公式</a>` : ''}
         ${cal ? `<button type="button" class="btn ghost cal" aria-label="カレンダーに登録" aria-expanded="false" data-goatcounter-click="${esc('カレンダー｜' + ev.name)}">${ICON.cal}登録</button>` : ''}
         ${ev.mapq ? `<a class="btn solid" href="${esc(mapUrl(ev.mapq))}" target="_blank" rel="noopener" data-goatcounter-click="${esc('地図｜' + ev.name)}">地図</a>` : ''}
@@ -375,15 +377,12 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .btn.solid { color: var(--w-on-accent); background: var(--w-accent-ink); }
   button.btn { cursor: pointer; font-size: .76rem; line-height: 1; color: inherit; }
   button.btn.ghost { color: var(--w-ink); }
-  /* 行く予定（2026-12-05）: 縦に増やさない（オーナー）→ 公式・登録・地図の並びに、手を上げるタヌキの親子（マスコット）のアイコン。数は右上の小さな丸（3人から） */
-  .btn.go { position: relative; min-width: 44px; padding: 0 .55rem; font-size: 1.05rem; }
-  .btn.go[aria-pressed="true"] { background: var(--w-wash); border-color: var(--w-accent); }
-  .btn.go .gon { position: absolute; top: -6px; right: -6px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--w-accent-ink); color: var(--w-on-accent); font-family: var(--w-en); font-size: .62rem; font-weight: 700; line-height: 18px; text-align: center; }
-  .btn.go .gon:empty { display: none; }
-  .btn.go .goi { display: inline-flex; }
-  .btn.go .goi img { display: block; width: 26px; height: 26px; }
-  /* 幅の狭い画面（360px など）でも1行に収める。行く予定のボタンが増えても、カードを縦に伸ばさない */
-  @media (max-width: 379px) { .acts .btn { padding: 0 .45rem; } .acts .btn.go { min-width: 40px; padding: 0 .35rem; } }
+  /* 行く予定（2026-12-05）: 縦に増やさない（オーナー）→ 日付の札の下の空いているところに、手を上げるタヌキの親子と「行く予定」の文字（12/6 オーナー）。数は右上の小さな丸（3人から） */
+  .chip .go { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; max-width: 3.5rem; margin: .55rem auto 0; padding: 4px 0 4px; border: 1px solid var(--w-line); border-radius: 12px; background: transparent; color: var(--w-accent-ink); font-family: var(--w-maru); font-size: .64rem; font-weight: 700; line-height: 1.2; letter-spacing: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .chip .go[aria-pressed="true"] { background: var(--w-wash); border-color: var(--w-accent); }
+  .chip .go .goi img { display: block; width: 30px; height: 30px; }
+  .chip .go .gon { position: absolute; top: -7px; right: -7px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--w-accent-ink); color: var(--w-on-accent); font-family: var(--w-en); font-size: .62rem; font-weight: 700; line-height: 18px; text-align: center; letter-spacing: 0; }
+  .chip .go .gon:empty { display: none; }
   .gotoast { position: fixed; left: 12px; right: 12px; bottom: 18px; margin: 0 auto; z-index: 20; max-width: 420px; padding: .6rem .9rem; border-radius: 12px; background: var(--w-ink); color: #fff; font-size: .78rem; line-height: 1.5; box-shadow: var(--w-shadow); }
   /* カレンダーの選択肢（2026-10-08: iPhone の LINE の中で .ics が開かず「押しても反応しない」と言われた） */
   .calmenu { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; padding: .55rem; border-radius: 14px; background: var(--w-bg); }
@@ -696,7 +695,7 @@ for (const f of files) {
     ${goingOn(date) ? `// 行く予定（2026-12-05）。押した数だけを数える。そのブラウザに「押した」を覚えさせ、もう一度押すと取り消し
     (function () {
       var URL = ${JSON.stringify(GOING.url || '')}, MIN = 3, ISS = ${JSON.stringify(date)};
-      var btns = document.querySelectorAll('.btn.go');
+      var btns = document.querySelectorAll('button.go');
       if (!btns.length) return;
       var mine = {};
       try { mine = JSON.parse(localStorage.getItem('bv_going') || '{}') || {}; } catch (e) {}
@@ -720,7 +719,7 @@ for (const f of files) {
         for (var i = 0; i < btns.length; i++) { var k = btns[i].getAttribute('data-k'); if (typeof d[k] === 'number') btns[i].setAttribute('data-c', d[k]); paint(btns[i]); }
       }).catch(function () {});
       document.addEventListener('click', function (e) {
-        var b = e.target.closest ? e.target.closest('.btn.go') : null;
+        var b = e.target.closest ? e.target.closest('button.go') : null;
         if (!b) return;
         var k = b.getAttribute('data-k'), d = mine[k] ? -1 : 1;
         if (d > 0) mine[k] = ISS; else delete mine[k];
