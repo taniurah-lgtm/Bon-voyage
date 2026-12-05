@@ -260,12 +260,12 @@ function card(item, ev, { pick = false, age = '' } = {}) {
     <div class="foot">
       <div class="ages">${ages}</div>
       <div class="acts">
+        ${goingOn(ISSUE) ? `<button type="button" class="btn ghost go" data-k="${goKey(ev.id)}" data-n="${esc(ev.name)}" aria-pressed="false" aria-label="行く予定（行く人の数に入ります。名前は出ません）" title="行く予定" data-goatcounter-click="${esc('行く予定｜' + ev.name)}"><span class="goi" aria-hidden="true">🙋</span><span class="gon" aria-hidden="true"></span></button>` : ''}
         ${ev.url ? `<a class="btn ghost" href="${esc(ev.url)}" target="_blank" rel="noopener" data-goatcounter-click="${esc('公式｜' + ev.name)}">公式</a>` : ''}
         ${cal ? `<button type="button" class="btn ghost cal" aria-label="カレンダーに登録" aria-expanded="false" data-goatcounter-click="${esc('カレンダー｜' + ev.name)}">${ICON.cal}登録</button>` : ''}
         ${ev.mapq ? `<a class="btn solid" href="${esc(mapUrl(ev.mapq))}" target="_blank" rel="noopener" data-goatcounter-click="${esc('地図｜' + ev.name)}">地図</a>` : ''}
       </div>
     </div>
-    ${goingOn(ISSUE) ? `<div class="going" data-k="${goKey(ev.id)}" data-n="${esc(ev.name)}"><button type="button" class="gobtn" aria-pressed="false" data-goatcounter-click="${esc('行く予定｜' + ev.name)}">🙋 行く予定</button><span class="gocount" aria-live="polite"></span></div>` : ''}
     ${cal ? `<div class="calmenu" hidden>
       <a class="cm cm-ics" href="${esc(cal.ics)}" data-goatcounter-click="${esc('カレンダー(iPhone)｜' + ev.name)}"><span class="cm-dev">iPhone</span>のカレンダーに入れる</a>
       <a class="cm" href="${esc(cal.google)}" target="_blank" rel="noopener" data-goatcounter-click="${esc('カレンダー(Google)｜' + ev.name)}">Googleカレンダーに入れる</a>
@@ -372,12 +372,14 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .btn.solid { color: var(--w-on-accent); background: var(--w-accent-ink); }
   button.btn { cursor: pointer; font-size: .76rem; line-height: 1; color: inherit; }
   button.btn.ghost { color: var(--w-ink); }
-  /* 行く予定（2026-12-05）: 名前も書き込みも無い。押した数だけ（3人から表示） */
-  .going { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .6rem; margin-top: .5rem; }
-  .gobtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--w-accent); background: transparent; color: var(--w-accent-ink); font-family: var(--w-maru); font-weight: 700; font-size: .78rem; cursor: pointer; }
-  .gobtn[aria-pressed="true"] { background: var(--w-accent-ink); border-color: var(--w-accent-ink); color: var(--w-on-accent); }
-  .gocount { font-size: .76rem; color: var(--w-soft); }
-  .gohint { font-size: .74rem; color: var(--w-soft); margin: -.2rem 0 .7rem; }
+  /* 行く予定（2026-12-05）: 縦に増やさない（オーナー）→ 公式・登録・地図の並びのアイコン。数は右上の小さな丸（3人から） */
+  .btn.go { position: relative; min-width: 44px; padding: 0 .55rem; font-size: 1.05rem; }
+  .btn.go[aria-pressed="true"] { background: var(--w-wash); border-color: var(--w-accent); }
+  .btn.go .gon { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--w-accent-ink); color: var(--w-on-accent); font-family: var(--w-en); font-size: .62rem; font-weight: 700; line-height: 18px; text-align: center; }
+  .btn.go .gon:empty { display: none; }
+  /* 幅の狭い画面（360px など）でも1行に収める。行く予定のボタンが増えても、カードを縦に伸ばさない */
+  @media (max-width: 379px) { .acts .btn { padding: 0 .45rem; } .acts .btn.go { min-width: 40px; padding: 0 .35rem; } }
+  .gotoast { position: fixed; left: 12px; right: 12px; bottom: 18px; margin: 0 auto; z-index: 20; max-width: 420px; padding: .6rem .9rem; border-radius: 12px; background: var(--w-ink); color: #fff; font-size: .78rem; line-height: 1.5; box-shadow: var(--w-shadow); }
   /* カレンダーの選択肢（2026-10-08: iPhone の LINE の中で .ics が開かず「押しても反応しない」と言われた） */
   .calmenu { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; padding: .55rem; border-radius: 14px; background: var(--w-bg); }
   .calmenu[hidden] { display: none; }
@@ -613,7 +615,6 @@ for (const f of files) {
     return `<section class="panel" id="${g.key}" data-age="${g.key}">
   ${spec.cafesTop ? cafeSec : ''}
   <div class="sec"><p class="kicker">THIS WEEK</p><h2>今週のおでかけ</h2></div>
-  ${goingOn(date) ? '<p class="gohint">行くつもりの催しは「🙋 行く予定」を押してください。行く人の数が分かります（名前は出ません）。</p>' : ''}
   ${now.length ? now.map(({ it, ev }) => card(it, ev, { pick: it.id === spec.pick, age: g.key })).join('') : '<p class="empty">今週は、この年齢向けの催しが少なめです。ほかのタブもご覧ください。</p>'}
   ${spec.cafesTop ? '' : cafeSec}
   ${next.length ? `<div class="sec"><p class="kicker">COMING UP</p><h2>先取り・申込の締切</h2></div>${next.map(({ it, ev }) => card(it, ev, { age: g.key })).join('')}` : ''}
@@ -690,32 +691,38 @@ for (const f of files) {
     ${goingOn(date) ? `// 行く予定（2026-12-05）。押した数だけを数える。そのブラウザに「押した」を覚えさせ、もう一度押すと取り消し
     (function () {
       var URL = ${JSON.stringify(GOING.url || '')}, MIN = 3, ISS = ${JSON.stringify(date)};
-      var boxes = document.querySelectorAll('.going');
-      if (!boxes.length) return;
+      var btns = document.querySelectorAll('.btn.go');
+      if (!btns.length) return;
       var mine = {};
       try { mine = JSON.parse(localStorage.getItem('bv_going') || '{}') || {}; } catch (e) {}
       function save() { try { localStorage.setItem('bv_going', JSON.stringify(mine)); } catch (e) {} }
-      function each(k, f) { for (var i = 0; i < boxes.length; i++) if (boxes[i].getAttribute('data-k') === k) f(boxes[i]); }
-      function paint(box) {
-        var k = box.getAttribute('data-k'), on = !!mine[k], n = +box.getAttribute('data-c') || 0;
-        var b = box.querySelector('.gobtn');
+      function each(k, f) { for (var i = 0; i < btns.length; i++) if (btns[i].getAttribute('data-k') === k) f(btns[i]); }
+      function paint(b) {
+        var k = b.getAttribute('data-k'), on = !!mine[k], n = +b.getAttribute('data-c') || 0;
         b.setAttribute('aria-pressed', String(on));
-        b.textContent = on ? '✓ 行く予定' : '🙋 行く予定';
-        box.querySelector('.gocount').textContent = n >= MIN ? n + '人が行く予定' : '';
+        b.querySelector('.gon').textContent = n >= MIN ? String(n) : '';
+        b.setAttribute('title', (on ? '行く予定に入っています（もう一度押すと取り消し）' : '行く予定') + (n >= MIN ? '・' + n + '人が行く予定' : ''));
+      }
+      var toastT;
+      function toast(msg) {
+        var t = document.querySelector('.gotoast');
+        if (!t) { t = document.createElement('p'); t.className = 'gotoast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+        t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3200);
       }
       var keys = [];
-      for (var i = 0; i < boxes.length; i++) { var k0 = boxes[i].getAttribute('data-k'); if (keys.indexOf(k0) < 0) keys.push(k0); paint(boxes[i]); }
+      for (var i = 0; i < btns.length; i++) { var k0 = btns[i].getAttribute('data-k'); if (keys.indexOf(k0) < 0) keys.push(k0); paint(btns[i]); }
       fetch(URL + '?keys=' + keys.join(',')).then(function (r) { return r.json(); }).then(function (d) {
-        for (var i = 0; i < boxes.length; i++) { var k = boxes[i].getAttribute('data-k'); if (typeof d[k] === 'number') boxes[i].setAttribute('data-c', d[k]); paint(boxes[i]); }
+        for (var i = 0; i < btns.length; i++) { var k = btns[i].getAttribute('data-k'); if (typeof d[k] === 'number') btns[i].setAttribute('data-c', d[k]); paint(btns[i]); }
       }).catch(function () {});
       document.addEventListener('click', function (e) {
-        var b = e.target.closest ? e.target.closest('.gobtn') : null;
+        var b = e.target.closest ? e.target.closest('.btn.go') : null;
         if (!b) return;
-        var box = b.closest('.going'), k = box.getAttribute('data-k'), d = mine[k] ? -1 : 1;
+        var k = b.getAttribute('data-k'), d = mine[k] ? -1 : 1;
         if (d > 0) mine[k] = ISS; else delete mine[k];
         save();
         each(k, function (x) { x.setAttribute('data-c', Math.max(0, (+x.getAttribute('data-c') || 0) + d)); paint(x); });
-        try { fetch(URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ k: k, n: box.getAttribute('data-n'), d: d, i: ISS }) }); } catch (err) {}
+        toast(d > 0 ? '🙋 行く予定に入れました（名前は出ません）。行く人が3人をこえると、アイコンに数が出ます' : '行く予定を取り消しました');
+        try { fetch(URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ k: k, n: b.getAttribute('data-n'), d: d, i: ISS }) }); } catch (err) {}
       });
     })();` : ''}
     show(${JSON.stringify(active)});
