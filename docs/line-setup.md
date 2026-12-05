@@ -326,4 +326,10 @@ https://bonvoya.nicomaru.tokyo/
   - 大きい枠が LINE の事前検査に通らないときは、**これまでのふつうの画像**で送る。それも通らなければ本文だけ（`scripts/line_report.sh`）
   - 縦横の比は、手元の `docs/homepage/assets/line/` の同じ画像から読む（読めなければ、ふつうの画像）。縦は横の3倍まで
   - 🆕 **絵は、人（`family-3.png`）のかわりに、マスコットのタヌキの親子**（`docs/homepage/assets/brand/mascot-tanuki-hai.png`・12/6 オーナー）。名前は、いつか読者の投票で決める
+  - 🆕 **見出しの文字はこの形で**（12/6 オーナー「見出しok。今後もこの文字スタイルで」。元は `docs/print/line/going-2026-12-09.html` の `.new` `.catch`）:
+    - 見出し: **Kiwi Maru**（太さ500）82px前後・茶 `#7A5444`・字間 .03em・ふちを少し太らせる（`-webkit-text-stroke:.012em`）
+    - いちばん言いたい語（例「行く予定」）: コーラル `#D9694F`＋下半分にパステルの線 `#FBE0D2`
+    - 左上に筆記体の英字をひとこと（例 New!）: **Dancing Script**（太さ700）60px・`#E07A5F`・左に8度かたむける
+    - 「↓ このあとのリンクから、どうぞ」も Kiwi Maru。書体は `bash scripts/setup-fonts.sh` で入る（Zen Kurenaido の見出しは使わない）
+  - 🆕 **下の丘**: `hills.png` を**左右反転・濃いまま**（前は半分の薄さ）。タヌキ（`mascot-tanuki-odekake.png`＝「おでかけ中」・草花つき）を、濃い丘の線の上を歩くように置く（12/6 オーナー）。組んだ絵は `docs/print/line/hill-2026-12-09.png`。あいさつや名前の話は入れない
 - 1枚目は 10/21号「今週のおでかけは、リンクの先に。」（元 `docs/print/line/guide-2026-10-21.html`）。毎号は出さない（慣れると読まれない）。**リンクを押した割合を、画像あり・なしで比べる**

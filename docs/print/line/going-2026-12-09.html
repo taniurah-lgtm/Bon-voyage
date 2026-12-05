@@ -8,6 +8,8 @@
     → 吹き出しを外し、Gemini のキャラクター表の「⑤おでかけ中」（子を背に、風船を持って歩く）を丘の上に小さく。名前の話は出さない。
     花も残す（オーナー「花は抜かなくて良かった」）。「おでかけ中♪」の文字だけ消した
   ・書体: 見出しと「このあとのリンクから」は Kiwi Maru、New! は Dancing Script（bash scripts/setup-fonts.sh で入る）
+  ・下の丘（hill-2026-12-09.png）: art/canva/hills.png を左右反転・濃さそのまま（前は半分の薄さ）。その濃い丘の線の上に、
+    brand/mascot-tanuki-odekake.png を塊（タヌキ・草花）ごとに分けて、足と茎の根もとが線に乗るように置いて1枚にした（2倍の解像度）
   ・オーナー「いつもの案内画像は小さくて気づかれにくい。もっとドカンと」→ 縦長（1040×1386＝3:4）にし、文字を大きくした。
     送り方も、LINEの中で横いっぱいに出る形にした（scripts/line_report.sh）
   ・中の「カード」は見本（催しの名前は灰色の帯）。日付の札と「行く予定」ボタンは、年齢別ページと同じ形・同じ絵
@@ -61,9 +63,10 @@
         display:flex; align-items:center; justify-content:center; font-size:27px; font-weight:700; margin-top:0; }
   .sub{ display:block; font-size:27px; color:#5C7487; margin-top:2px; }
 
-  .hills{ position:absolute; left:-20px; width:1080px; bottom:-170px; opacity:.5; z-index:1; }
-  .tanuki{ position:absolute; left:700px; top:1078px; height:220px; z-index:2; }  /* 足を丘の稜線（x=850〜950 で y≈1265）の少し下＝草の中に。花も一緒に（12/6 オーナー「花は抜かなくてよかった」） */
-  .next{ position:absolute; left:62px; top:1196px; font-family:"Kiwi Maru",serif; font-weight:500; font-size:34px; color:#7A5444; white-space:nowrap; letter-spacing:.04em; z-index:3; }
+  /* 下の丘（12/6 オーナー「丘は左右反転させて、濃いめの丘の上でタヌキが歩いている感じに」）: 丘を左右反転・濃いめにし、
+     タヌキと草花を濃い丘の線の上に1つずつ乗せた絵を1枚に組んである（hill-2026-12-09.png。組み方は scripts/make-hill-scene.py） */
+  .scene{ position:absolute; left:0; top:1086px; width:1040px; height:300px; z-index:2; }
+  .next{ position:absolute; left:62px; top:1166px; font-family:"Kiwi Maru",serif; font-weight:500; font-size:34px; color:#7A5444; white-space:nowrap; letter-spacing:.04em; z-index:3; }
   .next .arr{ color:#C88C5C; margin-right:6px; }
 </style></head><body>
 <div class="page">
@@ -99,8 +102,7 @@
 
   <div class="next"><span class="arr">↓</span>このあとのリンクから、どうぞ</div>
 
-  <img class="hills" src="../../homepage/assets/art/canva/hills.png" alt="">
-  <img class="tanuki" src="../../homepage/assets/brand/mascot-tanuki-odekake.png" alt="">
+  <img class="scene" src="hill-2026-12-09.png" alt="">
 </div>
 </body>
 </html>
