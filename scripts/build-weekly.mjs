@@ -39,6 +39,15 @@ import { navSub } from './lib/nav.mjs';
 import { INVITE_CSS, inviteCard, latestIssue } from './lib/line-invite.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { esc } from './lib/gate.mjs';
+import { createHash } from 'node:crypto';
+
+// 🆕 2026-12-05 オーナー「年齢別の各イベントに『行く予定』ボタンを」（12/9号から）。
+//    data/going.json: { "url": "https://script.google.com/macros/s/…/exec", "from": "2026-12-09" }
+//    url が空なら、ボタンは出さない（数を数える先は scripts/gas/going-counter.gs）。
+//    鍵は台帳IDから作る12文字（ページに台帳IDを出さない）。同じ催しは号をまたいで同じ鍵＝数が続く
+const GOING = existsSync('data/going.json') ? JSON.parse(readFileSync('data/going.json', 'utf8')) : {};
+const goingOn = (date) => Boolean(GOING.url) && date >= (GOING.from || '9999-12-31');
+const goKey = (id) => createHash('sha256').update('bv-going:' + id).digest('hex').slice(0, 12);
 
 const SRC_DIR = 'reports/free/web';
 const OUT_DIR = 'docs/homepage/week';
@@ -256,6 +265,7 @@ function card(item, ev, { pick = false, age = '' } = {}) {
         ${ev.mapq ? `<a class="btn solid" href="${esc(mapUrl(ev.mapq))}" target="_blank" rel="noopener" data-goatcounter-click="${esc('地図｜' + ev.name)}">地図</a>` : ''}
       </div>
     </div>
+    ${goingOn(ISSUE) ? `<div class="going" data-k="${goKey(ev.id)}" data-n="${esc(ev.name)}"><button type="button" class="gobtn" aria-pressed="false" data-goatcounter-click="${esc('行く予定｜' + ev.name)}">🙋 行く予定</button><span class="gocount" aria-live="polite"></span></div>` : ''}
     ${cal ? `<div class="calmenu" hidden>
       <a class="cm cm-ics" href="${esc(cal.ics)}" data-goatcounter-click="${esc('カレンダー(iPhone)｜' + ev.name)}"><span class="cm-dev">iPhone</span>のカレンダーに入れる</a>
       <a class="cm" href="${esc(cal.google)}" target="_blank" rel="noopener" data-goatcounter-click="${esc('カレンダー(Google)｜' + ev.name)}">Googleカレンダーに入れる</a>
@@ -362,6 +372,12 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .btn.solid { color: var(--w-on-accent); background: var(--w-accent-ink); }
   button.btn { cursor: pointer; font-size: .76rem; line-height: 1; color: inherit; }
   button.btn.ghost { color: var(--w-ink); }
+  /* 行く予定（2026-12-05）: 名前も書き込みも無い。押した数だけ（3人から表示） */
+  .going { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .6rem; margin-top: .5rem; }
+  .gobtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--w-accent); background: transparent; color: var(--w-accent-ink); font-family: var(--w-maru); font-weight: 700; font-size: .78rem; cursor: pointer; }
+  .gobtn[aria-pressed="true"] { background: var(--w-accent-ink); border-color: var(--w-accent-ink); color: var(--w-on-accent); }
+  .gocount { font-size: .76rem; color: var(--w-soft); }
+  .gohint { font-size: .74rem; color: var(--w-soft); margin: -.2rem 0 .7rem; }
   /* カレンダーの選択肢（2026-10-08: iPhone の LINE の中で .ics が開かず「押しても反応しない」と言われた） */
   .calmenu { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; padding: .55rem; border-radius: 14px; background: var(--w-bg); }
   .calmenu[hidden] { display: none; }
@@ -597,6 +613,7 @@ for (const f of files) {
     return `<section class="panel" id="${g.key}" data-age="${g.key}">
   ${spec.cafesTop ? cafeSec : ''}
   <div class="sec"><p class="kicker">THIS WEEK</p><h2>今週のおでかけ</h2></div>
+  ${goingOn(date) ? '<p class="gohint">行くつもりの催しは「🙋 行く予定」を押してください。行く人の数が分かります（名前は出ません）。</p>' : ''}
   ${now.length ? now.map(({ it, ev }) => card(it, ev, { pick: it.id === spec.pick, age: g.key })).join('') : '<p class="empty">今週は、この年齢向けの催しが少なめです。ほかのタブもご覧ください。</p>'}
   ${spec.cafesTop ? '' : cafeSec}
   ${next.length ? `<div class="sec"><p class="kicker">COMING UP</p><h2>先取り・申込の締切</h2></div>${next.map(({ it, ev }) => card(it, ev, { age: g.key })).join('')}` : ''}
@@ -670,6 +687,37 @@ for (const f of files) {
         });
       }
     });
+    ${goingOn(date) ? `// 行く予定（2026-12-05）。押した数だけを数える。そのブラウザに「押した」を覚えさせ、もう一度押すと取り消し
+    (function () {
+      var URL = ${JSON.stringify(GOING.url || '')}, MIN = 3, ISS = ${JSON.stringify(date)};
+      var boxes = document.querySelectorAll('.going');
+      if (!boxes.length) return;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem('bv_going') || '{}') || {}; } catch (e) {}
+      function save() { try { localStorage.setItem('bv_going', JSON.stringify(mine)); } catch (e) {} }
+      function each(k, f) { for (var i = 0; i < boxes.length; i++) if (boxes[i].getAttribute('data-k') === k) f(boxes[i]); }
+      function paint(box) {
+        var k = box.getAttribute('data-k'), on = !!mine[k], n = +box.getAttribute('data-c') || 0;
+        var b = box.querySelector('.gobtn');
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? '✓ 行く予定' : '🙋 行く予定';
+        box.querySelector('.gocount').textContent = n >= MIN ? n + '人が行く予定' : '';
+      }
+      var keys = [];
+      for (var i = 0; i < boxes.length; i++) { var k0 = boxes[i].getAttribute('data-k'); if (keys.indexOf(k0) < 0) keys.push(k0); paint(boxes[i]); }
+      fetch(URL + '?keys=' + keys.join(',')).then(function (r) { return r.json(); }).then(function (d) {
+        for (var i = 0; i < boxes.length; i++) { var k = boxes[i].getAttribute('data-k'); if (typeof d[k] === 'number') boxes[i].setAttribute('data-c', d[k]); paint(boxes[i]); }
+      }).catch(function () {});
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.gobtn') : null;
+        if (!b) return;
+        var box = b.closest('.going'), k = box.getAttribute('data-k'), d = mine[k] ? -1 : 1;
+        if (d > 0) mine[k] = ISS; else delete mine[k];
+        save();
+        each(k, function (x) { x.setAttribute('data-c', Math.max(0, (+x.getAttribute('data-c') || 0) + d)); paint(x); });
+        try { fetch(URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ k: k, n: box.getAttribute('data-n'), d: d, i: ISS }) }); } catch (err) {}
+      });
+    })();` : ''}
     show(${JSON.stringify(active)});
   })();
   </script>`;
