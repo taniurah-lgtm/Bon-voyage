@@ -288,6 +288,87 @@
     return hits;
   }
 
+  // ---- 行く予定（2026-12-06）-------------------------------------------------
+  // オーナー「行く予定ボタンは年齢別だけでなく、カレンダーとも連携してほしい」。
+  // 年齢別ページと同じ鍵（ev.gk）・同じ数・同じ「押した」の記憶（localStorage の bv_going）。
+  // 置き場所は「カレンダーに追加」の並びの先頭（カードを縦に伸ばさない。幅の狭い画面では絵だけ）。終わった日・日程が未確定のものには出さない
+  var GO = null;   // { url, min } … mount の opts.going
+  function goBtnHTML(ev) {
+    if (!GO || !ev.gk || ev.tentative || !(ev.dates || []).length) return '';
+    return '<button class="bvc-btn bvc-go" type="button" data-k="' + esc(ev.gk) + '" data-n="' + esc(ev.name) + '"' +
+      ' aria-pressed="false" aria-label="行く予定（' + esc(ev.name) + '）" title="行く予定"' +
+      ' data-goatcounter-click="' + esc('行く予定(カレンダー)｜' + ev.name) + '">' +
+      '<img src="/assets/brand/mascot-tanuki-go.png" width="24" height="24" alt="">' +
+      '<span class="bvc-golabel">行く予定</span><span class="bvc-gon" aria-hidden="true"></span></button>';
+  }
+  function setupGoing(root) {
+    var counts = {}, asked = {}, mine = {}, timer = null, toastT = null;
+    try { mine = JSON.parse(localStorage.getItem('bv_going') || '{}') || {}; } catch (e) { /* 覚えられなくても動く */ }
+    function save() { try { localStorage.setItem('bv_going', JSON.stringify(mine)); } catch (e) { /* 同上 */ } }
+    function paint(b) {
+      var k = b.getAttribute('data-k'), on = !!mine[k], n = counts[k] || 0;
+      b.setAttribute('aria-pressed', String(on));
+      var g = b.querySelector('.bvc-gon');
+      if (g) g.textContent = n >= GO.min ? String(n) : '';
+      b.setAttribute('title', (on ? '行く予定に入っています（もう一度押すと取り消し）' : '行く予定') + (n >= GO.min ? '・' + n + '人が行く予定' : ''));
+    }
+    function paintAll() {
+      var bs = root.querySelectorAll('.bvc-go'), need = [];
+      for (var i = 0; i < bs.length; i++) {
+        var k = bs[i].getAttribute('data-k');
+        paint(bs[i]);
+        if (!asked[k] && need.indexOf(k) < 0) need.push(k);
+      }
+      // 数は、画面に出たぶんだけ聞く（URL が長くなりすぎないよう 40 件ずつ）
+      for (var j = 0; j < need.length; j += 40) ask(need.slice(j, j + 40));
+    }
+    function ask(keys) {
+      keys.forEach(function (k) { asked[k] = 1; });
+      fetch(GO.url + '?keys=' + keys.join(','))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          keys.forEach(function (k) { if (typeof d[k] === 'number') counts[k] = d[k]; });
+          var bs = root.querySelectorAll('.bvc-go');
+          for (var i = 0; i < bs.length; i++) paint(bs[i]);
+        })
+        .catch(function () { /* 数が取れなくても、押すことはできる */ });
+    }
+    function toast(msg) {
+      var t = document.querySelector('.bvc-gotoast');
+      if (!t) { t = document.createElement('p'); t.className = 'bvc-gotoast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+      t.textContent = msg; t.hidden = false;
+      clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3200);
+    }
+    // 日を選ぶ・絞り込むたびにカードが描き直される。新しく出たボタンに色と数を付ける
+    if (window.MutationObserver) {
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) {
+          for (var j = 0; j < ms[i].addedNodes.length; j++) {
+            var nd = ms[i].addedNodes[j];
+            if (nd.nodeType === 1 && (nd.classList.contains('bvc-go') || nd.querySelector('.bvc-go'))) {
+              clearTimeout(timer); timer = setTimeout(paintAll, 0); return;
+            }
+          }
+        }
+      }).observe(root, { childList: true, subtree: true });
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.bvc-go');
+      if (!b) return;
+      var k = b.getAttribute('data-k'), d = mine[k] ? -1 : 1;
+      if (d > 0) mine[k] = 'cal'; else delete mine[k];
+      save();
+      counts[k] = Math.max(0, (counts[k] || 0) + d);
+      var bs = root.querySelectorAll('.bvc-go');
+      for (var i = 0; i < bs.length; i++) if (bs[i].getAttribute('data-k') === k) paint(bs[i]);
+      toast(d > 0 ? '行く予定に入れました。3人以上になると、ボタンに人数が出ます' : '行く予定を取り消しました');
+      try {
+        fetch(GO.url, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ k: k, n: b.getAttribute('data-n'), d: d, i: '' }) });
+      } catch (err) { /* 送れなくても画面は変わる */ }
+    });
+    paintAll();
+  }
+
   function cardHTML(ev, date, opt) {
     var hName = (opt && opt.hName) || 'h5';   // 予定名の見出しの深さ（置かれ方で変わる）
     var past = opt && opt.past;
@@ -351,7 +432,11 @@
     var subLinks =
       (ev.mapq ? '<a class="bvc-btn bvc-btn-sub" href="' + esc(mapURL(ev.mapq)) + '" target="_blank" rel="noopener">📍 地図</a>' : '') +
       (safeURL(ev.url) ? '<a class="bvc-btn bvc-btn-sub" href="' + esc(safeURL(ev.url)) + '" target="_blank" rel="noopener">🔗 公式</a>' : '');
-    var links = past ? subLinks : addBtns + allBtn + subLinks;
+    // 行く予定は並びの先頭（「行く」と決めて → カレンダーに入れる、の順）。幅が足りるので、カードの行は増えない。
+    // 枠が複数あるとき（午前の部／午後の部…）は枠のボタンが幅いっぱいなので、地図・公式のうしろに置く（そこなら行が増えない）
+    var links = past ? subLinks
+      : slots.length > 1 ? addBtns + allBtn + subLinks + goBtnHTML(ev)
+      : goBtnHTML(ev) + addBtns + allBtn + subLinks;
     var dl = ev.deadline
       ? '<p class="bvc-deadline">⏳ 申込 ' + esc(fmtDay(ev.deadline.date)) + ' まで</p>'
       : '';
@@ -447,6 +532,7 @@
 
   function mount(root, data, opts) {
     opts = opts || {};
+    GO = opts.going && opts.going.url ? { url: opts.going.url, min: opts.going.min || 3 } : null;
     // 見出しは飛ばさない。月＝hTag、日や節＝その1つ下、予定名＝さらに1つ下。
     // 公開ページは上に h2 が無いので月を h2 にする（h1→h3 は飛びになる）。
     var lv = opts.monthLevel === 2 ? 2 : 3;
@@ -663,6 +749,7 @@
     syncAgeUI();
     renderDeadlines();
     render();
+    if (GO) setupGoing(root);
     if (hashDay && selected === hashDay[1]) setTimeout(function () { $day.scrollIntoView({ block: 'start' }); }, 0);
 
     root.addEventListener('click', function (e) {

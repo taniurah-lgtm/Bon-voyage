@@ -15,6 +15,7 @@
 import { navSub } from './lib/nav.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { publicUrl } from './lib/city-site.mjs';
+import { GOING, goKey, GOING_MIN } from './lib/going.mjs';
 
 const IN = 'data/events.json';
 const OUT = 'docs/homepage/calendar.html';
@@ -65,6 +66,8 @@ const catOf = (e) => {
 
 const stripInternal = (e) => {
   const out = { ...e, cat: catOf(e) };
+  // 「行く予定」の鍵（年齢別ページと同じ。台帳IDから作る）。数を数える先があるときだけ
+  if (GOING.url && e.id) out.gk = goKey(e.id);
   for (const k of INTERNAL) delete out[k];
   out.url = publicUrl(out.url); // 市のサイトの障害の間は、開かないURLを出さない（lib/city-site.mjs）
   const c = sanitizeContact(out.contact);
@@ -342,6 +345,8 @@ fetch('/data/events-public.json', { cache: 'no-cache' })
       // この頁は見出しが h1 だけ（一覧の h2 はJSが動くと隠れる）。月の見出しを h3 に
       // すると h1→h3 の飛びになるので h2 で出す。
       monthLevel: 2,
+      // 🆕 2026-12-06「行く予定」ボタン（年齢別ページと同じ数。オーナー「カレンダーとも連携してほしい」）。url が空なら出ない
+      going: ${JSON.stringify(GOING.url ? { url: GOING.url, min: GOING_MIN } : null)},
     });
     if (data && data.events && data.events.length) {
       document.querySelector('.fallback').hidden = true;

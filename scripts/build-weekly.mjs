@@ -39,18 +39,16 @@ import { navSub } from './lib/nav.mjs';
 import { INVITE_CSS, inviteCard, latestIssue } from './lib/line-invite.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { esc } from './lib/gate.mjs';
-import { createHash } from 'node:crypto';
+import { GOING, goKey, GOING_MIN } from './lib/going.mjs';
 
 // 🆕 2026-12-05 オーナー「年齢別の各イベントに『行く予定』ボタンを」（12/9号から）。
 //    data/going.json: { "url": "https://script.google.com/macros/s/…/exec", "from": "2026-12-09" }
 //    url が空なら、ボタンは出さない（数を数える先は scripts/gas/going-counter.gs）。
 //    鍵は台帳IDから作る12文字（ページに台帳IDを出さない）。同じ催しは号をまたいで同じ鍵＝数が続く
-const GOING = existsSync('data/going.json') ? JSON.parse(readFileSync('data/going.json', 'utf8')) : {};
 const goingOn = (date) => Boolean(GOING.url) && date >= (GOING.from || '9999-12-31');
 // 手を上げるホンドタヌキの親子（ぼんぼやのマスコット。2026-12-05 オーナーが Gemini で描いたもの。原画 docs/homepage/assets/brand/mascot-tanuki-hai-512.png。
 // ボタン用は 78px（26px の3倍。いまは 30px で表示）。同じ画像なので、ページで1回だけ読まれる）
 const GO_ICON = '<img src="/assets/brand/mascot-tanuki-go.png" width="26" height="26" alt="" decoding="async">';
-const goKey = (id) => createHash('sha256').update('bv-going:' + id).digest('hex').slice(0, 12);
 
 const SRC_DIR = 'reports/free/web';
 const OUT_DIR = 'docs/homepage/week';
@@ -694,7 +692,7 @@ for (const f of files) {
     });
     ${goingOn(date) ? `// 行く予定（2026-12-05）。押した数だけを数える。そのブラウザに「押した」を覚えさせ、もう一度押すと取り消し
     (function () {
-      var URL = ${JSON.stringify(GOING.url || '')}, MIN = 3, ISS = ${JSON.stringify(date)};
+      var URL = ${JSON.stringify(GOING.url || '')}, MIN = ${GOING_MIN}, ISS = ${JSON.stringify(date)};
       var btns = document.querySelectorAll('button.go');
       if (!btns.length) return;
       var mine = {};
