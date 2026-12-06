@@ -172,7 +172,7 @@
 <main class="wrap">
   <section class="oc">
     <p class="oc-n">小平市子育て情報</p>
-    <p class="oc-m">LINEオープンチャット・ニックネームで参加できます</p>
+    <p class="oc-m">LINEのオープンチャットです。ニックネームで参加できます</p>
     <div class="lv-bs">
       <a class="lv-btn" href="https://line.me/ti/g2/n-vzXDi4y8l_1MDHL9CbUsw0WOdx8CJ08YfBMA" target="_blank" rel="noopener">オープンチャットに参加する</a>
       <a class="lv-btn alt subJoin" href="#" target="_blank" rel="noopener" hidden>おでかけのサブトーク</a>
@@ -183,9 +183,10 @@
     <summary class="cf-h"><span class="cf-n"><h2>使い方</h2></span><span class="chev" aria-hidden="true"></span></summary>
     <div class="cf-b">
       <ul class="kids">
-        <li>オープンチャットで出た質問と答えを、話題ごとにまとめています。それぞれ「〇月ごろの声」です</li>
-        <li>下のボタンで、話題をしぼれます</li>
-        <li>お名前は出していません。「載せないで」は、オープンチャットか通信のLINEでお知らせください。すぐに外します</li>
+        <li>話題のボタンか、ことばで探せます</li>
+        <li>質問を押すと、答えが開きます</li>
+        <li>「〇月ごろの声」は、その話が出た時期です</li>
+        <li>載せてほしくない話は、オープンチャットか通信のLINEでお知らせください。すぐに外します</li>
       </ul>
     </div>
   </details>
@@ -195,23 +196,22 @@
     <div class="cf-b">
       <p class="kh">載せること</p>
       <ul class="kids">
-        <li>オープンチャットで出た質問と答えのうち、ほかの家庭にも役立つこと</li>
-        <li>場所・時間・料金・手続きなど、ほかの家庭がそのまま役立てられること</li>
-        <li>施設やお店の名前と、キッズスペース・個室・駐車場などの条件</li>
+        <li>ほかの家庭にも役立つ質問と答え（場所・時間・料金・手続きなど）</li>
+        <li>施設やお店の名前と、キッズスペース・個室・駐車場などの設備</li>
       </ul>
       <p class="kh">載せないこと</p>
       <ul class="kids">
-        <li>お名前やニックネーム、ご本人やご家庭が分かること</li>
-        <li>病院・保育園・幼稚園・学校・教室・お店の評判（良いことも、そうでないことも）</li>
-        <li>事件やうわさ、不審者の話（防犯は、市や警察の案内をご覧ください）</li>
+        <li>お名前やニックネームなど、だれの話か分かること</li>
+        <li>病院・園・学校・教室・お店の評判（良いことも、悪いことも）</li>
+        <li>事件やうわさ、不審者の話（防犯の情報は、市や警察の案内をご覧ください）</li>
         <li>選挙や政治の話</li>
-        <li>子育てと関係のない話や、その場かぎりの話</li>
+        <li>子育てに関係のない話、その場かぎりの話</li>
         <li>お店やサービスの宣伝、人が写った写真</li>
       </ul>
       <p class="kh">載せかた</p>
       <ul class="kids">
-        <li>文はそのまま写さず、言い直しています</li>
-        <li>料金や受付の時期など、変わりやすいことには「〇月ごろの声」と付けています。出かける前・申し込む前に、公式のページでご確認ください</li>
+        <li>トークの文はそのまま写さず、言い直しています</li>
+        <li>料金や受付の時期などは変わることがあります。出かける前・申し込む前に、公式のページでご確認ください</li>
         <li>公式のページが見つかったものには、リンクを付けています</li>
         <li>「載せないで」と言われたら、すぐに外します</li>
       </ul>
@@ -224,24 +224,24 @@
     <a href="/week/{{ISSUE}}/pre/"><span aria-hidden="true">🧒</span>未就学の子</a>
     <a href="/week/{{ISSUE}}/elem/"><span aria-hidden="true">🎒</span>小学生</a>
   </div>
-  <p class="issue">{{ISSUE_LABEL}}</p>
+  <p class="issue">ぼんぼやーじゅ通信 {{ISSUE_LABEL}}</p>
 
   <h2 class="sec">みんなの声のまとめ</h2>
   <div class="srch">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-    <input id="q" type="search" placeholder="ことばでさがす（例: 駐車場、歯医者、認証）" aria-label="まとめを、ことばでさがす" autocomplete="off">
+    <input id="q" type="search" placeholder="ことばで探す（例: 駐車場、歯医者、認証）" aria-label="まとめを、ことばで探す" autocomplete="off">
   </div>
   <!--CHIPS-->
 <!--FAQ-->
 
-  <p class="none" id="noHit" hidden>見つかりませんでした。ことばを変えるか、オープンチャットで聞いてみてください。</p>
+  <p class="none" id="noHit" hidden>見つかりませんでした。ほかのことばで探すか、オープンチャットで聞いてみてください。</p>
 
   <div class="ask">
-    <p><b>声を教えてください</b>行ってみてよかったこと、知っておくと助かることを、オープンチャットで。</p>
+    <p><b>あなたの声も聞かせてください</b>知っておくと助かること、ほかの家庭にも役立ちそうなことを、オープンチャットで。</p>
     <a class="lk" href="https://line.me/ti/g2/n-vzXDi4y8l_1MDHL9CbUsw0WOdx8CJ08YfBMA" target="_blank" rel="noopener">オープンチャットへ</a>
   </div>
 
-  <p class="about">LINEオープンチャット「小平市子育て情報」（管理人さんが運営）と、ぼんぼやーじゅ通信（小平市民活動支援センター あすぴあ 登録団体 第254号）が、いっしょにやっています。</p>
+  <p class="about">このページは、LINEオープンチャット「小平市子育て情報」の管理人さんと相談して、ぼんぼやーじゅ通信（小平市民活動支援センター あすぴあ 登録団体 第254号）がまとめています。</p>
 </main>
 
 <footer>

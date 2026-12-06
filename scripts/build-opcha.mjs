@@ -50,7 +50,7 @@ const card = (it) => {
   const c = catOf[it.cat];
   const links = (it.links || []).map((l) => `<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
   const foot = it.check || links
-    ? `\n      <div class="cf-f">${it.check ? '<span class="chk">くわしくは公式でご確認ください</span>' : ''}${links ? `<span class="acts">${links}</span>` : ''}</div>`
+    ? `\n      <div class="cf-f">${it.check ? '<span class="chk">詳しくは公式のページでご確認ください</span>' : ''}${links ? `<span class="acts">${links}</span>` : ''}</div>`
     : '';
   return `  <details class="cf" data-cat="${esc(it.cat)}">
     <summary class="cf-h"><span class="cf-n"><span class="catl">${c.icon} ${esc(c.name)}</span><h2>${esc(it.q)}</h2><span class="mo">${esc(it.when)}の声</span></span><span class="chev" aria-hidden="true"></span></summary>
