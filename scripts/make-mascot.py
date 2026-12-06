@@ -6,8 +6,9 @@
 
   出力:
     docs/print/mascot-src/<名前>.webp                  元の絵（公開しない）
-    docs/homepage/assets/brand/mascot-tanuki-<名前>.png      横900px・背景を透明に（紙・LINE画像用）
-    docs/homepage/assets/brand/mascot-tanuki-<名前>-360.png  横360px（ページ用）
+    docs/print/mascot/mascot-tanuki-<名前>.png      横900px・背景を透明に（月刊誌などの紙用）
+    docs/print/mascot/mascot-tanuki-<名前>-360.png  横360px（小さく置くとき）
+  ★2026-12-06 オーナー「いまは月刊誌のためのストック。ホームページに使うかは今後考える」→ 公開のフォルダ（docs/homepage）には置かない
 
   背景の白は、絵の外側からつながっている白だけを透明にする（目・おなか・新聞などの中の白は残る）。
   使い分けは docs/mascots.md。新しい絵を足したら、そこに1行足す。
@@ -20,6 +21,7 @@ from PIL import Image
 src, name = sys.argv[1], sys.argv[2]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(f'{ROOT}/docs/print/mascot-src', exist_ok=True)
+os.makedirs(f'{ROOT}/docs/print/mascot', exist_ok=True)
 ext = os.path.splitext(src)[1].lower() or '.png'
 keep = f'{ROOT}/docs/print/mascot-src/{name}{ext}'
 if os.path.abspath(src) != keep:
@@ -98,6 +100,6 @@ def save(img, w, path):
     img.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(path, optimize=True)
     return img.size
 
-a = save(out, 900, f'{ROOT}/docs/homepage/assets/brand/mascot-tanuki-{name}.png')
-b = save(out, 360, f'{ROOT}/docs/homepage/assets/brand/mascot-tanuki-{name}-360.png')
+a = save(out, 900, f'{ROOT}/docs/print/mascot/mascot-tanuki-{name}.png')
+b = save(out, 360, f'{ROOT}/docs/print/mascot/mascot-tanuki-{name}-360.png')
 print(f'  ✓ mascot-tanuki-{name}.png {a[0]}x{a[1]} / -360.png {b[0]}x{b[1]}（切り出し {bbox}）')
