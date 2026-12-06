@@ -74,7 +74,11 @@ const spans = (spec.spans || []).map((s) => {
   for (const id of s.ids) { const e = byId.get(id); if (!e) problems.push(`${s.key}: ${id} が公開データに無い`); else if (e.pr) problems.push(`${s.key}: PR の催し`); }
   for (const k of ['name', 'place', 'cost', 'time']) textCheck(`${s.key}.${k}`, s[k] || '');
   const g = s.nomap ? null : (s.geo ? { lat: s.geo[0], lng: s.geo[1] } : GEO[s.ids[0]]);
-  return { ...s, geo: g && g.lat ? { lat: g.lat, lng: g.lng } : null };
+  // 期間（公開データの span の from〜to。複数の催しをまとめたものは、いちばん早い日〜いちばん遅い日）
+  const rs = s.ids.map((id) => byId.get(id)?.span).filter((x) => x && x.from && x.to);
+  if (!rs.length) problems.push(`${s.key}: 期間（span）が公開データに無い`);
+  const from = rs.map((x) => x.from).sort()[0], to = rs.map((x) => x.to).sort().pop();
+  return { ...s, from, to, geo: g && g.lat ? { lat: g.lat, lng: g.lng } : null };
 });
 for (const p of spec.picks || []) { if (!items.some((it) => it.id === p.id)) problems.push(`今月の3つ: ${p.id} が一覧に無い`); textCheck(`今月の3つ ${p.id}`, p.text); }
 if (problems.length) { console.error('🔴 載せられないものがあります:\n  ' + problems.join('\n  ')); process.exit(1); }
@@ -94,15 +98,27 @@ for (let i = 0; i < lead; i++) cells.push(null);
 for (let d = 1; d <= days; d++) cells.push(d);
 while (cells.length % 7) cells.push(null);
 const onDay = (d) => { const iso = `${month}-${String(d).padStart(2, '0')}`; return items.filter((it) => it.dates.includes(iso)); };
+// 12/6 オーナー「期間中ずっと は、カレンダーの中に帯で入れてしまいましょう」→ 週ごとに、日付の行・帯の行・催しの行の3段
+const iso = (d) => `${month}-${String(d).padStart(2, '0')}`;
+const COLW = ['17.5%', '13%', '13%', '13%', '13%', '13%', '17.5%'];
 const calRows = [];
 for (let r = 0; r < cells.length / 7; r++) {
-  calRows.push('<tr>' + cells.slice(r * 7, r * 7 + 7).map((d, c) => {
-    if (!d) return `<td class="out"></td>`;
-    const list = onDay(d);
-    return `<td class="${c === 0 ? 'sun' : c === 6 ? 'sat' : ''}"><span class="dn">${d}</span>${list.length ? `<ul>${list.map((it) => `<li><i>${it.n}</i>${esc(it.short)}</li>`).join('')}</ul>` : ''}</td>`;
-  }).join('') + '</tr>');
+  const wk = cells.slice(r * 7, r * 7 + 7);
+  const cls = (d, c) => [!d ? 'out' : '', c === 0 ? 'sun' : c === 6 ? 'sat' : ''].filter(Boolean).join(' ');
+  calRows.push(`<tr class="dr">${wk.map((d, c) => `<td class="${cls(d, c)}">${d ? `<span class="dn">${d}</span>` : ''}</td>`).join('')}</tr>`);
+  const segs = [];
+  for (const sp of spans) {
+    const cols = wk.map((d, c) => (d && iso(d) >= sp.from && iso(d) <= sp.to ? c : -1)).filter((c) => c >= 0);
+    if (!cols.length) continue;
+    const a = cols[0], b = cols[cols.length - 1], n = b - a + 1;
+    const end = sp.to.startsWith(month) ? `〜${md(sp.to)}` : `〜${md(sp.to)}`;
+    const nm = sp.short || sp.name, bare = nm.replace(/（[^）]*）/g, '');
+    const label = n >= 3 ? `${nm}（${end}${sp.time ? '・' + sp.time : ''}）` : n === 2 ? `${bare}（${end}）` : bare;
+    segs.push(`<div class="bd b${esc(sp.key)}" style="grid-column:${a + 1}/${b + 2};grid-row:${segs.length + 1}"><i>${esc(sp.key)}</i><span>${esc(label)}</span></div>`);
+  }
+  if (segs.length) calRows.push(`<tr class="br"><td colspan="7"><div class="bg" style="grid-template-rows:repeat(${segs.length},2.9mm)">${wk.map((d, c) => `<div class="bgc${d ? '' : ' out'}" style="grid-column:${c + 1}"></div>`).join('')}${segs.join('')}</div></td></tr>`);
+  calRows.push(`<tr class="ir">${wk.map((d, c) => { const list = d ? onDay(d) : []; return `<td class="${cls(d, c)}">${list.length ? `<ul>${list.map((it) => `<li><i>${it.n}</i>${esc(it.short)}</li>`).join('')}</ul>` : ''}</td>`; }).join('')}</tr>`);
 }
-const spanHtml = spans.map((s) => `<div class="sp"><i class="k">${esc(s.key)}</i><div><b>${esc(s.name)}</b><span>${esc([s.period, s.time, s.place, s.cost].filter(Boolean).join('・'))}</span></div></div>`).join('');
 const pickHtml = (spec.picks || []).map((p) => {
   const it = items.find((x) => x.id === p.id);
   const ds = it.dates.map((d) => `${md(d)}(${wd(d)})`).join('・');
@@ -111,7 +127,7 @@ const pickHtml = (spec.picks || []).map((p) => {
 
 // ── 裏: 地図（駅と線路の略図） ──────────────────
 const B = spec.map?.bounds || { w: 139.428, e: 139.546, s: 35.697, n: 35.763 };
-const MW = 112; // mm
+const MW = 100; // mm
 const KX = 90.4, KY = 111.0; // 1度あたりのkm（北緯35.7度）
 const MH = +(MW * ((B.n - B.s) * KY) / ((B.e - B.w) * KX)).toFixed(1);
 const px = (lng) => +(((lng - B.w) / (B.e - B.w)) * MW).toFixed(2);
@@ -187,6 +203,7 @@ void scaleBar;
 const noMap = [...items.filter((x) => !x.geo).map((x) => `${x.n} ${x.place}`), ...spans.filter((s) => !s.geo).map((s) => `${s.key} ${s.place}`)];
 
 // ── 裏: 一覧 ──────────────────────────────────
+const spanList = spans.map((sp) => `<li class="spn"><i class="k b${esc(sp.key)}">${esc(sp.key)}</i><div><p class="l1"><b>${esc(sp.period)}</b> ${esc(sp.time || '')}　${esc(sp.name)}</p><p class="l2">${esc([sp.place, sp.cost].filter(Boolean).join('・'))}</p></div></li>`).join('');
 const listHtml = items.map((it) => {
   const ds = it.dates.map((d) => `${md(d)}(${wd(d)})`).join('・');
   return `<li><i>${it.n}</i><div><p class="l1"><b>${esc(ds)}</b> ${esc(it.time)}　${esc(it.name)}</p><p class="l2">${esc(it.place)}・${esc(it.cost)} ${ageMarks(it.e)}</p></div></li>`;
@@ -214,13 +231,26 @@ h2 small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:
 .badge{position:relative;width:31mm;flex:none}
 .badge img{width:31mm;display:block}
 .badge .bt{position:absolute;left:30%;top:62%;width:40%;height:20%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:#7A5444;line-height:1}
-.badge .bt b{font-size:12pt}.badge .bt small{font-size:7pt;font-weight:700;margin-top:.3mm}
+.badge .bt b{font-size:12pt;white-space:nowrap}.badge .bt small{font-size:7pt;font-weight:700;margin-top:.3mm}
 .cal{display:flex;flex-direction:column;gap:1.2mm}
 .cal table{width:100%;border-collapse:collapse;table-layout:fixed}
 .cal th{font-family:"Zen Maru Gothic",sans-serif;font-size:8pt;font-weight:900;color:#5C6B77;padding:.6mm 0;background:#F1ECE2}
 .cal th.sun{color:#C8553D}.cal th.sat{color:#2F6FA3}
 .cal col.we{width:17.5%}.cal col.wd{width:13%}
-.cal td{border:.25mm solid #E3DACB;vertical-align:top;height:26.5mm;padding:.8mm 1mm;background:#fff;overflow:hidden}
+.cal td{border-left:.25mm solid #E3DACB;border-right:.25mm solid #E3DACB;vertical-align:top;padding:0 1mm;background:#fff;overflow:hidden}
+.cal tr.dr td{border-top:.25mm solid #E3DACB;padding-top:.7mm;height:4.6mm}
+.cal tr.ir td{border-bottom:.25mm solid #E3DACB;padding-bottom:.9mm;padding-top:.8mm;height:11mm}
+.cal tr.br td{padding:0;border-left:.25mm solid #E3DACB;border-right:.25mm solid #E3DACB}
+.bg{display:grid;grid-template-columns:${COLW.join(' ')};row-gap:.35mm;position:relative}
+.bgc{grid-row:1/-1;border-left:.25mm solid #E3DACB;background:#fff}.bgc:first-child{border-left:0}.bgc.out{background:#F4F0E8}
+.bd{position:relative;z-index:1;margin:0 .6mm;display:flex;align-items:center;gap:.8mm;border-radius:1.8mm;padding:0 1.2mm 0 .4mm;font-size:6.5pt;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;color:#2A3A47}
+.bd i{flex:none;font-style:normal;width:2.6mm;height:2.6mm;border-radius:.8mm;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:6.5pt}
+.bd span{overflow:hidden;text-overflow:clip}
+.bA{background:#FBE3DC}.bA i,i.k.bA{background:#C8553D}
+.bB{background:#DCEFEF}.bB i,i.k.bB{background:#3B8F94}
+.bC{background:#E1E6F3}.bC i,i.k.bC{background:#4A5F9E}
+.bD{background:#F7EBCB}.bD i,i.k.bD{background:#B2862A}
+.bE{background:#E3F0DA}.bE i,i.k.bE{background:#5E8A4E}
 .cal td.out{background:#F4F0E8}
 .cal td.sun .dn{color:#C8553D}.cal td.sat .dn{color:#2F6FA3}
 .dn{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:10pt;line-height:1;color:#3A4A57;margin-bottom:.6mm}
@@ -228,10 +258,6 @@ h2 small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:
 .cal li{display:flex;gap:.7mm;font-size:7pt;line-height:1.2;font-weight:700;color:#2A3A47}
 .cal li i,.pk i,.lst li>i{flex:none;font-style:normal;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;background:#C8553D;color:#fff}
 .cal li i{min-width:3.4mm;height:3.4mm;font-size:6.5pt;padding:0 .5mm;margin-top:.1mm}
-.spans .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 3mm;margin-top:1.2mm}
-.sp{display:flex;gap:1.5mm;align-items:flex-start;font-size:7.5pt;line-height:1.4}
-.sp i.k{flex:none;font-style:normal;width:4.2mm;height:4.2mm;border-radius:1mm;background:#469197;color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:7.5pt;display:inline-flex;align-items:center;justify-content:center}
-.sp b{display:block;font-size:8pt}.sp span{color:#4A5A66}
 .picks .row{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm;margin-top:1.2mm}
 .pk{background:#fff;border:.35mm solid #EADFD3;border-radius:3mm;padding:2mm 2.4mm;display:flex;flex-direction:column;gap:.8mm}
 .pk-h{display:flex;align-items:center;gap:1.2mm}
@@ -256,6 +282,7 @@ h2 small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:
 .lst ol{list-style:none;columns:2;column-gap:4mm;margin-top:1.2mm}
 .lst li{break-inside:avoid;display:flex;gap:1.3mm;padding:.5mm 0;border-bottom:.2mm solid #EFE8DC}
 .lst li>i{min-width:4.4mm;height:4.4mm;font-size:7.5pt;padding:0 .7mm;margin-top:.2mm}
+.lst li>i.k{border-radius:1mm}
 .lst .l1{font-size:8pt;line-height:1.35;font-weight:700}
 .lst .l1 b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:#7A5444}
 .ags{white-space:nowrap}
@@ -263,8 +290,8 @@ h2 small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:
 .lst .l2{font-size:7.2pt;line-height:1.35;color:#5C6B77}
 .ft{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 .qb{display:flex;align-items:center;gap:2mm;background:#fff;border:.35mm solid #EADFD3;border-radius:3mm;padding:1mm 2mm}
-.qb img.m{height:18.5mm;width:auto;flex:none}
-.qb img.q{width:18mm;height:18mm;flex:none}
+.qb img.m{height:16.5mm;width:auto;flex:none}
+.qb img.q{width:17mm;height:17mm;flex:none}
 .qb p{font-size:7.5pt;line-height:1.5;color:#3A4A57}
 .qb p b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:9.5pt;color:#2A4B67;margin-bottom:.4mm}
 .colo{font-size:7pt;line-height:1.55;color:#5C6B77;border-top:.25mm solid #E3DACB;padding-top:1.2mm}
@@ -280,13 +307,12 @@ const omote = `<div class="page omote">
     <div class="badge"><img src="${mascot('kanban')}" alt=""><span class="bt"><b>${M}月号</b><small>${Y}</small></span></div>
   </header>
   <section class="cal">
-    <h2>${M}月のカレンダー<small>数字は、裏の一覧と地図の番号です</small></h2>
+    <h2>${M}月のカレンダー<small>数字とA〜Eは、裏の一覧と地図の番号です。帯は期間中ずっと</small></h2>
     <table><colgroup><col class="we"><col class="wd"><col class="wd"><col class="wd"><col class="wd"><col class="wd"><col class="we"></colgroup>
       <tr>${WD.map((w, i) => `<th class="${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</th>`).join('')}</tr>
       ${calRows.join('\n      ')}
     </table>
   </section>
-  <section class="spans"><h2>期間中ずっと<small>A〜E は、裏の地図にも</small></h2><div class="grid">${spanHtml}</div></section>
   <section class="picks"><h2>今月の3つ</h2><div class="row">${pickHtml}</div></section>
 </div>`;
 const ura = `<div class="page ura">
@@ -299,7 +325,7 @@ const ura = `<div class="page ura">
       <div><b>地図にないもの</b><ul>${noMap.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
     </div>
   </div>
-  <section class="lst"><h2>${M}月の催し<small>日付の順。👶赤ちゃん 🧒未就学 🎒小学生（◎ぴったり ○だいじょうぶ △ひと工夫）</small></h2><ol>${listHtml}</ol></section>
+  <section class="lst"><h2>${M}月の催し<small>日付の順。👶赤ちゃん 🧒未就学 🎒小学生（◎ぴったり ○だいじょうぶ △ひと工夫）</small></h2><ol>${listHtml}${spanList}</ol></section>
   <div class="ft">
     <div class="qb"><img class="m" src="${mascot('otodoke')}" alt=""><p><b>毎週水曜の朝に、LINEで</b>今週末のおでかけを、赤ちゃん・未就学・小学生の年齢別に。友だち追加で届きます（無料）</p><img class="q" src="../../../homepage/assets/qr/f-clinic.svg" alt=""></div>
     <div class="qb"><img class="q" src="../qr-calendar.svg" alt=""><p><b>カレンダーは毎日更新</b>この紙を刷ったあとに決まった催しや、中止・変更も、ホームページのカレンダーで</p><img class="m" src="${mascot('sumaho')}" alt=""></div>
@@ -331,7 +357,7 @@ for (const [f, png] of [['omote.html', 'omote.png'], ['ura.html', 'ura.png']]) {
       const b = e.getBoundingClientRect(); if (b.height > 0) maxB = Math.max(maxB, b.bottom);
       if (e.children.length === 0 && e.textContent.trim() && !(e.closest('svg'))) { const fs = parseFloat(getComputedStyle(e).fontSize); if (fs < minFont) { minFont = fs; minTxt = e.textContent.trim().slice(0, 12); } }
     });
-    pg.querySelectorAll('.cal td,.pk,.qb,.sp').forEach((e) => { if (e.scrollHeight - e.clientHeight > 1 || e.scrollWidth - e.clientWidth > 1) boxOver++; });
+    pg.querySelectorAll('.cal td,.pk,.qb,.bd').forEach((e) => { if (e.scrollHeight - e.clientHeight > 1 || e.scrollWidth - e.clientWidth > 1) { boxOver++; console.log('溢れ', e.className, e.textContent.slice(0, 20)); } });
     pg.querySelectorAll('img').forEach((i) => { if (!i.complete || !i.naturalWidth) broken++; });
     return { over: pg.scrollHeight - pg.clientHeight, gapMm: (pr.bottom - maxB) / (96 / 25.4), minPt: minFont * 0.75, minTxt, boxOver, broken };
   });
