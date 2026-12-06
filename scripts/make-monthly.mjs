@@ -399,7 +399,7 @@ html.k body,html.k .page{background:#fff !important}
 html.k .page *{color:#000 !important;box-shadow:none !important;text-shadow:none !important;border-color:#000 !important}
 html.k .page *:not(svg):not(svg *){background:transparent !important}
 html.k .cal li i,html.k .pk i,html.k .lst li>i{border:.25mm solid #000;line-height:1}
-html.k .page .cal .bd{border:.2mm solid #000;background:#fff !important}
+html.k .page .cal .bd{border:0;background:#fff !important}  /* 12/6 オーナー「帯は黒で囲わなくていい」（白い地は、列の線を帯の下に隠すため） */
 html.k .bd i{border:.2mm solid #000}
 html.k .lst li{border-bottom:.15mm dotted #000}
 html.k .pk,html.k .qb{border:.25mm solid #000}
