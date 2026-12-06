@@ -54,6 +54,7 @@ const PAGES = [
   ['/ai/', ['#copy', '.q']],
   ['/entei.html', ['.en', '#soon']],
   ['/cafe.html', ['.cf', '.cf-t']],
+  ['/opcha.html', ['details.cf[data-cat]', '#q', '.chips button']],
   ['/teirei.html', ['.pl', '#soon .day']],
   ['/tokushoho.html', ['body']],
 ];

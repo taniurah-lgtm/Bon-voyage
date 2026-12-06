@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- オプチャ「小平市子育て情報」とのコラボページの型（2026-12-06）。node scripts/build-opcha.mjs が data/opcha-faq.json から docs/homepage/opcha.html を組む。直すのはこのファイルとデータ（opcha.html は組み直すと上書きされる） -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>小平の子育てオープンチャット｜ぼんぼやーじゅ通信</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="LINEオープンチャット「小平市子育て情報」で出た話を、保育園・病院・手続き・学校・おでかけ・お祝い・暮らしの話題ごとにまとめました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bonvoya.nicomaru.tokyo/opcha.html">
+<meta property="og:title" content="小平の子育てオープンチャット">
+<meta property="og:description" content="オープンチャット「小平市子育て情報」で出た話を、話題ごとにまとめました。">
+<meta property="og:image" content="https://bonvoya.nicomaru.tokyo/assets/hero-park.jpg">
+<meta property="og:locale" content="ja_JP">
+<link rel="stylesheet" href="/assets/bv-tokens.css">
+<link rel="stylesheet" href="/assets/bv-nav.css">
+<script src="/assets/analytics.js" defer></script>
+<style>
+
+  :root { --map-ground:#F6F2EA; --kid-dot:#C98A3A; }
+  main { padding: 1.2rem 0 1rem; }
+  .ghead-in { padding-top: 1.4rem; padding-bottom: 1.2rem; }
+  .ghead h1 { font-size: clamp(1.45rem, 4.8vw, 2rem); margin-bottom: .35rem; }
+  .ghead .sub { font-size: .92rem; line-height: 1.75; }
+  .lead { color: var(--ink-soft); font-size: .86rem; line-height: 1.75; margin-bottom: 1rem; }
+  .lead b { color: var(--ink); }
+  h2.sec { font-family: var(--maru); font-weight: 800; font-size: 1.12rem; margin: 1.6rem 0 .6rem; }
+  h2.sec:first-child { margin-top: .4rem; }
+
+  /* カフェマップ */
+  .emap { margin: 0 0 .5rem; }
+  .nb { display: flex; justify-content: space-between; gap: .5rem; font-size: .68rem; color: var(--ink-faint); line-height: 1.4; }
+  .nb-top { margin-bottom: .55rem; }
+  .nb-bot { justify-content: center; margin-top: .3rem; }
+  .frame { position: relative; border: 2px solid var(--line-strong); border-radius: 14px; background: var(--map-ground); padding: .55rem .4rem .45rem; }
+  .frame-l { position: absolute; top: -.75em; left: .8rem; background: var(--ground); padding: 0 .4rem; font-family: var(--maru); font-weight: 800; font-size: .76rem; color: var(--ink-soft); line-height: 1.4; }
+  .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 5px; }
+  .cell { min-height: 46px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3px 2px; line-height: 1.2; }
+  .cf-t { background: var(--surface); border: 1.5px solid var(--marigold); box-shadow: 0 1px 0 var(--line-strong); text-decoration: none; color: var(--ink); }
+  .cf-t:hover, .cf-t:focus-visible { background: var(--marigold-wash); }
+  .cf-t b { font-family: var(--maru); font-weight: 800; font-size: clamp(10px, 2.7vw, 14px); letter-spacing: -.02em; word-break: keep-all; }
+  .cf-t.long b { font-size: clamp(8.5px, 2.3vw, 13px); letter-spacing: -.04em; }
+  .st { border: 1px dashed var(--ink-faint); color: var(--ink-soft); font-size: clamp(8px, 2.1vw, 11px); letter-spacing: -.05em; white-space: nowrap; overflow: hidden; }
+  @media (max-width: 340px) { .st { white-space: normal; } }
+  .st span::before { content: ""; display: block; width: 1.6em; height: 2px; margin: 0 auto 3px; background: var(--ink-faint); border-radius: 2px; }
+  .mapcap { font-size: .78rem; color: var(--ink-soft); line-height: 1.7; margin-top: .45rem; }
+  .mapcap b { color: var(--ink); }
+
+  /* お店ごと */
+  .cf { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-soft); margin-bottom: .6rem; scroll-margin-top: 96px; }
+  .cf-h { display: flex; align-items: center; gap: .6rem; padding: .85rem 1.05rem; cursor: pointer; list-style: none; border-radius: var(--radius-sm); }
+  .cf-h::-webkit-details-marker { display: none; }
+  .cf-h:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 2px; }
+  .cf-n { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .05rem; }
+  .cf h2 { font-family: var(--maru); font-weight: 800; font-size: 1.02rem; margin: 0; line-height: 1.45; }
+  .area { font-size: .78rem; color: var(--ink-faint); }
+  .tgs { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+  .tg { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 8px; background: var(--marigold-wash); color: var(--marigold-ink); }
+  .ic { width: 18px; height: 18px; flex: none; }
+  .tic { width: 14px; height: 14px; margin-top: 2px; color: var(--marigold-ink); }
+  .cf-t.dim { opacity: .28; }
+  .filt { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .8rem; }
+  .filt button { font: inherit; display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 700; min-height: 44px; padding: 0 .8rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+  .filt button .ic { width: 16px; height: 16px; color: var(--marigold-ink); }
+  .filt button small { font-size: .7rem; color: var(--ink-faint); font-weight: 700; }
+  .filt button[aria-pressed="true"] { background: var(--sky-deep); border-color: var(--sky-deep); color: var(--on-sky); }
+  .filt button[aria-pressed="true"] .ic, .filt button[aria-pressed="true"] small { color: var(--on-sky); }
+  .filt button:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 2px; }
+  .filt-none { font-size: .86rem; color: var(--ink-soft); margin-bottom: .8rem; }
+  .chev { flex: none; width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--line-strong); position: relative; }
+  .chev::before { content: ""; position: absolute; left: 50%; top: 45%; width: 8px; height: 8px; border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: translate(-50%, -50%) rotate(45deg); transition: transform .15s; }
+  .cf[open] .chev::before { transform: translate(-50%, -25%) rotate(-135deg); }
+  .cf[open] .cf-h { border-bottom: 1px solid var(--line); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+  .cf-b { padding: .8rem 1.05rem .8rem; }
+  @media (prefers-reduced-motion: reduce) { .chev::before { transition: none; } }
+  .kvs { display: grid; gap: .12rem; margin-bottom: .6rem; }
+  .kv { display: flex; gap: .6rem; font-size: .84rem; line-height: 1.6; }
+  .kv .k { flex: none; width: 3.2em; color: var(--ink-faint); font-size: .78rem; padding-top: .08rem; }
+  .kv .v { min-width: 0; }
+  .kh { font-family: var(--maru); font-weight: 800; font-size: .84rem; margin-bottom: .25rem; }
+  .kids { list-style: none; margin: 0 0 .55rem; padding: 0; display: grid; gap: .2rem; }
+  .kids li { position: relative; padding-left: 1rem; font-size: .88rem; line-height: 1.65; }
+  .kids li::before { content: ""; position: absolute; left: .15rem; top: .62em; width: 6px; height: 6px; border-radius: 999px; background: var(--kid-dot); }
+  .more { font-size: .82rem; color: var(--ink-soft); background: var(--surface-2); border-radius: 8px; padding: .4rem .65rem; margin-bottom: .45rem; line-height: 1.65; }
+  .uns { font-size: .8rem; color: var(--ink-soft); line-height: 1.65; margin-bottom: .2rem; }
+  .uns b { display: block; font-size: .74rem; color: var(--ink-faint); font-weight: 700; }
+  .cf-f { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; margin-top: .7rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+  .chk { font-size: .72rem; color: var(--ink-faint); line-height: 1.6; }
+  .acts { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
+  .lk { display: inline-flex; align-items: center; min-height: 44px; font-size: .78rem; font-weight: 700; text-decoration: none; color: var(--link-ink); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 .75rem; background: var(--surface); white-space: nowrap; }
+
+  .ask { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; margin-top: 1.2rem; padding: .85rem 1rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .ask p { flex: 1 1 15rem; font-size: .86rem; line-height: 1.75; color: var(--ink-soft); }
+  .ask p b { display: block; font-family: var(--maru); font-weight: 800; color: var(--ink); font-size: .95rem; }
+  .ask .lk { flex: none; }
+  .about { font-size: .82rem; color: var(--ink-soft); line-height: 1.8; margin-top: 1.4rem; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 0; }
+  .nav-pills a { font-family: var(--maru); font-weight: 700; font-size: .84rem; text-decoration: none; color: var(--sky-deep); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: .4rem .9rem; }
+  [hidden] { display: none !important; }
+
+  .lv-slim { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; margin: .6rem 0 0; padding: .55rem .8rem; border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--line); font-size: .82rem; line-height: 1.6; color: var(--ink-soft); }
+  .lv-slim span { white-space: normal; }
+  .lv-slim a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: #00853A; color: #fff !important; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .lv-card { margin: 1.4rem 0; padding: 1.1rem 1.1rem 1rem; border-radius: 16px; background: var(--surface-2); border: 1px solid rgba(0,133,58,.35); }
+  .lv-card h2, .lv-card .lv-h { font-family: var(--maru); font-weight: 800; font-size: 1.02rem; line-height: 1.45; margin: 0 0 .4rem; }
+  .lv-card p { margin: 0 0 .75rem; font-size: .88rem; line-height: 1.75; color: var(--ink-soft); }
+  .lv-bs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+  .lv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .4rem 1.4rem; border-radius: 999px; background: #00853A; color: #fff !important;
+    font-weight: 800; font-size: .95rem; text-decoration: none; box-shadow: 0 4px 14px rgba(0,133,58,.25); }
+  .lv-peek { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; font-size: .86rem; color: var(--link-ink); }
+  .lv-note { display: block; margin-top: .55rem; font-size: .74rem; color: var(--ink-soft); }
+  @media (max-width: 480px) { .lv-btn { width: 100%; } }
+
+
+
+  /* オプチャのページ（2026-12-06 下書き）: カフェ情報・幼稚園だよりと同じ部品。説明は「使い方」のプルダウンにまとめる */
+  .oc { margin: .2rem 0 1.1rem; padding: 1rem 1.05rem; border-radius: 16px; background: var(--surface); border: 1px solid rgba(0,133,58,.35); box-shadow: var(--shadow-soft); }
+  .oc-n { font-family: var(--maru); font-weight: 800; font-size: 1rem; line-height: 1.5; margin: 0 0 .15rem; }
+  .oc-m { font-size: .78rem; color: var(--ink-faint); margin: 0 0 .7rem; }
+  .oc .lv-bs { gap: .5rem; }
+  .lv-btn.alt { background: var(--surface); color: #00853A !important; border: 2px solid #00853A; box-shadow: none; }
+  .how .cf-h h2 { font-size: .98rem; }
+  .how .cf-b .kids { margin-bottom: .7rem; }
+  .pills3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .45rem; }
+  .pills3 a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; min-height: 64px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line-strong); text-decoration: none; color: var(--ink); font-family: var(--maru); font-weight: 800; font-size: .9rem; line-height: 1.3; text-align: center; padding: .4rem .3rem; }
+  .pills3 a span { font-size: 1.3rem; }
+  .issue { font-size: .76rem; color: var(--ink-faint); margin: .35rem 0 0; }
+  .none { font-size: .86rem; color: var(--ink-soft); background: var(--surface-2); border-radius: 12px; padding: .7rem .9rem; margin: 0; }
+  .mo { display: inline-flex; align-items: center; height: 24px; padding: 0 .55rem; border-radius: 999px; background: var(--sky-wash); color: var(--sky-deep); font-size: .74rem; font-weight: 800; margin-top: .3rem; align-self: flex-start; }
+  .mihon { display: inline-block; font-size: .7rem; font-weight: 800; color: #fff; background: var(--ink-faint); border-radius: 6px; padding: 0 .4rem; margin-left: .4rem; vertical-align: 2px; }
+  .vo li { font-size: .9rem; }
+  .vo li small { display: block; font-size: .74rem; color: var(--ink-faint); }
+  @media (max-width: 360px) { .pills3 a { font-size: .8rem; } }
+
+
+  .chips { display:flex; flex-wrap:wrap; gap:.35rem; margin:0 0 .8rem; }
+  .chips button { font: inherit; display:inline-flex; align-items:center; gap:.25rem; font-size:.8rem; font-weight:700; min-height:40px; padding:0 .75rem; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-soft); cursor:pointer; }
+  .chips button small { font-size:.7rem; color:var(--ink-faint); }
+  .chips button[aria-pressed="true"] { background:var(--sky-deep); border-color:var(--sky-deep); color:var(--on-sky); }
+  .chips button[aria-pressed="true"] small { color:var(--on-sky); }
+  .cf-n .catl { font-size:.74rem; color:var(--ink-faint); }
+  .how + .how { margin-top: -.1rem; }
+  .srch { position: relative; margin: 0 0 .6rem; }
+  .srch svg { position: absolute; left: .85rem; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--ink-faint); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+  .srch input { width: 100%; min-height: 48px; padding: 0 .9rem 0 2.5rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font: inherit; font-size: 16px; color: var(--ink); }
+  .srch input:focus { outline: 2px solid var(--sky-deep); outline-offset: 1px; }
+  .srch input::placeholder { color: var(--ink-faint); font-size: .86rem; }
+</style>
+</head>
+<body>
+
+<nav class="bvnav" aria-label="サイト内">
+  <div class="bvnav-in">
+    <a class="bvnav-brand" href="/">ぼんぼやーじゅ通信</a>
+    <div class="bvnav-links">
+      <a href="/" class="bv-hide-sm">通信について</a>
+      <a class="bvnav-cta" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener">LINE<span class="bv-lg">で受け取る</span></a>
+    </div>
+  </div>
+  <div class="bvnav-sub"><div class="bvnav-sub-in"><a href="/calendar.html"><span aria-hidden="true">📅</span>カレンダー</a><a href="/map.html"><span aria-hidden="true">🗺️</span>マップ</a><a href="/school.html"><span aria-hidden="true">🎒</span>スクールガイド</a><a href="/cafe.html"><span aria-hidden="true">☕</span>カフェ情報</a><a href="/entei.html"><span aria-hidden="true">🏫</span>幼稚園だより</a><a href="/teirei.html"><span aria-hidden="true">📚</span>児童館・図書館</a></div></div>
+</nav>
+<header class="ghead">
+  <div class="ghead-in">
+    <h1><span>小平の</span><span>子育て</span><span>オープンチャット</span></h1>
+    <p class="sub"><span>オープンチャットで出た話を、</span><span>話題ごとにまとめました。</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="oc">
+    <p class="oc-n">小平市子育て情報</p>
+    <p class="oc-m">LINEオープンチャット・ニックネームで参加できます</p>
+    <div class="lv-bs">
+      <a class="lv-btn" href="https://line.me/ti/g2/n-vzXDi4y8l_1MDHL9CbUsw0WOdx8CJ08YfBMA" target="_blank" rel="noopener">オープンチャットに参加する</a>
+      <a class="lv-btn alt subJoin" href="#" target="_blank" rel="noopener" hidden>おでかけのサブトーク</a>
+    </div>
+  </section>
+
+  <details class="cf how" id="howto">
+    <summary class="cf-h"><span class="cf-n"><h2>使い方</h2></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids">
+        <li>オープンチャットで出た質問と答えを、話題ごとにまとめています。それぞれ「〇月ごろの声」です</li>
+        <li>下のボタンで、話題をしぼれます</li>
+        <li>お名前は出していません。「載せないで」は、オープンチャットか通信のLINEでお知らせください。すぐに外します</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="cf how" id="rule">
+    <summary class="cf-h"><span class="cf-n"><h2>載せること・載せないこと</h2></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <p class="kh">載せること</p>
+      <ul class="kids">
+        <li>オープンチャットで出た質問と答えのうち、ほかの家庭にも役立つこと</li>
+        <li>場所・時間・料金・手続きなど、ほかの家庭がそのまま役立てられること</li>
+        <li>施設やお店の名前と、キッズスペース・個室・駐車場などの条件</li>
+      </ul>
+      <p class="kh">載せないこと</p>
+      <ul class="kids">
+        <li>お名前やニックネーム、ご本人やご家庭が分かること</li>
+        <li>病院・保育園・幼稚園・学校・教室・お店の評判（良いことも、そうでないことも）</li>
+        <li>事件やうわさ、不審者の話（防犯は、市や警察の案内をご覧ください）</li>
+        <li>選挙や政治の話</li>
+        <li>子育てと関係のない話や、その場かぎりの話</li>
+        <li>お店やサービスの宣伝、人が写った写真</li>
+      </ul>
+      <p class="kh">載せかた</p>
+      <ul class="kids">
+        <li>文はそのまま写さず、言い直しています</li>
+        <li>料金や受付の時期など、変わりやすいことには「〇月ごろの声」と付けています。出かける前・申し込む前に、公式のページでご確認ください</li>
+        <li>公式のページが見つかったものには、リンクを付けています</li>
+        <li>「載せないで」と言われたら、すぐに外します</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 class="sec">今週のおでかけ</h2>
+  <div class="pills3">
+    <a href="/week/2026-12-02/baby/"><span aria-hidden="true">👶</span>赤ちゃん</a>
+    <a href="/week/2026-12-02/pre/"><span aria-hidden="true">🧒</span>未就学の子</a>
+    <a href="/week/2026-12-02/elem/"><span aria-hidden="true">🎒</span>小学生</a>
+  </div>
+  <p class="issue">12/2(水)号</p>
+
+  <h2 class="sec">みんなの声のまとめ</h2>
+  <div class="srch">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="ことばでさがす（例: 駐車場、歯医者、認証）" aria-label="まとめを、ことばでさがす" autocomplete="off">
+  </div>
+  <div class="chips" role="group" aria-label="話題でしぼる"><button type="button" data-f="all" aria-pressed="true">すべて<small>35</small></button><button type="button" data-f="hoiku" aria-pressed="false"><span aria-hidden="true">🏫</span>保育園・幼稚園・学童<small>7</small></button><button type="button" data-f="byoin" aria-pressed="false"><span aria-hidden="true">🏥</span>病院・歯医者・健診<small>3</small></button><button type="button" data-f="tetsuzuki" aria-pressed="false"><span aria-hidden="true">📝</span>手続き・相談・お金<small>3</small></button><button type="button" data-f="gakko" aria-pressed="false"><span aria-hidden="true">🎒</span>学校・習い事<small>4</small></button><button type="button" data-f="odekake" aria-pressed="false"><span aria-hidden="true">🌳</span>おでかけ・遊び場<small>5</small></button><button type="button" data-f="oiwai" aria-pressed="false"><span aria-hidden="true">🎉</span>お祝い・行事<small>4</small></button><button type="button" data-f="kurashi" aria-pressed="false"><span aria-hidden="true">🛒</span>お店・暮らし<small>9</small></button></div>
+  <details class="cf" data-cat="hoiku">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🏫 保育園・幼稚園・学童</span><h2>1歳4月の認可保育園は入りやすい？</h2><span class="mo">2026年11月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>1歳クラスは大激戦。両親フルタイム（100点）でも、何園書いても落ちる人が多いと市役所で聞いた、という声</li><li>点数が同じときは、前の年の住民税が少ない順と聞いた、という声。生まれ月や、両親の育休の取り方で変わることがある</li><li>0歳4月は、1歳4月より入りやすいと聞いた、という声</li><li>市役所では「できるだけたくさん書いて」と言われた、という声と、無理なく通える園だけにした、という声の両方がありました</li><li>令和9年度の第一次の申込人数が、11月30日に市のページに出ています</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://www.city.kodaira.tokyo.jp/kurashi/files/113038/113038/att_0000013.pdf" target="_blank" rel="noopener">令和9年度 第一次の申込人数（市・PDF）</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="hoiku">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🏫 保育園・幼稚園・学童</span><h2>認可に落ちたら？（認証保育所・定期利用）</h2><span class="mo">2026年11月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>認証保育所は、早めに見学して申し込んでおく（キャンセル待ちもできる）とよい、という声</li><li>2歳クラスで「定期利用保育」の案内が来て通えている、という声。3歳からは定期利用の制度がない</li><li>3歳で転園するとき、認証や定期利用、連携園のない園に通っていると加点がつくと市役所で聞いた、という声</li><li>B型の認証保育所は、保育の必要性がなくても預けられる、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="hoiku">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🏫 保育園・幼稚園・学童</span><h2>認可外（認証）保育所の補助は？</h2><span class="mo">2026年10月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>0〜2歳でも、保育の必要性があるかどうかで上限の違う補助がある（金額は入園のしおりに載っている）、という声</li><li>保育料はいったん園に払い、半年分ずつ市から振り込まれる（5月と11月）、という声</li><li>小規模保育（地域型保育事業）は認可の一種で、申込は市へ、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="hoiku">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🏫 保育園・幼稚園・学童</span><h2>申込の書類（就労証明書・マイナンバーのコピー）</h2><span class="mo">2026年10〜11月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>就労証明書の様式は、こども家庭庁のページからもダウンロードできると保育課で聞いた、という声</li><li>本人確認は写真つきの書類の表面を1枚、マイナンバーの確認は世帯全員分のカードの裏面（番号の面）を貼った、という声。電話で確かめた人も</li><li>就労証明書の、はじめから斜線が引いてある欄は書かなくてよかった、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://www.cfa.go.jp/policies/hoiku/shugyoshomeisho" target="_blank" rel="noopener">就労証明書の様式（こども家庭庁）</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="hoiku">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🏫 保育園・幼稚園・学童</span><h2>保留（非内定）の通知はいつ届く？</h2><span class="mo">2026年11月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>毎月25日ごろに発送され、家に届くのは27〜28日ごろだった、という声。土日をはさむと遅れる</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="hoiku">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🏫 保育園・幼稚園・学童</span><h2>入園したあと、働く時間を減らすと退園？</h2><span class="mo">2026年6月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>しおりには、点数が下がると退園と書いてある、という声</li><li>1年間は申込のときの働き方を続けて、と保育課で聞いた、という声</li><li>人によって聞いた話が違うので、保育課に確かめるのが確実、という声が多くありました</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="hoiku">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🏫 保育園・幼稚園・学童</span><h2>学童クラブの申込は？</h2><span class="mo">2026年10月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>来年度（新1年生）の申込は、先着順ではなく、期間内に申し込む形、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="byoin">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🏥 病院・歯医者・健診</span><h2>子どもが行きやすい歯医者は？</h2><span class="mo">2026年9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>名前が出ていた歯科: みかみ歯科（鷹の台駅前）、新小平えんどう歯科クリニック（新小平駅・青梅街道駅）、はなここどもの歯のクリニック（花小金井）、優歯科クリニック、なかじま歯科医院、なお歯科クリニック</li><li>キッズスペースがある、診療のあとにガチャガチャができる、という声が複数の歯科でありました</li><li>クリーニングだけの予約は、歯科によって数か月先になることがある、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="byoin">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🏥 病院・歯医者・健診</span><h2>健診でもらえる絵本は？</h2><span class="mo">2026年9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>絵本は3〜4か月児健診でもらえる（2冊から選べた）、という声。3歳児健診ではない</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="byoin">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🏥 病院・歯医者・健診</span><h2>子どものインフルエンザ予防接種の助成</h2><span class="mo">2026年9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>子どものインフルエンザ予防接種の助成が始まった、という声（市のページで案内）</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://www.city.kodaira.tokyo.jp/kurashi/129/129995.html" target="_blank" rel="noopener">子どものインフルエンザ予防接種（市）</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="tetsuzuki">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">📝 手続き・相談・お金</span><h2>育児時短就業給付金はいつ振り込まれる？</h2><span class="mo">2026年11月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>4月に復帰して、初回は8月下旬にハローワーク（職業安定所）から振り込まれた、という声</li><li>条件から外れた月は、とくに連絡がないこともある。会社にも確かめるとよい、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="tetsuzuki">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">📝 手続き・相談・お金</span><h2>ふたご・みつごの家庭のつながり</h2><span class="mo">2026年9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>小平市のふたごの会がある（Instagram）、という声</li><li>萩山の子ども家庭支援センターで、ふたご・みつごの集まりがある（おたよりに日程）、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://fukushi.unchusha.com/kodomokatei_kodaira/otayori/202610.pdf" target="_blank" rel="noopener">子ども家庭支援センターのおたより（2026年10月・PDF）</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="tetsuzuki">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">📝 手続き・相談・お金</span><h2>保活のことを、ほかの親に聞きたい</h2><span class="mo">2026年11月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>地域センターの「こども広場」の赤ちゃん向けの集まりで、保活の経験がある親から話を聞けた、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://bonvoya.nicomaru.tokyo/teirei.html" target="_blank" rel="noopener">児童館・図書館・こども広場の予定（ぼんぼやーじゅ通信）</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="gakko">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🎒 学校・習い事</span><h2>就学時健診の流れは？</h2><span class="mo">2026年8〜9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>親子で教室を回って検査を受け、最後に親と子が別々の部屋に分かれる（30分ほど）。親は配られた書類を読んだり書いたりする、という声</li><li>全体で1〜2時間ほど。受付の20分前に着いて30番目くらいだった、という声</li></ul>
+    </div>
+  </details>
+  <details class="cf" data-cat="gakko">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🎒 学校・習い事</span><h2>算数セットの名前つけは？</h2><span class="mo">2026年9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>算数のブロックと計算カードに名前を書いた。はがれないようにすれば、名前シールでよかった学校もある、という声</li></ul>
+    </div>
+  </details>
+  <details class="cf" data-cat="gakko">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🎒 学校・習い事</span><h2>学校のことで相談したいとき</h2><span class="mo">2026年8月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>市の教育相談室で、いじめや不登校のことを相談できる（土曜の電話相談の日もある）</li><li>学校に行きづらい子のための「あゆみ教室」が元気村おがわの2階にある、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://www.city.kodaira.tokyo.jp/kurashi/022/022308.html" target="_blank" rel="noopener">あゆみ教室（市）</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="gakko">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🎒 学校・習い事</span><h2>ピアノや絵の教室をさがしたい</h2><span class="mo">2026年6〜8月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>いくつか体験してから、子どもと一緒に決めた、という声が多くありました</li><li>小平の習い事は、年齢・ジャンル・駅から探せるスクールガイドにまとめています</li></ul>
+      <div class="cf-f"><span class="acts"><a class="lk" href="https://bonvoya.nicomaru.tokyo/school.html" target="_blank" rel="noopener">スクールガイド（ぼんぼやーじゅ通信）</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="odekake">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🌳 おでかけ・遊び場</span><h2>夏の水あそび・プール（7〜8月）</h2><span class="mo">2026年7〜8月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>名前が出ていた場所: 所沢サクラタウンの水あそび場、東久留米の落合川、狭山スキー場のウォーターフェス、西武園ゆうえんちのプール、柳泉園（室内プール・幼児用あり）、東京サマーランド、府中市郷土の森のプール、リコパ（東大和）のウォーターパーク、多摩六都科学館（暑い日の室内）</li><li>郷土の森のプールは予約制。幼児用・流れるプールがあった、という声</li><li>リコパのウォーターパークは時間制。大きい滑り台は3歳から、ミニプールは小さめ。土日は朝から並ぶことも、という声</li><li>狭山スキー場のウォーターフェスは、ウォータースライダーなどに身長か年齢の制限がある、という声</li><li>市内の一部の公園で、夏に花火ができた（市の案内）</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="odekake">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🌳 おでかけ・遊び場</span><h2>立川の花火（7月）が見える場所</h2><span class="mo">2026年7月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>ららぽーと立川の屋上駐車場やフードコートのあたりから見える、と聞いた、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="odekake">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🌳 おでかけ・遊び場</span><h2>吉祥寺のハロウィンパレード（10月）</h2><span class="mo">2026年9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>コースは、事前にレターパックで届く用紙で分かる、という声</li><li>2026年からバリアフリーのコースができた。ベビーカーならそのコースがよい、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="odekake">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🌳 おでかけ・遊び場</span><h2>元気村おがわの駐車場は？</h2><span class="mo">2026年10月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>建物の正面に4〜5台と、前の三角の駐車場に停められる、という声</li><li>保育スペースを使うときに三角の駐車場が埋まっていたら、スタッフに連絡すればほかも使えると聞いた、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="odekake">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🌳 おでかけ・遊び場</span><h2>オナモミ（ひっつきむし）が取れる場所</h2><span class="mo">2026年10月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>第十一小学校の裏の道で見つけた、という声。グリーンロードや、多摩湖の近くの狭山公園にもありそう、という声</li></ul>
+    </div>
+  </details>
+  <details class="cf" data-cat="oiwai">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🎉 お祝い・行事</span><h2>お宮参り・七五三の神社</h2><span class="mo">2026年10〜11月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>名前が出ていた神社: 熊野宮（小平駅の近く）、小平神明宮（境内に写真室がある）、田無神社、東伏見稲荷神社</li><li>熊野宮は、こぐま館のLINEから予約でき、衣装のレンタルや写真も一緒に予約できる、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://kumanogu.com/" target="_blank" rel="noopener">熊野宮</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="oiwai">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🎉 お祝い・行事</span><h2>七五三・誕生日の写真館</h2><span class="mo">2026年7月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>名前が出ていた写真館: まめフォト（東久留米）、スタジオコフレ（小平スタジオ・武蔵野スタジオ）、スタジオセフィロ（航空公園の近く・出張撮影も）、ハッピーフォトスタジオ（立川にも店舗）、TABLEAU（立川）、STUDIO TAKANO、たまひよの写真館（立川）</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://coffret-p.jp/studio/kodaira" target="_blank" rel="noopener">スタジオコフレ 小平スタジオ</a><a class="lk" href="https://www.39selfiro.com/" target="_blank" rel="noopener">スタジオセフィロ</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="oiwai">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🎉 お祝い・行事</span><h2>個室でお祝いの食事をしたい</h2><span class="mo">2026年7月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>大野家: 魚料理。和室の個室がある、という声</li><li>橙や: 掘りごたつの個室。駐車場は無料で12台、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://www.daidaiyaudon.com/" target="_blank" rel="noopener">橙や</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="oiwai">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🎉 お祝い・行事</span><h2>親戚が集まるときの仕出し弁当</h2><span class="mo">2026年11月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>藤乃: うなぎもつけられる、という声</li><li>兼六（武蔵小金井）: カタログから注文。子ども用の弁当もあった。値段は問い合わせを、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="kurashi">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🛒 お店・暮らし</span><h2>子どものヘアカット</h2><span class="mo">2026年10月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>もこ（小川駅東口から7分）: ちょこっとカット1,200円、キッズカット2,000円。店の中にキッズスペース、という声</li><li>サンキューカット東村山店: カットのみ1,350円。100cm以下の子は車のいすに座れる、という声</li><li>1歳の髪を、ひざに乗せたまま切ってくれる美容室がある、という声（東大和）</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="kurashi">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🛒 お店・暮らし</span><h2>証明写真・パスポートの写真（赤ちゃん・幼児）</h2><span class="mo">2026年8月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>パスポートセンターで撮れた、という声</li><li>白い壁の前でスマホで撮って、コンビニで証明写真のサイズに印刷した、という声。赤ちゃんは白いバスタオルの上に寝かせて撮った</li></ul>
+    </div>
+  </details>
+  <details class="cf" data-cat="kurashi">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🛒 お店・暮らし</span><h2>ベビー用品のリユース</h2><span class="mo">2026年9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>ふくちゃんリユスタ八王子: 道をはさんで駐車場が5〜6台。服が中心で、ベビーカーなどの大きい物は少なめ、という声</li><li>ベビーカーなどの大きい物は、キッズネクスト（立川）や、ブックオフ・トレジャーファクトリーなどのほうが多い、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="kurashi">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🛒 お店・暮らし</span><h2>ネットスーパー・宅配</h2><span class="mo">2026年9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>イオンのネットスーパー（Green Beans）: 割引クーポンがよく出る。初回はコードでお得に試せる、という声</li><li>生協: 0歳から入ると配送料が安くなり、特典もあった。重い物や大きい物をまとめて頼む、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="kurashi">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🛒 お店・暮らし</span><h2>駅の駐輪場（小平駅・花小金井駅）</h2><span class="mo">2026年7〜9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>小平駅前の西友の駐輪場: 全体で1時間無料。そのあとは西友側が3時間ごと170円、奥が8時間ごと150円（7月の表示）、という声</li><li>花小金井駅の南口に屋内の駐輪場（1日100円）、という声。北口の屋根つきは、市の駐輪場の地図で確かめられる</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://www.city.kodaira.tokyo.jp/kurashi/files/13467/013467/att_0000003.pdf" target="_blank" rel="noopener">市の駐輪場の地図（PDF）</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="kurashi">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🛒 お店・暮らし</span><h2>防災無線が聞き取れなかったとき</h2><span class="mo">2026年9月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>市のメール配信、LINEのスマート通知（警報）、小平市防災マップのアプリで確かめられる、という声</li><li>LINEのスマート通知は、防災無線より早く届いた、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span><span class="acts"><a class="lk" href="https://apps.apple.com/jp/app/id789620170" target="_blank" rel="noopener">小平市防災マップ（App Store）</a></span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="kurashi">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🛒 お店・暮らし</span><h2>道の倒木などを市に知らせたい</h2><span class="mo">2026年8月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>小平市の公式LINEの通報機能で知らせられる、という声。対応までは数日〜2週間ほどだった</li><li>病院など、市の土地ではない場所は、市が管理していないこともある</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="kurashi">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🛒 お店・暮らし</span><h2>訪問の営業を断るシール</h2><span class="mo">2026年10月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>「訪問営業お断り」のシールを、市役所や出張所で無料でもらえる、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+  <details class="cf" data-cat="kurashi">
+    <summary class="cf-h"><span class="cf-n"><span class="catl">🛒 お店・暮らし</span><h2>静かに勉強できる場所（花小金井）</h2><span class="mo">2026年11月ごろの声</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cf-b">
+      <ul class="kids vo"><li>東部図書館の3階に読書室がある。子ども向けの勉強スペースもある、という声</li></ul>
+      <div class="cf-f"><span class="chk">くわしくは公式でご確認ください</span></div>
+    </div>
+  </details>
+
+  <p class="none" id="noHit" hidden>見つかりませんでした。ことばを変えるか、オープンチャットで聞いてみてください。</p>
+
+  <div class="ask">
+    <p><b>声を教えてください</b>行ってみてよかったこと、知っておくと助かることを、オープンチャットで。</p>
+    <a class="lk" href="https://line.me/ti/g2/n-vzXDi4y8l_1MDHL9CbUsw0WOdx8CJ08YfBMA" target="_blank" rel="noopener">オープンチャットへ</a>
+  </div>
+
+  <p class="about">LINEオープンチャット「小平市子育て情報」（管理人さんが運営）と、ぼんぼやーじゅ通信（小平市民活動支援センター あすぴあ 登録団体 第254号）が、いっしょにやっています。</p>
+</main>
+
+<footer>
+  <div class="fmark">ぼんぼやーじゅ通信</div>
+  <a href="/tokushoho.html">免責事項・個人情報の取り扱い</a><br>
+  © 2026 ぼんぼやーじゅ通信
+</footer>
+
+<script>
+{
+  const SUB_URL = "";
+  document.querySelectorAll('.subJoin').forEach(a => { if (SUB_URL) { a.href = SUB_URL; a.hidden = false; } });
+  const how = document.getElementById('howto');
+  let seen = false;
+  try { seen = localStorage.getItem('bv_opcha_howto') === '1'; } catch (e) {}
+  if (how && !seen) how.open = true;
+  try { localStorage.setItem('bv_opcha_howto', '1'); } catch (e) {}
+  const btns = [...document.querySelectorAll('.chips button')];
+  const cards = [...document.querySelectorAll('details.cf[data-cat]')];
+  const q = document.getElementById('q');
+  const noHit = document.getElementById('noHit');
+  // 全角・半角、カタカナ・ひらがなの違いを気にせずさがせるようにする
+  const norm = s => s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
+  const texts = cards.map(c => norm(c.textContent));
+  let cat = 'all';
+  function apply() {
+    const words = (q.value || '').split(/[\s　]+/).map(norm).filter(Boolean);
+    let n = 0;
+    cards.forEach((c, i) => {
+      const on = (cat === 'all' || c.dataset.cat === cat) && words.every(w => texts[i].includes(w));
+      c.hidden = !on; if (on) n++;
+      if (on && words.length) c.open = true;
+    });
+    noHit.hidden = n > 0;
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    cat = b.dataset.f;
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    apply();
+  }));
+  q.addEventListener('input', apply);
+}
+</script>
+</body>
+</html>

@@ -31,6 +31,10 @@ echo "── 子連れで入りやすいカフェ（カフェ情報）"
 node scripts/build-cafe.mjs
 
 echo
+echo "── オプチャ「小平市子育て情報」とのコラボ（まとめ）"
+node scripts/build-opcha.mjs
+
+echo
 echo "── 児童館・図書館・子育てひろばの定例"
 node scripts/build-teirei.mjs
 

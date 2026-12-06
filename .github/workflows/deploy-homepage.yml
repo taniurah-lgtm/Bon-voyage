@@ -12,6 +12,7 @@ on:
       - "scripts/build-*.mjs"
       - "scripts/build-site.sh"
       - "scripts/lib/**"
+      - "scripts/templates/**"
       - ".github/workflows/deploy-homepage.yml"
   # ★毎日組み直す。
   #   台帳を更新するのは水曜巡回。push だけに頼ると、
