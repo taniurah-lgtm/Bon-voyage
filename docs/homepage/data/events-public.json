@@ -6768,43 +6768,6 @@
    "cat": "fest"
   },
   {
-   "id": "E255",
-   "name": "プレシャスネット「アイシングクッキーで作る“お菓子の家”講座」（吉祥寺）",
-   "dates": [
-    "2026-12-06",
-    "2026-12-13"
-   ],
-   "span": null,
-   "when": "2026年12月6日(日) 9:30／10:30／11:30／12:30、12月13日(日) 9:30／10:30（各回 作業45分＋入れ替え15分。13日は2回だけ）",
-   "rainDates": [],
-   "exceptions": null,
-   "programs": null,
-   "totalDates": 2,
-   "start": "09:30",
-   "end": null,
-   "allDay": false,
-   "timeUncertain": false,
-   "place": "ディグボウル吉祥寺（吉祥寺エクセルホテル東急の地下）・駐車場・駐輪場なし",
-   "mapq": "ディグボウル吉祥寺",
-   "summary": "7枚のクッキーにアイシングをして、チョコやグミなどのお菓子を組み合わせてお菓子の家（ヘクセンハウス）をつくる。完成は縦8.5×横7×奥行き7.5cm。ジンジャーマン・鈴・ツリーの小さなクッキーも飾る。透明の箱つきで持ち帰ってそのまま飾れる",
-   "kidsNote": "",
-   "caution": "",
-   "lastEntry": "",
-   "hours": "",
-   "ages": {
-    "baby": "✕",
-    "pre": "△",
-    "elem": "◎"
-   },
-   "cost": "3,000円",
-   "discount": "",
-   "target": "年齢の記載なし（要確認）。定員は各回5組（席の都合で「申し込んだ子ども＋保護者1人」）。「親子で・お友だち同士で・お一人でも大歓迎」",
-   "url": "https://ameblo.jp/precious-net/entry-12980479757.html",
-   "tentative": false,
-   "deadline": null,
-   "cat": "class"
-  },
-  {
    "id": "E258",
    "name": "小平市凸凹キッズ父親の会「ルー&ミホのメリー・ダダダ・ダーン！」（東村山福祉園）",
    "dates": [
@@ -7712,42 +7675,6 @@
     "raw": "館のフォームから・抽選・締切 12/7(月)必着"
    },
    "cat": "spot"
-  },
-  {
-   "id": "E227",
-   "name": "おやこ広場 mi-ilo「足形アート 1月カレンダーワークショップ」（東小金井・梶野LiNK）",
-   "dates": [
-    "2026-12-22"
-   ],
-   "span": null,
-   "when": "2026年12月22日(火) 10:15〜11:45（最終受付 11:30）",
-   "rainDates": [],
-   "exceptions": null,
-   "programs": null,
-   "totalDates": 1,
-   "start": "10:15",
-   "end": "11:45",
-   "allDay": false,
-   "timeUncertain": false,
-   "place": "梶野LiNK（小金井市梶野町2-7-5・JR中央線 東小金井駅から徒歩8分・無料駐車場あり）",
-   "mapq": "梶野LiNK",
-   "summary": "赤ちゃんの足形で、2027年1月のカレンダーを作る",
-   "kidsNote": "",
-   "caution": "",
-   "lastEntry": "最終受付 11:30",
-   "hours": "",
-   "ages": {
-    "baby": "◎",
-    "pre": "△",
-    "elem": "✕"
-   },
-   "cost": "1枚500円（追加は1枚200円・一家族2枚まで）",
-   "discount": "",
-   "target": "",
-   "url": "https://www.threads.com/@ns__hono/post/DfeoqU8AZZh",
-   "tentative": false,
-   "deadline": null,
-   "cat": "class"
   },
   {
    "id": "E216",

@@ -75,6 +75,9 @@ if (!PREVIEW) list = list.filter((l) => l.verified === true);
 // 🆕 チェーン教室（2026-11-27 オーナー「チェーンだけ外すのはおかしい。読者が公平に選べるように」）。
 // 公式の教室検索で小平市内を1つずつ確かめたもの。1つのチェーンを1行にまとめ、開くと各教室。数えるのは教室ごと
 let chains = data.chains || [];
+// 単発のワークショップ（12/6 オーナー「カレンダーはおでかけ情報だけ。習い事はスクールガイドだけ」→ 日付を書かずに、ガイドの「ワークショップ」の欄に）
+const WORKSHOPS = (data.workshops || []).slice().sort((a, b) => (a.yomi || a.name).localeCompare(b.yomi || b.name, 'ja'));
+for (const w of WORKSHOPS) for (const f of ['id', 'name', 'what', 'where', 'url']) if (!w[f]) problems.push(`ワークショップ ${w.name || w.id}: ${f} が無い`);
 if (!PREVIEW) chains = chains.filter((c) => c.verified === true);
 for (const c of chains) for (const r of c.rooms || []) Object.assign(r, { kind: 'room', genre: c.genre, trial: 'trial' in r ? r.trial : c.trial, ages: r.ages || [] });
 const rooms = chains.flatMap((c) => c.rooms || []);
@@ -286,6 +289,16 @@ function whereHtml(l) {
   if ((w.match(/（/g) || []).length > 1 || w.includes('／')) return nb(`${w}／${area}`);
   return nb(/）$/.test(w) ? w.replace(/）$/, `／${area}）`) : `${w}（${area}）`);
 }
+function wsRow(w) {
+  return `<a class="row ws" id="${esc(w.id)}" href="${esc(w.url)}" target="_blank" rel="noopener" data-goatcounter-click="${esc('ワークショップ｜' + w.name)}">
+      <span class="row-b">
+        <span class="row-n">${esc(w.name)}</span>
+        <span class="row-m"><span class="mt">${esc(w.what)}</span><span class="mt">${SVG.who}<span>${nb(w.who || '（対象は各回のお知らせで）')}</span></span><span class="mt">${SVG.where}<span>${nb(w.where)}</span></span></span>
+        <span class="tr tr-none">日にちは、それぞれのお知らせで</span>
+      </span>
+      ${SVG.out}
+    </a>`;
+}
 function factRow(l) {
   const flag = l.verified !== true ? '<span class="flag">確認中</span>' : '';
   const tl = trialLabel(l.trial);
@@ -472,6 +485,8 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<link rel="
 
   /* ── 一覧 ── */
   .gs { scroll-margin-top: 104px; }
+  .wsec { margin-top: 1.4rem; scroll-margin-top: 104px; }  /* .gs にしない（しぼりこみで、教室の無い欄として隠れてしまう） */
+  .ws-lead { font-size: .82rem; line-height: 1.7; color: var(--ink-soft); margin: 0 0 .5rem; }
   h2.sec { display: flex; align-items: center; gap: .5rem; font-family: var(--maru); font-weight: 800; font-size: 1.1rem; margin: 1.1rem 0 .45rem; }
   h2.sec .gi { width: 32px; height: 32px; padding: 6px; border-radius: 999px; background: var(--surface-2); flex: none; }
   .sec-c { font-size: .78rem; color: var(--ink-soft); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -727,7 +742,13 @@ ${navSub('lessons')}
   <div class="none" id="none" hidden>この条件に合う教室は、まだ載っていません。<br><button type="button" id="reset2">条件をもどす</button></div>
   </div>
   </div>
-
+${WORKSHOPS.length ? `
+  <section class="wsec" id="workshop">
+    <h2 class="sec"><span>ワークショップ（単発）</span><small class="sec-c">${WORKSHOPS.length}件</small></h2>
+    <p class="ws-lead">決まった曜日に通う教室ではなく、イベントや講座で開いているものです。日にち・料金は、それぞれのお知らせでご確認ください。</p>
+    <div class="list">${WORKSHOPS.map(wsRow).join('')}</div>
+  </section>
+` : ''}
   ${inviteCard({ head: '小平の子育て家庭に、毎週水曜の朝にLINEで', body: '週末のおでかけ先や、子ども向けの催し・講座を、年齢別にまとめておとどけしています。どなたでも無料でお読みいただけます。', pos: 'ページの下', issue: latestIssue() })}
 
   <div class="ask">
