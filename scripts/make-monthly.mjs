@@ -228,7 +228,7 @@ h2 small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:
 .hd{display:flex;align-items:stretch;gap:3mm;border-bottom:.6mm solid #469197;padding-bottom:2mm}
 .hd-t{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1mm}
 .to{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:9.5pt;color:#469197;letter-spacing:.03em}
-.brand{font-family:"Mochiy Pop One",sans-serif;font-size:27pt;color:#2A4B67;letter-spacing:.02em;line-height:1.15}
+.brand{font-family:"Kiwi Maru",serif;font-weight:500;font-size:29pt;color:#7A5444;letter-spacing:.03em;line-height:1.15;paint-order:stroke fill;-webkit-text-stroke:.012em currentColor}  /* 12/6 オーナー「この月刊誌は③でよい」＝案内画像の見出しと同じ Kiwi Maru */
 .lead{font-size:8.5pt;line-height:1.55;color:#4A5A66}
 .badge{position:relative;width:31mm;flex:none}
 .badge img{width:31mm;display:block}
