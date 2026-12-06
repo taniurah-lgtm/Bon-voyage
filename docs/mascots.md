@@ -11,6 +11,7 @@
 - 背景を透明にしたもの: `docs/print/mascot/mascot-tanuki-<名前>.png`（横900px）と `-360.png`（横360px）
 - 元の絵: `docs/print/mascot-src/<名前>.webp`
 - 足し方: `python3 scripts/make-mascot.py <元の絵> <名前>` → 下の表に1行足す
+- リソグラフ用（月刊誌の黒版・色版）: `scripts/make-mascot-riso.py <名前>` → `-k.png`（線と網点だけ）・`-ov.png`（線を抜いた塗り）
 
 ## 月刊誌のどこに使うか（案）
 

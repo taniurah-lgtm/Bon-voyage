@@ -20,7 +20,7 @@
  *    書いていないことは（要確認）。宛先は「小平」。
  * ★書体は bash scripts/setup-fonts.sh（Zen Maru Gothic・Zen Kaku Gothic New・Mochiy Pop One・Kiwi Maru）
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
@@ -126,8 +126,9 @@ const pickHtml = (spec.picks || []).map((p) => {
 }).join('');
 
 // ── 裏: 地図（駅と線路の略図） ──────────────────
-const B = spec.map?.bounds || { w: 139.428, e: 139.546, s: 35.697, n: 35.763 };
-const MW = 100; // mm
+// 12/6 オーナー「地図はもう少し右側にもひろげて、凡例の方を小さくして、地図を大きめに」→ 東は東伏見まで・幅140mm
+const B = spec.map?.bounds || { w: 139.428, e: 139.578, s: 35.697, n: 35.763 };
+const MW = 140; // mm
 const KX = 90.4, KY = 111.0; // 1度あたりのkm（北緯35.7度）
 const MH = +(MW * ((B.n - B.s) * KY) / ((B.e - B.w) * KX)).toFixed(1);
 const px = (lng) => +(((lng - B.w) / (B.e - B.w)) * MW).toFixed(2);
@@ -137,6 +138,7 @@ const ST = {
   小川: [35.737516, 139.462842], 新小平: [35.730238, 139.471463], 萩山: [35.74083, 139.476998], 青梅街道: [35.730646, 139.476559],
   東大和市: [35.73289, 139.434521], 田無: [35.727814, 139.540378], 東久留米: [35.760251, 139.534085], 久米川: [35.749785, 139.471858],
   東村山: [35.759889, 139.465953], 国分寺: [35.700243, 139.48031], 武蔵小金井: [35.701108, 139.506789], 東小金井: [35.702188, 139.524679],
+  東伏見: [35.728702, 139.564236], ひばりヶ丘: [35.75171, 139.54525],
 };
 // 線路は駅を結んだ略図（駅の位置は確かめたもの。線の曲がりは描かない）
 const LINES = [
@@ -149,9 +151,9 @@ const LINES = [
   { n: '西武池袋線', c: '#4A7FB0', w: 0.8, p: [[35.764, 139.522], '東久留米', [35.7517, 139.5453]] },
 ];
 const pt = (p) => (typeof p === 'string' ? ST[p] : p);
-const lineSvg = LINES.map((l) => `<polyline points="${l.p.map((q) => { const [la, ln] = pt(q); return `${px(ln)},${py(la)}`; }).join(' ')}" fill="none" stroke="${l.c}" stroke-width="${l.w}" stroke-linecap="round" stroke-linejoin="round"${l.dash ? ` stroke-dasharray="${l.dash}"` : ''} opacity=".75"/>`).join('');
+const lineSvg = LINES.map((l) => `<polyline points="${l.p.map((q) => { const [la, ln] = pt(q); return `${px(ln)},${py(la)}`; }).join(' ')}" fill="none" stroke="${l.c}" stroke-width="${l.w}" stroke-linecap="round" stroke-linejoin="round"${l.dash ? ` stroke-dasharray="${l.dash}"` : ''} opacity=".75" class="rl ${/^JR/.test(l.n) ? 'jr' : 'sb'}${l.dash ? ' dsh' : ''}"/>`).join('');
 // 小金井公園（おおよその広がり）
-const park = (() => { const x1 = px(139.505), x2 = px(139.531), y1 = py(35.7215), y2 = py(35.7115); return `<rect x="${x1}" y="${y1}" width="${(x2 - x1).toFixed(2)}" height="${(y2 - y1).toFixed(2)}" rx="2.5" fill="#DCEBD3"/><text x="${((x1 + x2) / 2).toFixed(2)}" y="${(y2 - 1.2).toFixed(2)}" class="pkl" text-anchor="middle">小金井公園</text>`; })();
+const park = (() => { const x1 = px(139.505), x2 = px(139.531), y1 = py(35.7215), y2 = py(35.7115); return `<rect x="${x1}" y="${y1}" width="${(x2 - x1).toFixed(2)}" height="${(y2 - y1).toFixed(2)}" rx="2.5" fill="#DCEBD3" class="pkr"/><text x="${((x1 + x2) / 2).toFixed(2)}" y="${(y2 - 1.2).toFixed(2)}" class="pkl" text-anchor="middle">小金井公園</text>`; })();
 // 駅名の置き方（近い駅どうしで重ならないように。既定は駅の下のまん中）
 const STL = { 新小平: { dx: -1.6, dy: 0.9, a: 'end' }, 青梅街道: { dx: 1.6, dy: 0.9, a: 'start' }, 鷹の台: { dx: -1.6, dy: 0.9, a: 'end' }, 東大和市: { dx: 0, dy: -2.4 }, 田無: { dx: 0, dy: -2.4 }, 萩山: { dx: 1.6, dy: -0.9, a: 'start' } };
 const STFS = 2.45;
@@ -164,7 +166,7 @@ const stSvg = Object.entries(ST).map(([name, [la, ln]]) => {
   const w = name.length * STFS * 1.0;
   const x1 = a === 'middle' ? tx - w / 2 : a === 'end' ? tx - w : tx;
   obstacles.push({ x1: x - 1.2, x2: x + 1.2, y1: y - 1.2, y2: y + 1.2 }, { x1: x1 - 0.3, x2: x1 + w + 0.3, y1: ty - STFS * 0.85, y2: ty + STFS * 0.2 });
-  return `<rect x="${(x - 1).toFixed(2)}" y="${(y - 1).toFixed(2)}" width="2" height="2" rx=".5" fill="#fff" stroke="#3A4A57" stroke-width=".35"/><text class="stl" x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" text-anchor="${a}">${name}</text>`;
+  return `<rect x="${(x - 1).toFixed(2)}" y="${(y - 1).toFixed(2)}" width="2" height="2" rx=".5" fill="#fff" stroke="#3A4A57" stroke-width=".35" class="stm"/><text class="stl" x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" text-anchor="${a}">${name}</text>`;
 }).join('');
 // 同じ場所の催しは1つの札にまとめる
 const groups = [];
@@ -188,15 +190,15 @@ const pinSvg = groups.map((g) => {
   }
   if (!pos) pos = { cx: x0, cy: y0 - 3.2, box: { x1: 0, x2: 0, y1: 0, y2: 0 } };
   placed.push(pos.box);
-  return `<line x1="${x0}" y1="${y0}" x2="${pos.cx.toFixed(2)}" y2="${pos.cy.toFixed(2)}" stroke="#C8553D" stroke-width=".35"/><circle cx="${x0}" cy="${y0}" r=".8" fill="#C8553D"/>`
-    + `<rect x="${(pos.cx - w / 2).toFixed(2)}" y="${(pos.cy - h / 2).toFixed(2)}" width="${w}" height="${h}" rx="${h / 2}" fill="#C8553D"/>`
+  return `<line x1="${x0}" y1="${y0}" x2="${pos.cx.toFixed(2)}" y2="${pos.cy.toFixed(2)}" stroke="#C8553D" stroke-width=".35" class="pinl"/><circle cx="${x0}" cy="${y0}" r=".8" fill="#C8553D" class="pinc"/>`
+    + `<rect x="${(pos.cx - w / 2).toFixed(2)}" y="${(pos.cy - h / 2).toFixed(2)}" width="${w}" height="${h}" rx="${h / 2}" fill="#C8553D" class="pinr"/>`
     + `<text class="pin" x="${pos.cx.toFixed(2)}" y="${(pos.cy + FS * 0.36).toFixed(2)}" text-anchor="middle">${esc(label)}</text>`;
 }).join('');
 const scaleBar = `<g transform="translate(${(MW - 15).toFixed(1)},${(MH - 3).toFixed(1)})"><line x1="0" y1="0" x2="${(KX * 0 + 11.5).toFixed(1)}" y2="0" stroke="#3A4A57" stroke-width=".4"/><line x1="0" y1="-1" x2="0" y2="0" stroke="#3A4A57" stroke-width=".4"/><line x1="11.5" y1="-1" x2="11.5" y2="0" stroke="#3A4A57" stroke-width=".4"/><text class="stl" x="5.75" y="-1.3" text-anchor="middle">1km</text></g>`;
 // 1km の長さ（mm）
 const KM = MW / ((B.e - B.w) * KX);
 const mapSvg = `<svg class="map" viewBox="0 0 ${MW} ${MH}" width="${MW}mm" height="${MH}mm" xmlns="http://www.w3.org/2000/svg">
-  <rect width="${MW}" height="${MH}" fill="#F7F3EA"/>${park}${lineSvg}${stSvg}${pinSvg}
+  <rect width="${MW}" height="${MH}" fill="#F7F3EA" class="mbg"/>${park}${lineSvg}${stSvg}${pinSvg}
   <g transform="translate(${(MW - KM - 3).toFixed(1)},${(MH - 2.5).toFixed(1)})"><line x1="0" y1="0" x2="${KM.toFixed(2)}" y2="0" stroke="#3A4A57" stroke-width=".4"/><text class="stl" x="${(KM / 2).toFixed(2)}" y="-1.2" text-anchor="middle">1km</text></g>
 </svg>`;
 void scaleBar;
@@ -255,7 +257,7 @@ h2 small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:
 .cal td.sun .dn{color:#C8553D}.cal td.sat .dn{color:#2F6FA3}
 .dn{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:10pt;line-height:1;color:#3A4A57;margin-bottom:.6mm}
 .cal ul{list-style:none;display:flex;flex-direction:column;gap:.5mm}
-.cal li{display:flex;gap:.7mm;font-size:7pt;line-height:1.2;font-weight:700;color:#2A3A47}
+.cal li{display:flex;gap:.6mm;letter-spacing:-.01em;font-size:7pt;line-height:1.2;font-weight:700;color:#2A3A47}
 .cal li i,.pk i,.lst li>i{flex:none;font-style:normal;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;background:#C8553D;color:#fff}
 .cal li i{min-width:3.4mm;height:3.4mm;font-size:6.5pt;padding:0 .5mm;margin-top:.1mm}
 .picks .row{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm;margin-top:1.2mm}
@@ -273,9 +275,9 @@ h2 small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:
 .map .stl{font-family:"Zen Kaku Gothic New",sans-serif;font-size:2.45px;font-weight:700;fill:#3A4A57;paint-order:stroke;stroke:#F7F3EA;stroke-width:.7px}
 .map .pkl{font-family:"Zen Maru Gothic",sans-serif;font-size:2.6px;font-weight:700;fill:#5E8A4E}
 .map .pin{font-family:"Zen Maru Gothic",sans-serif;font-size:2.55px;font-weight:900;fill:#fff}
-.mside{flex:1;display:flex;flex-direction:column;gap:2mm;font-size:7.5pt;line-height:1.5;color:#3A4A57}
-.mside h2{font-size:11pt}
-.mside .lg{display:flex;flex-direction:column;gap:.6mm}
+.mside{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.4mm;font-size:6.8pt;line-height:1.45;color:#3A4A57}
+.mside h2{font-size:10pt}
+.mside .lg{display:flex;flex-wrap:wrap;gap:.6mm 2.5mm}
 .mside .lg span{display:flex;align-items:center;gap:1.2mm}
 .mside .sw{display:inline-block;width:6mm;height:1mm;border-radius:1mm}
 .mside ul{list-style:none;display:flex;flex-direction:column;gap:.3mm}
@@ -320,8 +322,8 @@ const ura = `<div class="page ura">
     ${mapSvg}
     <div class="mside">
       <h2>地図</h2>
-      <p>赤い札の数字は、表のカレンダーと下の一覧の番号です。駅と線路の略図なので、場所はおおよそです。</p>
-      <div class="lg"><span><i class="sw" style="background:#4A7FB0"></i>西武線</span><span><i class="sw" style="background:#E07A3F"></i>JR線</span></div>
+      <p>赤い札の数字とA〜Eは、カレンダーと下の一覧の番号です。駅と線路の略図なので、場所はおおよそです。</p>
+      <div class="lg"><span><i class="sw sb" style="background:#4A7FB0"></i>西武線</span><span><i class="sw jr" style="background:#E07A3F"></i>JR線</span></div>
       <div><b>地図にないもの</b><ul>${noMap.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
     </div>
   </div>
@@ -376,6 +378,103 @@ for (const [f, png] of [['omote.html', 'omote.png'], ['ura.html', 'ura.png']]) {
   await page.pdf({ path: `${OUT}/monthly-${month}.pdf`, format: 'A4', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
   await page.close();
 }
+// ── リソグラフ用（12/6 オーナー「リソグラフで白黒印刷するものと、白黒印刷したあとにカラー印刷する2枚。両面なので4枚」） ──
+// 黒版 … あすぴあのリソグラフ（白黒1色）で刷る。文字・線・QR・地図の線と札のふち・マスコットの線。これだけでも読めるように
+// 色版 … 刷った黒の上に、家のプリンターで重ねる。黒は入れない（数字の丸・帯・札・線路の色・マスコットの塗り・見出しの下の線）
+//        色は 0.3〜0.45mm 太らせてある（少しずれても白いすき間が出ない）。チラシの重ね刷りと同じ考え方（docs/distribution.md）
+// ずれ: チラシで確かめた家のプリンターのずれ（右1mm・下5mm）を既定に。直すときは --dx= --dy=（mm。右・下がプラス）
+// 位置合わせ用（-check）: 色版に、黒版の枠（カレンダー・地図・QRの箱・今月の3つの箱）を赤紫の細い線で足したもの。1枚だけ刷って重なりを見る
+const numArg = (k, def) => { const a = process.argv.find((x) => x.startsWith(`--${k}=`)); return a ? (parseFloat(a.split('=')[1]) || 0) : def; };
+const OV_DX = numArg('dx', 1), OV_DY = numArg('dy', 5);
+const RISO = `${OUT}/riso`;
+mkdirSync(RISO, { recursive: true });
+const risoBody = (html, mode) => html
+  .replace(/mascot-tanuki-([a-z]+)\.png/g, `mascot-tanuki-$1-${mode === 'k' ? 'k' : 'ov'}.png`)
+  .replace(/<span class="ag">👶/g, '<span class="ag">赤').replace(/<span class="ag">🧒/g, '<span class="ag">未').replace(/<span class="ag">🎒/g, '<span class="ag">小')
+  .replace('日付の順。👶赤ちゃん 🧒未就学 🎒小学生', '日付の順。赤＝赤ちゃん 未＝未就学 小＝小学生');
+const BANDC = { A: '#FBE3DC', B: '#DCEFEF', C: '#E1E6F3', D: '#F7EBCB', E: '#E3F0DA' };
+const KEYC = { A: '#C8553D', B: '#3B8F94', C: '#4A5F9E', D: '#B2862A', E: '#5E8A4E' };
+const CSS_K = `
+html.k body,html.k .page{background:#fff !important}
+html.k .page *{color:#000 !important;box-shadow:none !important;text-shadow:none !important;border-color:#000 !important}
+html.k .page *:not(svg):not(svg *){background:transparent !important}
+html.k .cal li i,html.k .pk i,html.k .lst li>i{border:.25mm solid #000;line-height:1}
+html.k .page .cal .bd{border:.2mm solid #000;background:#fff !important}
+html.k .bd i{border:.2mm solid #000}
+html.k .lst li{border-bottom:.15mm dotted #000}
+html.k .pk,html.k .qb{border:.25mm solid #000}
+html.k .map .mbg{fill:#fff}
+html.k .map .pkr{fill:none;stroke:#000;stroke-width:.25;stroke-dasharray:.8 .6}
+html.k .map .stl{fill:#000;stroke:#fff}
+html.k .map .pkl{fill:#000;stroke:none}
+html.k .map .rl{stroke:#000;opacity:1;stroke-width:.45}
+html.k .map .rl.jr{stroke-dasharray:1.6 .9}
+html.k .map .rl.dsh{stroke-dasharray:.5 .7}
+html.k .map .stm{stroke:#000}
+html.k .map .pinr{fill:#fff;stroke:#000;stroke-width:.3}
+html.k .map .pin{fill:#000}
+html.k .map .pinl{stroke:#000}
+html.k .map .pinc{fill:#000}
+html.k .sw.sb{background:#000 !important}
+html.k .sw.jr{background:repeating-linear-gradient(90deg,#000 0 1.6mm,transparent 1.6mm 2.5mm) !important}
+`;
+const CSS_OV = (dx, dy, check) => `
+html.ov body,html.ov .page{background:#fff !important}
+html.ov .page{transform:translate(${dx}mm,${dy}mm)}
+html.ov .page *{color:transparent !important;border-color:transparent !important;text-shadow:none !important}
+html.ov .page img.q{visibility:hidden}
+html.ov .pk,html.ov .qb{background:transparent !important;box-shadow:none !important}
+html.ov .cal li i,html.ov .pk i,html.ov .lst li>i{box-shadow:0 0 0 .45mm #C8553D !important}
+${Object.keys(KEYC).map((k) => `html.ov .lst li>i.k.b${k}{box-shadow:0 0 0 .45mm ${KEYC[k]} !important}\nhtml.ov .bd.b${k}{box-shadow:0 0 0 .3mm ${BANDC[k]}}\nhtml.ov .bd.b${k} i{box-shadow:0 0 0 .3mm ${KEYC[k]}}`).join('\n')}
+html.ov .hd{border-bottom-color:${check ? '#E0007A' : '#469197'} !important}
+html.ov .map .stl,html.ov .map .pkl,html.ov .map .pin{fill:transparent;stroke:none}
+html.ov .map .stm{fill:none;stroke:none}
+html.ov .map .pinr{stroke:#C8553D;stroke-width:.9}
+html.ov .map .rl{opacity:1}
+${check ? `html.ov .cal table,html.ov .map,html.ov .qb,html.ov .pk{outline:.25mm solid #E0007A;outline-offset:0}` : ''}
+`;
+const rdoc = (title, body, cls, css) => `<!doctype html><html lang="ja" class="${cls}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${CSS}${css}</style></head><body>${body}</body></html>`;
+const SIDES = [['omote', '表', omote], ['ura', '裏', ura]];
+for (const [side, jp, html] of SIDES) {
+  writeFileSync(`${OUT}/${side}-k.html`, rdoc(`月刊 ${M}月号（${jp}・黒版）`, risoBody(html, 'k'), 'k', CSS_K));
+  writeFileSync(`${OUT}/${side}-ov.html`, rdoc(`月刊 ${M}月号（${jp}・色版）`, risoBody(html, 'ov'), 'ov', CSS_OV(OV_DX, OV_DY, false)));
+  writeFileSync(`${OUT}/${side}-ov-check.html`, rdoc(`月刊 ${M}月号（${jp}・色版・位置合わせ）`, risoBody(html, 'ov'), 'ov', CSS_OV(OV_DX, OV_DY, true)));
+  writeFileSync(`${OUT}/${side}-ov-preview.html`, rdoc(`月刊 ${M}月号（${jp}・色版・見本用）`, risoBody(html, 'ov'), 'ov', CSS_OV(0, 0, false)));
+}
+for (const [side] of SIDES) {
+  // 黒版も、はみ出し・文字の重なりを見る（絵文字を文字にしたので幅が変わる）
+  const page = await browser.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
+  await page.goto(U(`${side}-k.html`), { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  const over = await page.evaluate(() => { const pg = document.querySelector('.page'); let bo = 0; pg.querySelectorAll('.cal td,.pk,.qb,.bd').forEach((e) => { if (e.scrollHeight - e.clientHeight > 1 || e.scrollWidth - e.clientWidth > 1) bo++; }); return { o: pg.scrollHeight - pg.clientHeight, bo }; });
+  const { hits } = await checkTextOverlap(page);
+  const bad = over.o > 1 || over.bo || hits.length;
+  if (bad) ng = true;
+  console.log(`${bad ? '🔴' : '  '} ${side}-k.html（黒版）  はみ出し ${over.o}px  箱の溢れ ${over.bo}  文字の重なり ${hits.length}`);
+  await page.screenshot({ path: `${RISO}/${side}-k.png` });
+  await page.goto(U(`${side}-ov-preview.html`), { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: `${RISO}/.${side}-ov.png` });
+  await page.close();
+  for (const [f, out] of [[`${side}-k.html`, `${side}-1-kuro-riso.pdf`], [`${side}-ov.html`, `${side}-2-iro-kasane.pdf`], [`${side}-ov-check.html`, `${side}-2-iro-kasane-ichiawase.pdf`]]) {
+    const pg = await browser.newPage();
+    await pg.goto(U(f), { waitUntil: 'networkidle' });
+    await pg.evaluate(() => document.fonts.ready);
+    await pg.pdf({ path: `${RISO}/${out}`, format: 'A4', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+    await pg.close();
+  }
+}
 await browser.close();
+// 重ねた見本（黒版 × 色版。ずれなし）
+try {
+  execSync(`python3 - <<'PY'
+from PIL import Image, ImageChops
+for s in ['omote', 'ura']:
+    k = Image.open('${RISO}/' + s + '-k.png').convert('RGB'); o = Image.open('${RISO}/.' + s + '-ov.png').convert('RGB')
+    ImageChops.multiply(o, k).save('${RISO}/' + s + '-kasane-mihon.png')
+PY`, { stdio: 'inherit', shell: '/bin/bash' });
+  for (const s of ['omote', 'ura']) rmSync(`${RISO}/.${s}-ov.png`, { force: true });
+} catch { console.log('  （重ねた見本は作れなかった。Pillow が要る）'); }
+console.log(`  ✓ ${RISO}/ 表・裏の 黒版（リソ）と色版（家のプリンターで重ねる）の4枚＋位置合わせ用2枚（色版のずれ 右${OV_DX}mm・下${OV_DY}mm）`);
 console.log(`  ✓ ${OUT}/monthly-${month}.pdf（${items.length}件・期間中 ${spans.length}件・地図 ${groups.length}か所）`);
 if (ng) process.exit(1);
