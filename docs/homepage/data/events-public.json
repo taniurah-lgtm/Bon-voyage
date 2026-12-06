@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "events": [
   {
    "id": "E16",
@@ -7338,8 +7338,8 @@
    "end": "11:30",
    "allDay": false,
    "timeUncertain": false,
-   "place": "中野産婦人科医院 ホール",
-   "mapq": "中野産婦人科医院 ホール",
+   "place": "中野産婦人科医院 ホール（小平市津田町1-4-8）",
+   "mapq": "小平市中野産婦人科医院 ホール",
    "summary": "KOGUMA CAFE が毎月開いている「こぐま広場」。12月は「写真の広場」。くわしい内容・対象・予約の要否は、主催の案内でご確認ください（要確認）",
    "kidsNote": "",
    "caution": "",
@@ -7353,7 +7353,7 @@
    "cost": "1,500円",
    "discount": "",
    "target": "",
-   "url": "",
+   "url": "https://www.nakanosanfu.com/",
    "tentative": false,
    "deadline": {
     "date": "2026-12-15",
