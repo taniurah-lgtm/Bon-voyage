@@ -637,23 +637,6 @@
       "checked": "2026-11-26"
     },
     {
-      "id": "f-35",
-      "kind": "fact",
-      "verified": true,
-      "name": "小平駅南口 トリスタンピアノ教室",
-      "yomi": "こだいらえきみなみぐちとりすたんぴあのきょうしつ",
-      "genre": "music",
-      "ages": [
-        "pre",
-        "elem"
-      ],
-      "who": "3歳頃〜大人",
-      "where": "美園町（小平駅南口 徒歩4分）",
-      "trial": "体験あり（有料・1,000円）",
-      "url": "https://tristan-piano.com/",
-      "checked": "2026-11-26"
-    },
-    {
       "id": "f-36",
       "kind": "fact",
       "verified": false,
