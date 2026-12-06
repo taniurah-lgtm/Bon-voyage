@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スクールガイド 詳細掲載のご案内</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fff8ec; --cream2:#fff2da; --ink:#3d3a34; --sub:#6f685b;
+    --teal:#0f5e5c; --teal-d:#0a4543; --pink-bg:#fde7ef; --pink:#c8436f;
+    --line:#e8dcc4; --card:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+       background:#efe6d4;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .page{width:210mm;height:296mm;margin:6mm auto;background:var(--cream);
+        padding:7mm 10mm 5mm;position:relative;overflow:hidden;
+        box-shadow:0 2px 14px rgba(0,0,0,.18);display:flex;flex-direction:column;}
+  @page{size:A4;margin:0;}
+  @media print{
+    body{background:#fff;}
+    .page{margin:0;box-shadow:none;height:296.5mm;page-break-after:always;}
+    .page:last-child{page-break-after:auto;}
+  }
+  @media screen and (max-width:820px){
+    .page{width:100%;height:auto;min-height:0;margin:0 0 4mm;padding:5vw 4vw;box-shadow:none;}
+  }
+
+  /* ---------- 差し込み欄 ---------- */
+  .sashikomi{display:none;}
+  body.named .sashikomi{display:block;}
+  body.named .addr{display:none;}
+  .sashikomi{border:1.5px dashed #c9b489;border-radius:3mm;
+    background:#fffdf6;padding:1.4mm 4mm;margin-bottom:2mm;font-size:9.8pt;line-height:1.5;}
+  .sashikomi .to{font-weight:900;font-size:12.5pt;color:var(--teal-d);}
+  .sashikomi .now{color:var(--sub);font-size:9.5pt;}
+  .sashikomi .now b{color:var(--ink);}
+
+  .page>*{flex-shrink:0;}
+  .addr{font-size:10.5pt;font-weight:700;color:var(--teal);letter-spacing:.08em;}
+  h1{font-size:22pt;font-weight:900;line-height:1.28;color:var(--teal-d);margin:1.2mm 0 1.6mm;}
+  h1 .hl{background:linear-gradient(transparent 62%,#ffd9e4 62%);}
+  .lead{font-size:10.3pt;line-height:1.55;color:var(--ink);}
+  .lead b{color:var(--pink);}
+
+  /* ---------- スマホ比較 ---------- */
+  .compare{display:flex;align-items:flex-start;gap:3mm;margin-top:2mm;flex-shrink:0;}
+  .phone-col{display:flex;flex-direction:column;align-items:center;}
+  .phone-label{font-size:10pt;font-weight:900;padding:.8mm 3.5mm;border-radius:99px;margin-bottom:1.3mm;white-space:nowrap;}
+  .label-free{background:#e9e2d2;color:#5e5544;}
+  .label-detail{background:var(--teal);color:#fff;}
+  .phone{background:#fff;border:2.2mm solid #33302b;border-radius:7mm;overflow:hidden;
+         box-shadow:0 1.5mm 4mm rgba(0,0,0,.18);}
+  .phone-free{width:50mm;}
+  .phone-detail{width:74mm;}
+  .notch{height:3.2mm;background:#33302b;border-radius:0 0 2mm 2mm;width:38%;margin:0 auto;}
+  .screen{padding:2.2mm 3mm 2.6mm;background:var(--cream);}
+  .site-head{font-size:8.5pt;font-weight:900;color:var(--teal-d);display:flex;justify-content:space-between;align-items:center;}
+  .site-head .tab{background:var(--teal);color:#fff;border-radius:2mm;padding:.4mm 2mm;font-size:7.5pt;}
+  .chips{display:flex;gap:1.2mm;margin:1.6mm 0;}
+  .chip{font-size:7pt;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:99px;padding:.6mm 2mm;color:var(--sub);}
+  .chip.on{background:var(--cream2);color:var(--teal-d);border-color:#e3cf9f;}
+  .free-entry{background:#fff;border:1px solid var(--line);border-radius:2.5mm;padding:1.7mm 2.5mm;margin-bottom:1.5mm;}
+  .free-entry.me{border:1.6px solid var(--pink);background:#fff7fa;}
+  .free-entry .nm{font-size:9pt;font-weight:900;}
+  .free-entry .mt{font-size:7.5pt;color:var(--sub);line-height:1.5;margin-top:.5mm;}
+  .free-entry .lk{font-size:7.5pt;color:var(--teal);font-weight:700;}
+  .free-note{font-size:8pt;color:var(--sub);text-align:center;margin-top:1.6mm;line-height:1.45;}
+  .arrow-col{display:flex;flex-direction:column;align-items:center;justify-content:center;
+             align-self:center;color:var(--pink);font-weight:900;font-size:9pt;text-align:center;line-height:1.4;}
+  .arrow{font-size:20pt;line-height:1;}
+
+  /* 詳細カード */
+  .dcard{background:var(--card);border:1px solid var(--line);border-radius:3.5mm;padding:2.6mm;position:relative;}
+  .mihon{position:absolute;top:-2.5mm;right:3mm;background:var(--pink);color:#fff;font-weight:900;
+         font-size:8.5pt;padding:.6mm 3mm;border-radius:99px;transform:rotate(3deg);z-index:2;}
+  .dcard .nm{font-size:13pt;font-weight:900;color:var(--teal-d);}
+  .dcard .mt{font-size:8.5pt;color:var(--sub);margin:.4mm 0 1.6mm;}
+  .photos{display:flex;gap:1.6mm;}
+  .ph{flex:1;height:10mm;border-radius:2.5mm;position:relative;overflow:hidden;}
+  .ph svg{width:100%;height:100%;display:block;}
+  .ph-note{font-size:6.5pt;color:var(--sub);text-align:right;margin:.6mm 0 1.2mm;}
+  .vacancy{display:inline-block;background:#e5f2e4;color:#2e6b34;font-weight:900;font-size:8.2pt;
+           border-radius:2mm;padding:.7mm 2.5mm;margin-bottom:1.3mm;}
+  .vacancy small{font-weight:700;color:#4f7d54;}
+  .rows{font-size:8.5pt;line-height:1.45;}
+  .rows div{display:flex;gap:2mm;padding:.7mm 0;border-top:1px dashed var(--line);}
+  .rows dt{flex:0 0 16mm;font-weight:900;color:var(--teal);}
+  .five{margin-top:1.4mm;background:var(--cream);border-radius:2.5mm;padding:1.4mm 2.5mm;}
+  .five .fh{font-size:8.8pt;font-weight:900;color:var(--teal-d);margin-bottom:.7mm;}
+  .five li{list-style:none;font-size:7.9pt;line-height:1.42;padding-left:4mm;position:relative;}
+  .five li::before{content:"●";color:var(--pink);font-size:5pt;position:absolute;left:.5mm;top:.6mm;}
+  .five li b{color:var(--teal-d);}
+  .tokuten{margin-top:1.4mm;background:var(--pink-bg);border:1.4px solid #f3b8cd;border-radius:2.5mm;
+           padding:1.7mm 2.5mm;font-size:8.8pt;line-height:1.45;}
+  .tokuten b{color:var(--pink);}
+  .cta{margin-top:1.8mm;background:var(--teal);color:#fff;text-align:center;font-weight:900;
+       font-size:11pt;border-radius:99px;padding:2mm 0;box-shadow:0 .8mm 0 var(--teal-d);}
+
+  /* 吹き出し */
+  .callouts{flex:1;display:flex;flex-direction:column;gap:1.6mm;padding-top:9mm;}
+  .co{position:relative;background:#fff;border:1.4px solid #f0c9d8;border-radius:3mm;
+      padding:1.3mm 2.6mm;font-size:9pt;font-weight:700;line-height:1.4;}
+  .co::before{content:"";position:absolute;left:-2.2mm;top:50%;width:3.4mm;height:3.4mm;background:#fff;
+      border-left:1.4px solid #f0c9d8;border-bottom:1.4px solid #f0c9d8;transform:translateY(-50%) rotate(45deg);}
+  .co b{color:var(--pink);}
+  .co small{display:block;font-weight:500;color:var(--sub);font-size:7.8pt;}
+
+  /* 数字の帯 */
+  .stats{flex-shrink:0;margin-top:auto;background:var(--teal);border-radius:3.5mm;color:#fff;
+         padding:2mm 4mm;display:grid;grid-template-columns:1.2fr 1fr 1.45fr 1.25fr;gap:4mm;}
+  .stat .big{font-size:14.5pt;font-weight:900;line-height:1.15;}
+  .stat .big small{font-size:10pt;}
+  .stat .cap{font-size:8pt;line-height:1.42;opacity:.95;margin-top:.8mm;}
+  .proj{flex-shrink:0;margin-top:1.4mm;font-size:7.8pt;color:var(--sub);line-height:1.5;}
+
+  /* ---------- 2ページ目 ---------- */
+  .p2-title{font-size:17.5pt;font-weight:900;color:var(--teal-d);line-height:1.3;}
+  .p2-sub{font-size:10pt;color:var(--sub);margin:1mm 0 3mm;line-height:1.55;}
+  .grid6{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm;}
+  .item{background:#fff;border:1px solid var(--line);border-radius:3.5mm;padding:1.8mm 3mm;display:flex;gap:2.6mm;}
+  .item .ic{flex:0 0 8.5mm;height:8.5mm;border-radius:50%;background:var(--cream2);
+            display:flex;align-items:center;justify-content:center;}
+  .item .ic svg{width:5mm;height:5mm;}
+  .item h3{font-size:10.5pt;font-weight:900;color:var(--teal-d);line-height:1.35;}
+  .item h3 .no{color:var(--pink);}
+  .item p{font-size:9pt;line-height:1.5;margin-top:.6mm;}
+  .item .five-list{font-size:8pt;line-height:1.42;margin-top:1mm;}
+  .item .five-list b{color:var(--teal);}
+
+  .price{margin-top:2.3mm;background:var(--cream2);border:1.6px solid #ecd9ac;border-radius:4mm;
+         padding:2.2mm 5mm;display:flex;align-items:center;gap:6mm;}
+  .price .lab{font-size:11pt;font-weight:900;color:var(--teal-d);line-height:1.5;}
+  .price .amount{font-size:24pt;font-weight:900;color:var(--teal-d);line-height:1;white-space:nowrap;}
+  .price .amount small{font-size:12pt;}
+  .price .first{background:var(--pink);color:#fff;border-radius:3mm;padding:1.8mm 3.5mm;
+                font-size:10pt;font-weight:700;line-height:1.55;}
+  .price .first b{font-size:14pt;}
+
+  .anshin{margin-top:2.3mm;background:#fff;border:1px solid var(--line);border-radius:3.5mm;padding:2.2mm 4mm;}
+  .anshin h3{font-size:11.5pt;font-weight:900;color:var(--teal-d);margin-bottom:1.2mm;}
+  .anshin li{list-style:none;font-size:9.5pt;line-height:1.5;padding-left:5.5mm;position:relative;margin-bottom:.4mm;}
+  .anshin li::before{content:"✓";position:absolute;left:.5mm;color:var(--teal);font-weight:900;}
+
+  .flow{margin-top:2.3mm;}
+  .flow h3{font-size:11.5pt;font-weight:900;color:var(--teal-d);margin-bottom:1.6mm;}
+  .steps{display:flex;align-items:stretch;gap:2mm;}
+  .step{flex:1;background:#fff;border:1px solid var(--line);border-radius:3mm;padding:1.6mm;text-align:center;}
+  .step .sn{display:inline-block;background:var(--teal);color:#fff;font-weight:900;font-size:8.5pt;
+            border-radius:99px;padding:.4mm 2.5mm;margin-bottom:1.2mm;}
+  .step p{font-size:9.3pt;font-weight:700;line-height:1.55;}
+  .step-arrow{align-self:center;color:var(--pink);font-weight:900;font-size:13pt;}
+
+  .hp-note{margin-top:2.3mm;font-size:9pt;line-height:1.6;background:var(--pink-bg);
+           border-radius:3mm;padding:2.2mm 4mm;}
+  .hp-note b{color:var(--pink);}
+
+  .foot{margin-top:auto;display:flex;gap:5mm;align-items:center;border-top:1.4px solid var(--line);padding-top:2.5mm;}
+  .foot .qr{flex:0 0 18mm;text-align:center;}
+  .foot .qr img{width:18mm;height:18mm;display:block;}
+  .foot .qr span{font-size:7.5pt;color:var(--sub);line-height:1.4;display:block;margin-top:1mm;}
+  .foot .contact{font-size:9.8pt;line-height:1.65;}
+  .foot .contact b{color:var(--teal-d);}
+  .foot .issuer{margin-top:1mm;font-size:9pt;color:var(--sub);line-height:1.6;}
+
+  /* ---------- DM用画像モード（?img=1） ---------- */
+  body.img{background:#fff;}
+  body.img .page2{display:none;}
+  body.img .page{width:1080px;height:1350px;margin:0;box-shadow:none;padding:34px 40px 28px;}
+  body.img .sashikomi{display:none;}
+  body.img .addr{font-size:21px;}
+  body.img h1{font-size:50px;margin:6px 0 8px;}
+  body.img .lead{font-size:21px;}
+  body.img .compare{margin-top:16px;gap:12px;}
+  body.img .phone-label{font-size:19px;padding:4px 16px;margin-bottom:8px;}
+  body.img .phone-free{width:245px;}
+  body.img .phone-detail{width:445px;}
+  body.img .phone{border-width:9px;border-radius:34px;}
+  body.img .screen{padding:12px 14px 14px;}
+  body.img .site-head{font-size:16px;}
+  body.img .site-head .tab{font-size:14px;}
+  body.img .chip{font-size:13px;}
+  body.img .free-entry .nm{font-size:17px;}
+  body.img .free-entry .mt,body.img .free-entry .lk{font-size:14px;}
+  body.img .free-note{font-size:15px;}
+  body.img .arrow{font-size:40px;}
+  body.img .arrow-col{font-size:17px;}
+  body.img .dcard{padding:16px;}
+  body.img .mihon{font-size:16px;top:-12px;}
+  body.img .dcard .nm{font-size:27px;}
+  body.img .dcard .mt{font-size:16px;}
+  body.img .ph{height:104px;}
+  body.img .ph-note{font-size:12px;}
+  body.img .vacancy{font-size:16px;}
+  body.img .rows{font-size:16.5px;}
+  body.img .rows dt{flex-basis:92px;}
+  body.img .five .fh{font-size:16.5px;}
+  body.img .five li{font-size:15.5px;}
+  body.img .tokuten{font-size:16.5px;}
+  body.img .cta{font-size:21px;padding:13px 0;}
+  body.img .callouts{padding-top:40px;gap:9px;}
+  body.img .co{font-size:16.5px;padding:7px 12px;}
+  body.img .co small{font-size:14px;}
+  body.img .stats{padding:18px 20px;gap:18px;border-radius:18px;}
+  body.img .stat .big{font-size:33px;}
+  body.img .stat .big small{font-size:19px;}
+  body.img .stat .cap{font-size:15.5px;}
+  body.img .proj{font-size:14px;margin-top:6px;}
+</style>
+</head>
+<body>
+
+<!-- ================= 1ページ目 ================= -->
+<section class="page page1">
+  <!-- 差し込み欄: URLパラメータ ?name=教室名&age=対象年齢&town=町名・駅&trial=体験の有無 で差し替えられます -->
+  <div class="sashikomi" id="sashikomi">
+    <span class="to"><span data-fill="name">〔教室名〕</span>　ご担当者様</span><br>
+    <span class="now">現在の基本掲載：<b><span data-fill="name">〔教室名〕</span></b>／対象 <span data-fill="age">〔対象年齢〕</span>／<span data-fill="town">〔町名・最寄り駅〕</span>／体験 <span data-fill="trial">〔体験の有無〕</span>。詳細掲載の場合は、下記の見本のような形式で掲載いたします。</span>
+  </div>
+
+  <div class="addr">小平市内の習い事教室 ご担当者様</div>
+  <h1>スクールガイド<br><span class="hl">詳細掲載</span>のご案内</h1>
+  <p class="lead">子育て家庭向け情報誌「ぼんぼやーじゅ通信」のホームページでは、小平市の子どもの習い事を年齢・種類・最寄り駅から検索できる<b>「スクールガイド」</b>を公開しています。市内の教室を同一の形式で無料掲載しており（基本掲載）、<b>詳細掲載</b>では写真・費用・空き状況等を加えたカード形式で掲載いたします。</p>
+
+  <div class="compare">
+    <!-- 基本掲載 -->
+    <div class="phone-col">
+      <div class="phone-label label-free">基本掲載（無料）</div>
+      <div class="phone phone-free">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="site-head"><span>ぼんぼやーじゅ通信</span><span class="tab">スクールガイド</span></div>
+          <div class="chips"><span class="chip on">年齢</span><span class="chip on">習い事</span><span class="chip on">駅</span></div>
+          <div class="free-entry me">
+            <div class="nm">〇〇ピアノ教室</div>
+            <div class="mt">対象 4歳〜小学生<br>花小金井・花小金井駅／体験あり</div>
+            <div class="lk">ホームページを見る ›</div>
+          </div>
+          <div class="free-entry">
+            <div class="nm">〇〇ダンス教室</div>
+            <div class="mt">対象 3歳〜中学生<br>小川・小川駅／体験あり</div>
+            <div class="lk">ホームページを見る ›</div>
+          </div>
+          <div class="free-entry">
+            <div class="nm">〇〇書道教室</div>
+            <div class="mt">対象 年長〜小学生<br>鷹の台・鷹の台駅／見学可</div>
+            <div class="lk">ホームページを見る ›</div>
+          </div>
+        </div>
+      </div>
+      <div class="free-note">1教室あたり2〜3行<br>教室名・対象年齢・所在地<br>（町名・最寄り駅）・体験の有無・リンク</div>
+    </div>
+
+    <div class="arrow-col"><span>詳細掲載<br>の場合</span><span class="arrow">➜</span></div>
+
+    <!-- 詳細掲載カード -->
+    <div class="phone-col">
+      <div class="phone-label label-detail">詳細掲載（有料）</div>
+      <div class="phone phone-detail">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="dcard">
+            <span class="mihon">見本</span>
+            <div class="nm">〇〇ピアノ教室</div>
+            <div class="mt">対象 4歳〜小学生／花小金井・花小金井駅 徒歩5分</div>
+            <div class="photos">
+              <div class="ph"><svg viewBox="0 0 100 80" preserveAspectRatio="none"><rect width="100" height="80" fill="#f7d9a8"/><circle cx="72" cy="22" r="11" fill="#f2a65a"/><path d="M0 62 Q25 44 50 58 T100 54 V80 H0 Z" fill="#a8c8a2"/><text x="30" y="46" font-size="30" fill="#0f5e5c" font-family="sans-serif">♪</text></svg></div>
+              <div class="ph"><svg viewBox="0 0 100 80" preserveAspectRatio="none"><rect width="100" height="80" fill="#cfe4e2"/><rect x="14" y="34" width="72" height="30" rx="4" fill="#fff"/><g fill="#3d3a34"><rect x="20" y="34" width="5" height="18"/><rect x="30" y="34" width="5" height="18"/><rect x="45" y="34" width="5" height="18"/><rect x="55" y="34" width="5" height="18"/><rect x="65" y="34" width="5" height="18"/></g><text x="76" y="28" font-size="22" fill="#d94f7e" font-family="sans-serif">♪</text></svg></div>
+              <div class="ph"><svg viewBox="0 0 100 80" preserveAspectRatio="none"><rect width="100" height="80" fill="#fbdce8"/><circle cx="34" cy="34" r="13" fill="#f6b8cd"/><circle cx="64" cy="44" r="10" fill="#f2a65a"/><path d="M0 68 Q30 54 58 64 T100 62 V80 H0 Z" fill="#a8c8a2"/><text x="70" y="30" font-size="24" fill="#0f5e5c" font-family="sans-serif">♫</text></svg></div>
+            </div>
+            <div class="ph-note">写真はイメージです</div>
+            <span class="vacancy">空き状況：月曜クラス 空きあり <small>（12月6日時点）</small></span>
+            <dl class="rows">
+              <div><dt>曜日・時間</dt><dd>月・水・金 15:30〜19:00</dd></div>
+              <div><dt>費用</dt><dd>入会金 5,000円／月謝 8,000円〜</dd></div>
+              <div><dt>体験日</dt><dd>毎週土曜日 10:00〜（要予約）</dd></div>
+            </dl>
+            <div class="five">
+              <div class="fh">詳細情報</div>
+              <ul>
+                <li><b>通室</b>：送迎は保護者。駐車場1台あり。振替は月1回まで</li>
+                <li><b>費用</b>：教材費 年額約3,000円</li>
+                <li><b>指導方針</b>：個人の進度に合わせて指導。1クラス4名まで</li>
+                <li><b>体験</b>：持ち物は不要。当日の入会手続きは不要</li>
+                <li><b>教室より</b>：初めての方も歓迎いたします</li>
+              </ul>
+            </div>
+            <div class="tokuten"><b>「ぼんぼやーじゅ通信を見た」特典</b><br>体験レッスン1回 無料</div>
+            <div class="cta">体験を申し込む</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 吹き出し -->
+    <div class="callouts">
+      <div class="co"><b>写真（3枚まで）</b><small>教室の様子をお伝えできます</small></div>
+      <div class="co"><b>空き状況（時点を明記）</b><small>現在の募集状況をお伝えできます</small></div>
+      <div class="co"><b>曜日・時間・費用・体験日</b><small>基本的な情報を一覧で掲載します</small></div>
+      <div class="co"><b>詳細情報（5項目）</b><small>通室・費用・指導方針・体験・教室からのメッセージ</small></div>
+      <div class="co"><b>通信読者への特典</b><small>申込みの経路を把握できます</small></div>
+      <div class="co"><b>「体験を申し込む」ボタン</b><small>申込み先へ直接ご案内します</small></div>
+    </div>
+  </div>
+
+  <!-- 数字の帯 -->
+  <div class="stats">
+    <div class="stat">
+      <div class="big">297<small>世帯</small></div>
+      <div class="cap">読者数（LINE登録者数）<br>2026年12月6日時点。毎週水曜日の朝に配信</div>
+    </div>
+    <div class="stat">
+      <div class="big">+76<small>世帯</small></div>
+      <div class="cap">直近30日間の増加数<br>（週平均 約18世帯）</div>
+    </div>
+    <div class="stat">
+      <div class="big">62.5<small>%</small></div>
+      <div class="cap">2026年10月28日配信分の開封率<br>（配信200人・開封125人・リンクのクリック40人）</div>
+    </div>
+    <div class="stat">
+      <div class="big">8<small>／16人</small></div>
+      <div class="cap">読者アンケートで「地元の習い事・体験教室の情報を知りたい」と回答</div>
+    </div>
+  </div>
+  <p class="proj">※ 現在の増加ペースが続いた場合、2027年3月頃に500世帯、2027年9月頃に1,000世帯に達する見込みです。</p>
+</section>
+
+<!-- ================= 2ページ目 ================= -->
+<section class="page page2">
+  <div class="p2-title">詳細掲載の内容</div>
+  <p class="p2-sub">スクールガイドは、毎週配信している通信の年齢別ページ及びホームページ上部のメニューから閲覧いただけます。</p>
+
+  <div class="grid6">
+    <div class="item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f5e5c" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg></div>
+      <div><h3><span class="no">①</span> 写真及び基本情報</h3>
+      <p>写真（3枚まで）、曜日・時間、費用、空き状況（時点を明記）、体験日を掲載します。</p></div>
+    </div>
+    <div class="item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f5e5c" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+      <div><h3><span class="no">②</span> 詳細情報（5項目）</h3>
+      <p class="five-list">
+        <b>通室について</b>（送迎・付き添い・駐車場・振替）<br>
+        <b>費用について</b>（入会金・教材費・発表会費の目安・兄弟姉妹割引）<br>
+        <b>指導方針</b>（指導の進め方・1クラスの人数・講師紹介）<br>
+        <b>体験レッスンについて</b>（持ち物・体験当日の入会手続きの要否）<br>
+        <b>教室からのメッセージ</b></p></div>
+    </div>
+    <div class="item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f5e5c" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+      <div><h3><span class="no">③</span> 体験申込みフォーム</h3>
+      <p>申込みフォームをお持ちでない教室も、掲載カードのボタンから申込みを受け付けられます。作成は別料金です（別紙参照）。</p></div>
+    </div>
+    <div class="item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c8436f" stroke-width="2"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4 0-4-2.5S12 3 12 8zm0 0s4 0 4-2.5S12 3 12 8z"/></svg></div>
+      <div><h3><span class="no">④</span> 「ぼんぼやーじゅ通信を見た」特典</h3>
+      <p>特典の内容は各教室で設定いただきます。申込みの経路を把握することができます。</p></div>
+    </div>
+    <div class="item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f5e5c" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+      <div><h3><span class="no">⑤</span> 掲載内容の作成・更新の代行</h3>
+      <p>写真と教室の情報をご提供いただければ、掲載内容を作成し、ご確認のうえ公開します。掲載内容の更新も承ります。</p></div>
+    </div>
+    <div class="item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f5e5c" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+      <div><h3><span class="no">⑥</span> 6か月ごとの実績報告</h3>
+      <p>教室のホームページへのリンクのクリック数及び申込みフォームからの申込み件数をご報告します。</p></div>
+    </div>
+  </div>
+
+  <div class="price">
+    <div class="lab">詳細掲載<br>料金</div>
+    <div class="amount"><small>6か月</small> 10,000<small>円</small></div>
+    <div class="first">初回限定：初めてお申し込みいただく教室は<br>最初の6か月を <b>5,000円</b>（月額換算 約833円）</div>
+  </div>
+
+  <div class="anshin">
+    <h3>お申込みにあたって</h3>
+    <ul>
+      <li>契約は自動更新いたしません。6か月ごとに実績をご報告のうえ、継続のご意向を確認いたします。ご回答がない場合は基本掲載に戻し、料金は請求いたしません。</li>
+      <li>掲載順は習い事の種類ごとの五十音順とし、詳細掲載の有無によって変わることはありません。</li>
+      <li>口コミ・評価点・ランキングは掲載いたしません。</li>
+      <li>公開前に、掲載内容をご確認いただきます。</li>
+    </ul>
+  </div>
+
+  <div class="flow">
+    <h3>お申込みの流れ</h3>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><p>お申込み</p></div>
+      <div class="step-arrow">➜</div>
+      <div class="step"><span class="sn">2</span><p>写真・教室情報の<br>ご提供</p></div>
+      <div class="step-arrow">➜</div>
+      <div class="step"><span class="sn">3</span><p>掲載内容の作成</p></div>
+      <div class="step-arrow">➜</div>
+      <div class="step"><span class="sn">4</span><p>ご確認のうえ公開</p></div>
+    </div>
+  </div>
+
+  <div class="hp-note"><b>ホームページをお持ちでない教室へ</b><br>
+  Instagram やポータルサイトのみで教室をご案内されている場合は、1ページのホームページの作成も承ります（ニコマル）。Googleマップの教室情報にもご利用いただけます。料金は別紙をご参照ください。</div>
+
+  <div class="foot">
+    <div class="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2AQAAAADDx4MEAAACIklEQVR4nO2aQYrkMAxFnyaBXrqgD+TcYK5cOdCAsxyw+bOwnFTRm4YBVzplL4KTPEiEsKQv28R3Rvn1LQwG938cuh+zkJHSJN2DBCG3VyGf3Y4LcUGSlIHtQ7Y0L0gJJEm6/wg7LsHVVQEhIymjO5OIkoj1tiJnt+Mq3PwwXxefiO0zPyeWs9txRS4qAxQzuxWzpdd3B3eMGZgElHpvUWUWlJn19geiXvt/78Z9qa+eLz5G/ujFeQXlZdT0UOXqcQx/dOJ8GcQExDS1yhefSan66Ox2XIXbK1rJlUiadMSw+mzUu90498eD9tuViBLU8BVHvOrFtXhVXSHVoHUPLZ34i+GPTlxdC67FQ24rJe0iPVXk7HZchaupQ5I3EH0G7K5g5PN+nC+IO08X94Knk+GPflzrIgbpSCIthunoLJ7djqtwTfYl2tbHLj2qPKxJffijH7fN2BIkWyhmS8jYsn24Uo+p2Iv/7604DsEBwXc9gGmvd/OorzpyXlBFb4u0TJKo8Wr31tntuAo3w/aZgWJimyGmMosNgGK0Hauz23EV7kt/N7b+VRPpMOrdntxqPvxJ8ExiS10fk4jpB9hxDW6GkABKnWm1KVtMZdb6e6pKXS/8v3fjns6XJPjSdB/6vCv36I8qBRO0KldVD47+7qu4Yqw3L3VZb0DU36EHO3IcDauja+WlVTs+Ovol/bin8yXAocrb1uDoJ/bkbJxvPxX3D6mbBFahmK8WAAAAAElFTkSuQmCC" alt="スクールガイドのQRコード"><span>スクールガイド</span></div>
+    <div>
+      <div class="contact"><b>お申込み・お問い合わせ</b><br>
+      メール tokyo.papa.home@gmail.com<br>
+      ホームページ最下部のお問い合わせ欄（「催しの情報を、お寄せください」）</div>
+      <div class="issuer">ぼんぼやーじゅ通信の会（運営：ニコマル）谷裏 ｜ https://bonvoya.nicomaru.tokyo/</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 差し込み: ?name=教室名&age=対象年齢&town=町名・駅&trial=体験の有無
+  // DM用画像: ?img=1 で1ページ目だけを1080×1350表示
+  const q = new URLSearchParams(location.search);
+  ['name','age','town','trial'].forEach(k=>{
+    if(q.get(k)) document.querySelectorAll('[data-fill="'+k+'"]').forEach(el=>el.textContent=q.get(k));
+  });
+  if(q.get('name')) document.body.classList.add('named');
+  if(q.get('img')==='1') document.body.classList.add('img');
+</script>
+</body>
+</html>
