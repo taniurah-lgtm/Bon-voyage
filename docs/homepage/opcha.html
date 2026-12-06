@@ -122,6 +122,14 @@
   .oc-m { font-size: .78rem; color: var(--ink-faint); margin: 0 0 .7rem; }
   .oc .lv-bs { gap: .5rem; }
   .lv-btn.alt { background: var(--surface); color: #00853A !important; border: 2px solid #00853A; box-shadow: none; }
+  /* 12/6 オーナー「サブトークが横並びではなく下になっている」→ サブトークがあるときは2つを横に並べる（スマホでも）。名前は2行にして幅に収める */
+  .oc .lv-bs.two { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .oc .lv-bs.two .lv-btn { width: auto; min-width: 0; min-height: 58px; padding: .45rem .5rem; border-radius: 16px; flex-direction: column; gap: .05rem; line-height: 1.25; text-align: center; }
+  .oc .lv-btn b { font-size: .95rem; font-weight: 800; }
+  .oc .lv-btn small { font-size: .72rem; font-weight: 700; opacity: .9; }
+  .oc .lv-bs:not(.two) .lv-btn small { display: none; }
+  .oc .lv-bs.two { align-items: stretch; }
+  @media (max-width: 359px) { .oc .lv-bs.two .lv-btn { padding: .4rem .25rem; } .oc .lv-btn b { font-size: .8rem; white-space: nowrap; letter-spacing: -.02em; } .oc .lv-btn small { font-size: .66rem; white-space: nowrap; } }
   .how .cf-h h2 { font-size: .98rem; }
   .how .cf-b .kids { margin-bottom: .7rem; }
   .pills3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .45rem; }
@@ -174,8 +182,8 @@
     <p class="oc-n">小平市子育て情報</p>
     <p class="oc-m">LINEのオープンチャットです。ニックネームで参加できます</p>
     <div class="lv-bs">
-      <a class="lv-btn" href="https://line.me/ti/g2/n-vzXDi4y8l_1MDHL9CbUsw0WOdx8CJ08YfBMA" target="_blank" rel="noopener">オープンチャットに参加する</a>
-      <a class="lv-btn alt subJoin" href="#" target="_blank" rel="noopener" hidden>おでかけのサブトーク</a>
+      <a class="lv-btn" href="https://line.me/ti/g2/n-vzXDi4y8l_1MDHL9CbUsw0WOdx8CJ08YfBMA" target="_blank" rel="noopener"><b class="m1">オープンチャットに参加する</b><b class="m2" hidden>メインのトーク</b><small>小平市子育て情報</small></a>
+      <a class="lv-btn alt subJoin" href="#" target="_blank" rel="noopener" hidden><b>おでかけ情報</b><small>サブトーク</small></a>
     </div>
   </section>
 
@@ -533,7 +541,12 @@
 <script>
 {
   const SUB_URL = "https://line.me/ti/g2/v7EJ4vo7JSlA5B0Vp6g0rqvaFXJdrgk-rPUXtA";
-  document.querySelectorAll('.subJoin').forEach(a => { if (SUB_URL) { a.href = SUB_URL; a.hidden = false; } });
+  document.querySelectorAll('.subJoin').forEach(a => {
+    if (!SUB_URL) return;
+    a.href = SUB_URL; a.hidden = false;
+    const box = a.parentElement; box.classList.add('two');
+    box.querySelectorAll('.m1').forEach(e => { e.hidden = true; }); box.querySelectorAll('.m2').forEach(e => { e.hidden = false; });
+  });
   const how = document.getElementById('howto');
   let seen = false;
   try { seen = localStorage.getItem('bv_opcha_howto') === '1'; } catch (e) {}
