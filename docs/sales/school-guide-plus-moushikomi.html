@@ -38,8 +38,13 @@
   .f td.tall { height: 9.5mm; vertical-align: top; padding-top: 1.2mm; }
   .omakase { display: inline-flex; align-items: center; gap: 1.4mm; font-size: 7.2pt; color: #2E3A42; }
   .box.sm { width: 3.4mm; height: 3.4mm; }
+  .f .opt { font-size: 6.6pt; color: #8C979E; }
 
-  .plans { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.6mm; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+  body.monitor .plans { grid-template-columns: 1fr 1fr 1fr; }
+  .only-monitor { display: none; }
+  body.monitor .only-monitor { display: block; }
+  body.monitor span.only-monitor { display: inline; }
   .pl { border: .3mm solid #BDB6A8; border-radius: 2.4mm; padding: 1.5mm 3mm; }
   .pl .ck { display: flex; align-items: center; gap: 2mm; font-size: 9.4pt; font-weight: 800; line-height: 1.3; }
   .box { flex: none; display: inline-block; width: 4.2mm; height: 4.2mm; border: .35mm solid #2E3A42; border-radius: .6mm; }
@@ -98,7 +103,7 @@
       <p class="pr">6か月 <b>10,000円</b></p>
       <p class="nt">2回目以降の6か月</p>
     </div>
-    <div class="pl">
+    <div class="pl only-monitor">
       <div class="ck maru"><span class="box"></span>モニター</div>
       <p class="pr">1か月 <b>無料</b></p>
       <p class="nt">最初の3教室まで。ほかの教室へのご案内で「掲載例」としてお見せします。続ける場合は初回限定の6か月5,000円</p>
@@ -115,7 +120,7 @@
     <tr><th>指導方針<small>進め方・1クラスの人数など</small></th><td colspan="3"></td></tr>
     <tr><th>体験レッスンについて<small>持ち物・当日の入会手続き</small></th><td colspan="3"></td></tr>
     <tr><th>教室からのメッセージ<small>100字くらいまで</small></th><td colspan="3" class="tall"></td></tr>
-    <tr><th>「通信を見た」の特典<small>あれば・教室で決めるもの</small></th><td colspan="3"></td></tr>
+    <tr><th>「通信を見た」の特典<small>任意・内容は教室で自由に</small></th><td colspan="3"><span class="opt">設けない場合は空欄で結構です</span></td></tr>
     <tr><th>体験の申込み先<small>フォームのURL・メール・電話</small></th><td colspan="3"></td></tr>
     <tr><th>写真<small>3枚まで</small></th><td colspan="3"><span class="omakase">メールでお送りください（教室の様子・作品など。お子さまのお顔が写っていないもの）</span></td></tr>
     <tr><th>文章</th><td colspan="3"><span class="omakase"><span class="box sm"></span>情報を送るので、文章はおまかせする（公開前に確認します）</span></td></tr>
@@ -136,7 +141,7 @@
   <div class="h"><span class="n maru">5</span><b class="maru">ご確認ください</b><span>印を付けてください</span></div>
   <div class="agree">
     <ul>
-      <li><span class="box"></span><span>お支払いは前払いです。お支払いを確認してから公開します（モニターは無料です）。インボイスの登録はしていません。</span></li>
+      <li><span class="box"></span><span>お支払いは前払いです。お支払いを確認してから公開します<span class="only-monitor">（モニターは無料です）</span>。インボイスの登録はしていません。</span></li>
       <li><span class="box"></span><span>掲載内容は、いただいた情報と教室の案内をもとにこちらで作成し、公開前にご確認いただきます。ほかの教室と形をそろえるため、表現を一部直させていただくことがあります。</span></li>
       <li><span class="box"></span><span>並び順は習い事の種類ごとの五十音順で、詳細掲載の有無によって変わりません。口コミ・評価点・ランキングは掲載しません。</span></li>
       <li><span class="box"></span><span>契約は自動で更新しません。6か月ごとにクリック数などをご報告し、続けるかを伺います。ご回答がない場合は基本掲載に戻し、請求はしません。</span></li>
@@ -153,5 +158,9 @@
 
   <div class="office"><div>事務の欄</div><div>受付日</div><div>請求書・領収書</div><div>入金の確認</div><div>掲載期間</div></div>
 </section>
+<script>
+  // ?monitor=1 のときだけ「モニター（1か月無料）」の欄を出す（モニターは、こちらから声をかけた教室だけ）
+  if (new URLSearchParams(location.search).get('monitor') === '1') document.body.classList.add('monitor');
+</script>
 </body>
 </html>
