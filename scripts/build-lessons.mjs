@@ -398,8 +398,9 @@ const n = units.length;
 const checkedDays = [...new Set([...list.filter((l) => l.kind === 'fact'), ...chains].map((l) => l.checked).filter(Boolean))].sort();
 const lastChecked = checkedDays.length ? fmtDay(checkedDays[checkedDays.length - 1]) : '';
 const stCount = (s) => units.filter((l) => (s ? l._st.includes(s) : !l._st.length)).length;
-const title = 'スクールガイド（小平の子どもの習い事）';
-const desc = '小平の子どもの習い事の教室を、年齢・ジャンル・駅でしぼって探せるページ。';
+// 🔁 2026-12-08 オーナー: 名前を「近くの習い事図鑑 ちかなら」に（Gemini と相談して決めた）。URL は school.html のまま
+const title = 'ちかなら｜近くの習い事図鑑（小平の子どもの習い事）';
+const desc = '小平の子どもの習い事の教室を、年齢・ジャンル・駅でしぼって探せる「近くの習い事図鑑 ちかなら」。';
 
 const html = `<!doctype html>
 <html lang="ja">
@@ -439,9 +440,10 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<link rel="
 
   main { padding: .4rem 0 5rem; }
   .ghead { background: var(--ground); border-bottom: 0; }
-  .ghead-in { padding-top: 1rem; padding-bottom: .5rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .8rem; }
-  .ghead h1 { font-size: clamp(1.6rem, 6vw, 2rem); margin: 0; }
-  .count { font-size: .86rem; font-weight: 700; color: var(--ink-soft); }
+  .ghead-in { padding-top: 1rem; padding-bottom: .5rem; display: flex; align-items: flex-end; flex-wrap: wrap; gap: .2rem .8rem; }
+  .ghead h1 { font-size: clamp(1.6rem, 6vw, 2rem); margin: 0; line-height: 1.15; }
+  .ghead h1 .kicker { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; color: var(--ink-soft); margin-bottom: .15rem; }
+  .count { font-size: .86rem; font-weight: 700; color: var(--ink-soft); padding-bottom: .1rem; }
   .count b { font-family: var(--maru); font-weight: 800; font-size: 1.35rem; color: var(--sky-deep); margin: 0 .15rem; font-variant-numeric: tabular-nums; }
   .nw { white-space: nowrap; }
 
@@ -670,7 +672,7 @@ ${navSub('lessons')}
 </nav>
 <header class="ghead">
   <div class="ghead-in">
-    <h1>スクールガイド</h1>
+    <h1><small class="kicker">近くの習い事図鑑</small>ちかなら</h1>
     <p class="count">掲載数<b>${n}</b>教室</p>
     ${inviteSlim({ text: '週末のおでかけ情報も、毎週水曜の朝にLINEで。', pos: 'ページの上' })}
   </div>

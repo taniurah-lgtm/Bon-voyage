@@ -52,7 +52,7 @@
   .top { background: var(--ground); padding: 0 0 2rem; }
   /* 空を上へ広げる: 写真のいちばん上の空の色（#9CDCFF）を敷き、その空に見出し。
      写真は、木の頭が見出しのすぐ下（--G）に来るように置く（木の頭は写真の上から24%）。--S は写真の縦の大きさ、--crop は木の頭から下をどこまで見せるか */
-  .hero-photo { --S: min(66.667vw, 826px); --G: 28px; --crop: .68; position: relative; display: flex; flex-direction: column; margin: 0 auto; max-width: 1240px; border-radius: 0 0 40px 40px; overflow: hidden; background: #9CDCFF; }
+  .hero-photo { --S: min(66.667vw, 826px); --G: 28px; --crop: .68; position: relative; display: flex; flex-direction: column; margin: 0 auto; max-width: 1240px; border-radius: 0; overflow: hidden; background: #9CDCFF; }
   .hero-copy { position: relative; z-index: 1; width: 100%; box-sizing: border-box; padding-top: 1rem; }
   .hero-photo .photo { display: block; width: 100%; height: calc(var(--S) * var(--crop) + var(--G)); margin-top: calc(18px - var(--G)); object-fit: cover; object-position: 50% calc(var(--G) - var(--S) * .24);
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--G)); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--G)); }
@@ -60,7 +60,7 @@
   .pill b { color: #fff; background: var(--coral-ink); border-radius: 999px; padding: .15rem .65rem; font-size: .74rem; }
   .hero h1 { font-family: var(--mincho); font-weight: 800; font-size: clamp(1.35rem, 6.2vw, 2.4rem); line-height: 1.45; letter-spacing: .04em; margin: 0; color: #24323B; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
   .hero h1 .ph { display: inline-block; }
-  .who { font-family: var(--mincho); font-weight: 800; font-size: 1.02rem; line-height: 1.45; margin: .55rem 0 0; letter-spacing: .04em; color: #24323B; }
+  .who { font-family: var(--mincho); font-weight: 800; font-size: 1.02rem; line-height: 1.45; margin: 0 0 .45rem; letter-spacing: .04em; color: #24323B; } /* 2026-12-08 オーナー: 宛先を上・キャッチを下に */
   .who span, .lede span { display: inline-block; }
   /* 背の低い画面（iPhone SE の Safari など）: 写真の下を少し切って、LINEのボタンを最初の画面に入れる */
   @media (max-width: 899px) and (max-height: 620px) { .hero-photo { --crop: .3; } .who { font-size: .92rem; } .hero h1 { font-size: clamp(1.22rem, 5.8vw, 1.9rem); } .pill { margin-bottom: .45rem; } .hero-copy { padding-top: .8rem; } }
@@ -262,7 +262,7 @@
     .hero-photo { --G: 48px; --crop: .36; }
     .hero-photo .photo { margin-top: calc(34px - var(--G)); height: clamp(176px, calc(100vh - 486px), calc(var(--S) * var(--crop) + var(--G))); }
     .hero-copy { padding-top: 2.4rem; }
-    .who { font-size: 1.3rem; margin-top: .7rem; }
+    .who { font-size: 1.3rem; margin-bottom: .6rem; }
     .hero-act { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; align-items: start; padding-top: 2rem; }
     .hero-act .stats { margin-top: 0; border-top: 0; padding-top: .3rem; }
     .sample { padding: 0; }
@@ -367,7 +367,7 @@
       <a class="bvnav-cta" href="https://lin.ee/YtcfjnX" target="_blank" rel="noopener" data-pos="ナビ">LINE<span class="bv-lg">で受け取る</span></a>
     </div>
   </div>
-  <div class="bvnav-sub"><div class="bvnav-sub-in"><a href="/calendar.html"><span aria-hidden="true">📅</span>カレンダー</a><a href="/map.html"><span aria-hidden="true">🗺️</span>マップ</a><a href="/school.html"><span aria-hidden="true">🎒</span>スクールガイド</a><a href="/cafe.html"><span aria-hidden="true">☕</span>カフェ情報</a><a href="/entei.html"><span aria-hidden="true">🏫</span>幼稚園だより</a><a href="/teirei.html"><span aria-hidden="true">📚</span>児童館・図書館</a></div></div>
+  <div class="bvnav-sub"><div class="bvnav-sub-in"><a href="/calendar.html"><span aria-hidden="true">📅</span>カレンダー</a><a href="/map.html"><span aria-hidden="true">🗺️</span>マップ</a><a href="/school.html"><span aria-hidden="true">🎒</span>習い事 ちかなら</a><a href="/cafe.html"><span aria-hidden="true">☕</span>カフェ情報</a><a href="/entei.html"><span aria-hidden="true">🏫</span>幼稚園だより</a><a href="/teirei.html"><span aria-hidden="true">📚</span>児童館・図書館</a></div></div>
 </nav>
 
 <main>
@@ -376,8 +376,8 @@
       <div class="hero-photo">
         <div class="hero-copy in">
           <p class="pill"><b>毎週水曜 朝</b><span id="next-issue">LINEでお届け</span></p>
-          <h1><span class="ph">家族の</span><span class="ph">大切な週末に、</span><br><span class="ph">すてきな旅を</span></h1>
           <p class="who"><span>小平市と、となりの市に住む</span><span>子育て家庭へ</span></p>
+          <h1><span class="ph">家族の</span><span class="ph">大切な週末に、</span><br><span class="ph">すてきな旅を</span></h1>
           <div class="hero-qr" aria-hidden="true"><img src="/assets/line-qr.png" alt="" width="112" height="112" loading="lazy"><p><b>スマホで受け取る</b><span>カメラで読み取ると、</span><span>LINEの友だち追加へ</span></p></div>
         </div>
         <img class="photo" src="/assets/hero-park-1200.webp" srcset="/assets/hero-park-800.webp 800w, /assets/hero-park-1200.webp 1200w, /assets/hero-park-1600.webp 1600w" sizes="(min-width: 1240px) 1240px, 100vw" alt="都立小金井公園の芝生と大きな木" width="1200" height="800" fetchpriority="high">
@@ -472,7 +472,7 @@
         <a class="tool" href="/teirei.html"><i class="c-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg></i><b>児童館・図書館</b></a>
         <a class="tool" href="/entei.html"><i class="c-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></i><b>幼稚園だより</b></a>
         <a class="tool" href="/cafe.html"><i class="c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.5 1 2.5M12 3.5c0 1 1 1.5 1 2.5"/></svg></i><b>子連れカフェ</b></a>
-        <a class="tool" href="/school.html"><i class="c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3h5A2.5 2.5 0 0 1 17 5.5V7"/><rect x="4" y="7" width="16" height="14" rx="3"/><path d="M4 12h16"/><path d="M10 12v2h4v-2"/></svg></i><b>スクールガイド</b></a>
+        <a class="tool" href="/school.html"><i class="c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3h5A2.5 2.5 0 0 1 17 5.5V7"/><rect x="4" y="7" width="16" height="14" rx="3"/><path d="M4 12h16"/><path d="M10 12v2h4v-2"/></svg></i><b>習い事 ちかなら</b></a>
         <a class="tool" href="/issues.html"><i class="c-lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></i><b>バックナンバー</b></a>
       </nav>
     </div>
