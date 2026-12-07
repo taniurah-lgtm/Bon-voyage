@@ -398,9 +398,9 @@ const n = units.length;
 const checkedDays = [...new Set([...list.filter((l) => l.kind === 'fact'), ...chains].map((l) => l.checked).filter(Boolean))].sort();
 const lastChecked = checkedDays.length ? fmtDay(checkedDays[checkedDays.length - 1]) : '';
 const stCount = (s) => units.filter((l) => (s ? l._st.includes(s) : !l._st.length)).length;
-// 🔁 2026-12-08 オーナー: 名前を「近くの習い事図鑑 ちかなら」に（Gemini と相談して決めた）。URL は school.html のまま
-const title = 'ちかなら｜近くの習い事図鑑（小平の子どもの習い事）';
-const desc = '小平の子どもの習い事の教室を、年齢・ジャンル・駅でしぼって探せる「近くの習い事図鑑 ちかなら」。';
+// 🔁 2026-12-08 オーナー: 名前を「近場の習い事図鑑 ちかなら」に（Gemini と相談して決めた）。URL は school.html のまま
+const title = 'ちかなら｜近場の習い事図鑑（小平の子どもの習い事）';
+const desc = '小平の子どもの習い事の教室を、年齢・ジャンル・駅でしぼって探せる「近場の習い事図鑑 ちかなら」。';
 
 const html = `<!doctype html>
 <html lang="ja">
@@ -672,7 +672,7 @@ ${navSub('lessons')}
 </nav>
 <header class="ghead">
   <div class="ghead-in">
-    <h1><small class="kicker">近くの習い事図鑑</small>ちかなら</h1>
+    <h1><small class="kicker">近場の習い事図鑑</small>ちかなら</h1>
     <p class="count">掲載数<b>${n}</b>教室</p>
     ${inviteSlim({ text: '週末のおでかけ情報も、毎週水曜の朝にLINEで。', pos: 'ページの上' })}
   </div>
