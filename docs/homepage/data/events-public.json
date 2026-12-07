@@ -7917,6 +7917,43 @@
    "gk": "96af447b5a40"
   },
   {
+   "id": "E303",
+   "name": "東久留米市立中央図書館「冬のおはなし会」",
+   "dates": [
+    "2026-12-20"
+   ],
+   "span": null,
+   "when": "2026年12月20日(日) 11:00〜11:30",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "11:00",
+   "end": "11:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "東久留米市立中央図書館 1階 えほんのもり（東久留米市中央町2-6-23）",
+   "mapq": "東久留米市立中央図書館 えほんのもり",
+   "summary": "大型絵本や手遊びなど、季節を楽しむおはなし会（公式）。ふだんより少し特別な回（図書館の投稿）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "✕",
+    "pre": "◎",
+    "elem": "○"
+   },
+   "cost": "",
+   "discount": "",
+   "target": "3歳から小学生（保護者も一緒に入れる）／申込: 不要／料金: 記載なし（要確認）",
+   "url": "https://www.city.higashikurume.lg.jp/library/1024999/1030047.html",
+   "tentative": false,
+   "deadline": null,
+   "cat": "public",
+   "gk": "938d9dce1bea"
+  },
+  {
    "id": "E216",
    "name": "年末のごほうびマーケット「わくわく冬色フェス」（田無アスタ）",
    "dates": [
@@ -8113,6 +8150,51 @@
    "deadline": null,
    "cat": "other",
    "gk": "681a3984beb1"
+  },
+  {
+   "id": "E302",
+   "name": "中央公民館 子育て支援講座「五感を育む、親子のコミュニケーション」",
+   "dates": [
+    "2027-01-14",
+    "2027-01-21"
+   ],
+   "span": null,
+   "when": "2027年1月14日(木)・21日(木) 各10:00〜12:00（全2回）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 2,
+   "start": "10:00",
+   "end": "12:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "小平市中央公民館 地下1階 和室（けやき）（小平市小川町2-1325）",
+   "mapq": "小平市中央公民館 地下 和室",
+   "summary": "年齢ごとの発達を学びながら、毎日のくらしの中の子育てのヒントと、情報に振り回されない子育ての軸を一緒に見つける（公式）。講師: 市内の幼稚園の園長",
+   "kidsNote": "",
+   "caution": "",
+   "contact": {
+    "tel": "042-341-0861",
+    "who": ""
+   },
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "◎",
+    "pre": "○",
+    "elem": "✕"
+   },
+   "cost": "記載なし（要確認）／託児: なし",
+   "discount": "",
+   "target": "市内在住・在勤で、5歳未満の子どもと保護者／定員: 20組40人（多いときは抽選。12/26(土)以降に全員へ結果を連絡）",
+   "url": "https://www.city.kodaira.tokyo.jp/event/131/131176.html",
+   "tentative": false,
+   "deadline": {
+    "date": "2026-12-24",
+    "raw": "12月24日(木)まで、申込フォームか電話（中央公民館 042-341-0861・日曜・月曜・祝日を除く9:00〜17:00）"
+   },
+   "cat": "public",
+   "gk": "bf2b31b27bd3"
   },
   {
    "id": "E256",
