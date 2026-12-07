@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "events": [
   {
    "id": "E51",
@@ -8332,6 +8332,45 @@
    "source": "events/2026-12.md"
   },
   {
+   "id": "E305",
+   "name": "こだいら観光まちづくり協会「クリスマスマルシェ2026」（小平中央公園）",
+   "dates": [
+    "2026-12-19"
+   ],
+   "span": null,
+   "when": "2026年12月19日(土) 10:00〜15:00",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:00",
+   "end": "15:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "小平中央公園（小平市）",
+   "mapq": "小平中央公園",
+   "summary": "ハンドメイドのクリスマス雑貨、ワークショップ、小平産の冬野菜、ブルーベリーの商品、キッチンカー、コダレンジャーショーなど（主催）",
+   "kidsNote": "",
+   "caution": "",
+   "contact": null,
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "○",
+    "pre": "◎",
+    "elem": "◎"
+   },
+   "cost": "入場料・ワークショップの料金は記載なし（要確認）／雨天時: 記載なし（要確認）",
+   "discount": "",
+   "target": "",
+   "url": "https://kodaira-tourism.com/event/23149/",
+   "status": "候補",
+   "confidence": "公式確認済み（2026-12-07）",
+   "tentative": false,
+   "deadline": null,
+   "source": "events/2026-12.md"
+  },
+  {
    "id": "E224",
    "name": "ガールスカウト東京都第76団「アップサイクル織物体験＆ガールスカウト76団見学会」（鈴木公民館）",
    "dates": [
@@ -8496,6 +8535,45 @@
    "url": "https://www.city.higashikurume.lg.jp/library/1024999/1030047.html",
    "status": "候補",
    "confidence": "公式確認済み（2026-12-07）",
+   "tentative": false,
+   "deadline": null,
+   "source": "events/2026-12.md"
+  },
+  {
+   "id": "E306",
+   "name": "KIDS CHRISTMAS PARTY 2026（小平TMCホール）",
+   "dates": [
+    "2026-12-20"
+   ],
+   "span": null,
+   "when": "2026年12月20日(日) 10:00〜12:00",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:00",
+   "end": "12:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "小平TMCホール（小平市喜平町1-9-15）。車での来場は控えてほしい、とのこと（公共交通・自転車・徒歩で）",
+   "mapq": "小平市小平TMCホール",
+   "summary": "自然素材を使ったクリスマスリース作りと、ミニコンサート。最後に「特別ゲスト」も来るかもしれない（主催）",
+   "kidsNote": "",
+   "caution": "",
+   "contact": null,
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "△",
+    "pre": "○",
+    "elem": "◎"
+   },
+   "cost": "リース作りの材料費 1人1,000円（見学・付き添いは無料）。ミニコンサートは無料",
+   "discount": "",
+   "target": "年長〜小学6年生（リース作り）。ミニコンサートはだれでも無料",
+   "url": "https://forms.gle/WobxDN2wLTfKF6Zg6",
+   "status": "候補",
+   "confidence": "主催の申込フォームで確認（2026-12-07）",
    "tentative": false,
    "deadline": null,
    "source": "events/2026-12.md"
@@ -9410,7 +9488,8 @@
    "E224",
    "E275",
    "E286",
-   "E303"
+   "E303",
+   "E306"
   ],
   "2026-11-23": [
    "E249",
@@ -9492,7 +9571,8 @@
   ],
   "2026-12-19": [
    "E247",
-   "E285"
+   "E285",
+   "E305"
   ],
   "2026-12-27": [
    "E216"
