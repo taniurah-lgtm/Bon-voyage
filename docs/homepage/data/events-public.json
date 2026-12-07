@@ -7554,6 +7554,43 @@
    "gk": "79534f5e8ecd"
   },
   {
+   "id": "E304",
+   "name": "光ヶ丘通り商店会「もちつき大会」",
+   "dates": [
+    "2026-12-13"
+   ],
+   "span": null,
+   "when": "2026年12月13日(日) 11:00〜。終わりの時刻は記載なし（要確認）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "11:00",
+   "end": null,
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "ファミリーマート小平光ヶ丘店 駐車場（小平市）",
+   "mapq": "ファミリーマート小平光ヶ丘店 駐車場",
+   "summary": "もちつき大会。子どもも、もちつきに参加できる。雨天中止",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "○",
+    "pre": "◎",
+    "elem": "◎"
+   },
+   "cost": "おもちの販売: あんこ・きなこ・のりまぶし・花カツオまぶし 各300円。ほかの料金は記載なし（要確認）",
+   "discount": "",
+   "target": "",
+   "url": "",
+   "tentative": false,
+   "deadline": null,
+   "cat": "other",
+   "gk": "6d8f797052bb"
+  },
+  {
    "id": "E272",
    "name": "こぐま広場（12月は「写真の広場」・中野産婦人科医院ホール）",
    "dates": [
