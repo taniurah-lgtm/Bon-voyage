@@ -146,7 +146,7 @@ https://bonvoya.nicomaru.tokyo/
   | 1 | 左上 | **カレンダー** | https://bonvoya.nicomaru.tokyo/calendar.html |
   | 2 | 右上 | **おでかけマップ** | https://bonvoya.nicomaru.tokyo/map.html |
   | 3 | 左下 | **子連れカフェ** | https://bonvoya.nicomaru.tokyo/cafe.html |
-  | 4 | 右下 | **習い事図鑑**（下に「小平の習い事を探す」。名前は「近場の習い事図鑑 ちかなら」。2026-12-08 に「スクールガイド」から改名・画像を作り直した。**LINE の管理画面で画像の差し替えが要る**） | https://bonvoya.nicomaru.tokyo/school.html |
+  | 4 | 右下 | **近場の習い事図鑑**（下に「小平の習い事を探す」。12/8 オーナー「全部、近場の習い事図鑑で統一」。2026-12-08 に「スクールガイド」から改名・画像を作り直した。**LINE の管理画面で画像の差し替えが要る**） | https://bonvoya.nicomaru.tokyo/school.html |
 
   - それまで（2026-09-04〜12-02）は3ボタン（カレンダー／おでかけマップ／ホームページ・`docs/homepage/assets/richmenu.png`）
 

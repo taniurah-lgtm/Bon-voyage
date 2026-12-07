@@ -399,8 +399,8 @@ const checkedDays = [...new Set([...list.filter((l) => l.kind === 'fact'), ...ch
 const lastChecked = checkedDays.length ? fmtDay(checkedDays[checkedDays.length - 1]) : '';
 const stCount = (s) => units.filter((l) => (s ? l._st.includes(s) : !l._st.length)).length;
 // 🔁 2026-12-08 オーナー: 名前を「近場の習い事図鑑 ちかなら」に（Gemini と相談して決めた）。URL は school.html のまま
-const title = 'ちかなら｜近場の習い事図鑑（小平の子どもの習い事）';
-const desc = '小平の子どもの習い事の教室を、年齢・ジャンル・駅でしぼって探せる「近場の習い事図鑑 ちかなら」。';
+const title = '近場の習い事図鑑（小平の子どもの習い事）'; // 12/8 オーナー「全部、近場の習い事図鑑で統一。ページのトップ見出しだけ 小さく近場の習い事図鑑＋ちかなら」
+const desc = '小平の子どもの習い事の教室を、年齢・ジャンル・駅でしぼって探せる「近場の習い事図鑑」。';
 
 const html = `<!doctype html>
 <html lang="ja">
