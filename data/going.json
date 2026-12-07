@@ -1,5 +1,6 @@
 {
   "_about": "年齢別ページの「行く予定」ボタン（2026-12-05 オーナー）。url は scripts/gas/going-counter.gs をウェブアプリにしたURL。空ならボタンを出さない。from の号から出す",
-  "url": "",
-  "from": "2026-12-09"
+  "url": "https://script.google.com/macros/s/AKfycbyzMgR7Puwh-Cfn9_Xisg4sklUwivNMHubpfLmZF9CeWvknXfuRUT3bM7Er-NLxtQya/exec",
+  "from": "2026-12-09",
+  "_set": "2026-12-07 オーナーがウェブアプリにした（実行: オーナー／アクセス: 全員）。GET ?keys= と POST（鍵が不正なら ok:false で何も書かない）を確かめた"
 }

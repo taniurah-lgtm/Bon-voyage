@@ -231,7 +231,7 @@ fetch('/data/events-public.json', { cache: 'no-cache' })
       // すると h1→h3 の飛びになるので h2 で出す。
       monthLevel: 2,
       // 🆕 2026-12-06「行く予定」ボタン（年齢別ページと同じ数。オーナー「カレンダーとも連携してほしい」）。url が空なら出ない
-      going: null,
+      going: {"url":"https://script.google.com/macros/s/AKfycbyzMgR7Puwh-Cfn9_Xisg4sklUwivNMHubpfLmZF9CeWvknXfuRUT3bM7Er-NLxtQya/exec","min":3},
     });
     if (data && data.events && data.events.length) {
       document.querySelector('.fallback').hidden = true;

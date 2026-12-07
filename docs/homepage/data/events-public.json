@@ -34,7 +34,8 @@
    "url": "https://www.higasimurayama-yasakajinja.jp/cont5/main.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "8ec0dbbc79e4"
   },
   {
    "id": "E13",
@@ -69,7 +70,8 @@
    "url": "https://festival.hanakoganei.net/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "dcd6aa332e61"
   },
   {
    "id": "E7",
@@ -111,7 +113,8 @@
    "url": "https://www.seibuen-amusement-park.jp/2026summer/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "fd1347b20735"
   },
   {
    "id": "E2",
@@ -145,7 +148,8 @@
    "url": "https://www.ookunitamajinja.or.jp/matsuri/7-sumomo.php",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "e9b4325b4a5e"
   },
   {
    "id": "E3",
@@ -182,7 +186,8 @@
    "url": "https://summer.walkerplus.com/odekake/detail_e/ar0313e71549/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "b8a620976812"
   },
   {
    "id": "E4",
@@ -218,7 +223,8 @@
    "url": "https://www.mod.go.jp/asdf/iruma/kouhou/public_FW/index2025.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "98e5ecfa66c6"
   },
   {
    "id": "E14",
@@ -256,7 +262,8 @@
    "url": "https://kodaira-tourism.com/event/3369/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "9aa2c5a9a6da"
   },
   {
    "id": "E17",
@@ -291,7 +298,8 @@
    "url": "https://koganeiawaodori.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "41dd1c9be952"
   },
   {
    "id": "E5",
@@ -325,7 +333,8 @@
    "url": "https://hanabi.tokyo-tachikawa.org/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "e0fabd4641d5"
   },
   {
    "id": "E22",
@@ -359,7 +368,8 @@
    "url": "https://www.city.kodaira.tokyo.jp/event/127/127980.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "a4669a6ecf96"
   },
   {
    "id": "E23",
@@ -394,7 +404,8 @@
    "url": "https://www.tatemonoen.jp/event/page/2026_yusuzumi.php",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "190910453019"
   },
   {
    "id": "E24",
@@ -428,7 +439,8 @@
    "url": "https://www.city.sayama.saitama.jp/kankou/kanko/tanabata/index.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "b38ce15e5394"
   },
   {
    "id": "E25",
@@ -462,7 +474,8 @@
    "url": "https://higashikurume.net/event.html",
    "tentative": true,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "7ecd3337328e"
   },
   {
    "id": "E26",
@@ -497,7 +510,8 @@
    "url": "https://musashino-kanko.com/topics/musashino_natsumaturi-bonodori/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "b63a9ffd714a"
   },
   {
    "id": "E36",
@@ -543,7 +557,8 @@
    "url": "https://www.seibuen-amusement-park.jp/2026summer/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "4801704a877d"
   },
   {
    "id": "E31",
@@ -581,7 +596,8 @@
    "url": "https://www.sumiyoshijinja.or.jp/information.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "8e0ea3d63485"
   },
   {
    "id": "E35",
@@ -617,7 +633,8 @@
    "url": "https://www.jinguhanabi.com/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "47a729e3f31c"
   },
   {
    "id": "E56",
@@ -654,7 +671,8 @@
    "url": "https://www.asta.co.jp/event/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "95b16a55d4a0"
   },
   {
    "id": "E57",
@@ -692,7 +710,8 @@
    "url": "https://www.asta.co.jp/update/event_260817.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "a831fa485162"
   },
   {
    "id": "E44",
@@ -741,7 +760,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "01445c42634f"
   },
   {
    "id": "E62",
@@ -778,7 +798,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "6b8b2c217abc"
   },
   {
    "id": "E45",
@@ -818,7 +839,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "a5ea412ae53a"
   },
   {
    "id": "E37",
@@ -853,7 +875,8 @@
    "url": "https://mitaka-awaodori.com/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "cc12b06988fc"
   },
   {
    "id": "E39",
@@ -888,7 +911,8 @@
    "url": "https://www.azabujuban.or.jp/topics/topics_event/23867/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "ce8c2e6d433c"
   },
   {
    "id": "E58",
@@ -925,7 +949,8 @@
    "url": "https://www.asta.co.jp/update/event_260822_2.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "98ae0f1f7620"
   },
   {
    "id": "E64",
@@ -961,7 +986,8 @@
    "url": "https://www.asta.co.jp/update/event_260822.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "cf16a1d24e4a"
   },
   {
    "id": "E47",
@@ -1001,7 +1027,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "9f629db264d6"
   },
   {
    "id": "E61",
@@ -1041,7 +1068,8 @@
    "url": "https://www.asta.co.jp/update/event_260824.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "72278b06d5da"
   },
   {
    "id": "E38",
@@ -1076,7 +1104,8 @@
    "url": "http://takiyama.in.coocan.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "a1033705697d"
   },
   {
    "id": "E40",
@@ -1117,7 +1146,8 @@
    "url": "https://akishima-kujiramatsuri.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "01225027a079"
   },
   {
    "id": "E41",
@@ -1151,7 +1181,8 @@
    "url": "https://www.city.musashimurayama.lg.jp/kankou/1004434/1001617.html",
    "tentative": true,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "4ec16bb80076"
   },
   {
    "id": "E42",
@@ -1186,7 +1217,8 @@
    "url": "https://www.koenji-awaodori.com/about/about01.html",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "7f607b459965"
   },
   {
    "id": "E59",
@@ -1223,7 +1255,8 @@
    "url": "https://www.asta.co.jp/event/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "fe46e69f5082"
   },
   {
    "id": "E68",
@@ -1259,7 +1292,8 @@
    "url": "https://www.city.kodaira.tokyo.jp/event/129/129131.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "fd1c210e0d09"
   },
   {
    "id": "E60",
@@ -1301,7 +1335,8 @@
    "url": "https://www.asta.co.jp/update/event_260831.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "6e72cb3b7266"
   },
   {
    "id": "E110",
@@ -1340,7 +1375,8 @@
    "url": "https://www.tamarokuto.or.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "6d48bfa99550"
   },
   {
    "id": "E71",
@@ -1377,7 +1413,8 @@
    "url": "https://kodaji.ashita-ba.co.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "ada3a43c078b"
   },
   {
    "id": "E95",
@@ -1414,7 +1451,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "0743189d3fbd"
   },
   {
    "id": "E48",
@@ -1457,7 +1495,8 @@
     "date": "2026-08-28",
     "raw": "8/5(水)〜28(金) 申込フォーム(先着順)"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "e89345ce0cba"
   },
   {
    "id": "E72",
@@ -1493,7 +1532,8 @@
    "url": "https://kodaji.ashita-ba.co.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "2f9a05bf9a8e"
   },
   {
    "id": "E50",
@@ -1536,7 +1576,8 @@
     "date": "2026-08-24",
     "raw": "8/24(月)まで 申込フォーム(電話・電子メール可)"
    },
-   "cat": "class"
+   "cat": "class",
+   "gk": "f239ffd3fb5e"
   },
   {
    "id": "E69",
@@ -1576,7 +1617,8 @@
    "url": "https://www.city.kodaira.tokyo.jp/event/129/129344.html",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "e0c8f3afbd0a"
   },
   {
    "id": "E73",
@@ -1612,7 +1654,8 @@
    "url": "https://kodaji.ashita-ba.co.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "63d9c38a4d1a"
   },
   {
    "id": "E74",
@@ -1651,7 +1694,8 @@
    "url": "https://www.showakinen-koen.jp/event/56303/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "73d22ff5993a"
   },
   {
    "id": "E76",
@@ -1688,7 +1732,8 @@
    "url": "https://www.tatemonoen.jp/event/schedule/2026/schedule789.php",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "19eab4d11a3b"
   },
   {
    "id": "E49",
@@ -1727,7 +1772,8 @@
     "date": "2026-09-12",
     "raw": "8/5(水)〜9/12(土)までに電子メールで件名に参加者の氏名・学年を明記"
    },
-   "cat": "class"
+   "cat": "class",
+   "gk": "6e7251dba334"
   },
   {
    "id": "E52",
@@ -1763,7 +1809,8 @@
    "url": "https://ensenblelunare.jimdofree.com/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "86f669ef564a"
   },
   {
    "id": "E104",
@@ -1799,7 +1846,8 @@
    "url": "https://www.kodairahmassoc.com/event-details/hanakoganeiyajishuttenshaboshu",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "73e80bc22b70"
   },
   {
    "id": "E112",
@@ -1840,7 +1888,8 @@
    "url": "https://www.tokyo-park.or.jp/park/koganei/news/2026/9_19.html",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "b84a52f43048"
   },
   {
    "id": "E77",
@@ -1884,7 +1933,8 @@
    "url": "https://www.tatemonoen.jp/event/schedule/2026/schedule789.php",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "286af1e41feb"
   },
   {
    "id": "E97",
@@ -1921,7 +1971,8 @@
    "url": "https://kodaira-tourism.com/event/22870/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "bd3cd690d597"
   },
   {
    "id": "E106",
@@ -1958,7 +2009,8 @@
    "url": "https://kumanogu.com/shinkousai/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "8dc8ff36f13d"
   },
   {
    "id": "E107",
@@ -1998,7 +2050,8 @@
    "url": "https://www.syakaifukushi.kodaira.tokyo.jp/service/news/taisyo/20260722.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "196047a69b50"
   },
   {
    "id": "E132",
@@ -2034,7 +2087,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "619c4cd04ddd"
   },
   {
    "id": "E137",
@@ -2073,7 +2127,8 @@
     "date": "2026-10-16",
     "raw": "託児（ママメイト埼玉支部・締切10/16）・仮装OK・駐車場なし・2階席はエレベーターなしまで入っている）。"
    },
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "e0c0d81b053c"
   },
   {
    "id": "E175",
@@ -2112,7 +2167,8 @@
    "url": "https://www.tamarokuto.or.jp/blog/press/2026/10/07/planetarium_voyager/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "71d908d65104"
   },
   {
    "id": "E129",
@@ -2151,7 +2207,8 @@
    "url": "https://www.tamarokuto.or.jp/blog/press/2026/09/17/event_railway/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "56e79996e811"
   },
   {
    "id": "E152",
@@ -2187,7 +2244,8 @@
    "url": "https://www.tokyo-zoo.net/inokashira/visitor-info/tickets/index.html",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "aaab28a37f1c"
   },
   {
    "id": "E143",
@@ -2223,7 +2281,8 @@
    "url": "https://www.tamarokuto.or.jp/event/index.html?c=event&info=3349&day=2026-10-02",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "f8b2d6b60b00"
   },
   {
    "id": "E116",
@@ -2259,7 +2318,8 @@
    "url": "https://kodaira-tourism.com/event/22948/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "30719e7ea439"
   },
   {
    "id": "E127",
@@ -2296,7 +2356,8 @@
    "url": "https://www.tamarokuto.or.jp/blog/press/2026/09/17/event_railway/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "d61bcecf1dab"
   },
   {
    "id": "E128",
@@ -2333,7 +2394,8 @@
    "url": "https://www.tamarokuto.or.jp/blog/press/2026/09/17/event_railway/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "9aa35bf7147b"
   },
   {
    "id": "E154",
@@ -2370,7 +2432,8 @@
    "url": "https://koganei-kanko.jp/event/15196",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "4ea65d13c106"
   },
   {
    "id": "E161",
@@ -2411,7 +2474,8 @@
    "url": "https://www.city.musashino.lg.jp/shiseijoho/shisaku_keikaku/toshiseibibu_shisaku_keikaku/parkarea/1052137.html",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "7f394b28b074"
   },
   {
    "id": "E165",
@@ -2448,7 +2512,8 @@
    "url": "http://www.tokyo-jinjacho.or.jp/kitatama/kodaira/5413",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "cfeee05ed8e6"
   },
   {
    "id": "E136",
@@ -2487,7 +2552,8 @@
    "url": "https://kodaira-sewer.jp/events/2600",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "1f5a1bdb4206"
   },
   {
    "id": "E130",
@@ -2523,7 +2589,8 @@
    "url": "https://www.koguma-waccacca.com/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "fa58115d5d85"
   },
   {
    "id": "E145",
@@ -2568,7 +2635,8 @@
    "url": "https://www.tamarokuto.or.jp/event/index.html?c=event&info=3672&day=2026-10-10",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "ec4e96c4e3ae"
   },
   {
    "id": "E160",
@@ -2604,7 +2672,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "class"
+   "cat": "class",
+   "gk": "07aff36eb1cf"
   },
   {
    "id": "E166",
@@ -2641,7 +2710,8 @@
    "url": "http://tanashijinja.or.jp/info/reitaisai",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "c52516f7d3f7"
   },
   {
    "id": "E172",
@@ -2681,7 +2751,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "c291834532c6"
   },
   {
    "id": "E98",
@@ -2718,7 +2789,8 @@
    "url": "https://2026.kodairacraft.tokyo/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "4ed9d56a4c6a"
   },
   {
    "id": "E123",
@@ -2758,7 +2830,8 @@
    "url": "https://www.city.kodaira.tokyo.jp/kurashi/130/130559.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "0aec472b36a7"
   },
   {
    "id": "E153",
@@ -2794,7 +2867,8 @@
    "url": "https://www.tokyo-park.or.jp/park/koganei/news/2026/10_11.html",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "638f5e636450"
   },
   {
    "id": "E105",
@@ -2830,7 +2904,8 @@
    "url": "https://kodaira-tourism.com/event/22974/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "4bf640b3088e"
   },
   {
    "id": "E135",
@@ -2869,7 +2944,8 @@
     "date": "2026-10-16",
     "raw": "9/20(日) 10:00 から受付開始。10/16(金)まで。先着順"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "ec51f4f60dec"
   },
   {
    "id": "E141",
@@ -2906,7 +2982,8 @@
    "url": "https://www.tsuda.ac.jp/access.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "ac47a854eaa2"
   },
   {
    "id": "E148",
@@ -2943,7 +3020,8 @@
    "url": "https://group.kadokawa.co.jp/information/promotional_topics/article-15705.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "d02b93cad9b0"
   },
   {
    "id": "E134",
@@ -2979,7 +3057,8 @@
    "url": "https://www.city.kodaira.tokyo.jp/shihou/files/130782/130782/att_0000025.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "9f4685516001"
   },
   {
    "id": "E157",
@@ -3015,7 +3094,8 @@
    "url": "https://www.ghibli-museum.jp/news/015611/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "6ad5942d0aab"
   },
   {
    "id": "E100",
@@ -3054,7 +3134,8 @@
    "url": "https://event.cyclestart.jp/kids-event-entry/koganei261021",
    "tentative": false,
    "deadline": null,
-   "cat": "class"
+   "cat": "class",
+   "gk": "30e41efd0cfe"
   },
   {
    "id": "E140",
@@ -3096,7 +3177,8 @@
    "url": "https://geisai.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "9ac7d36a8b87"
   },
   {
    "id": "E162",
@@ -3132,7 +3214,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "b0d78a1fd3e8"
   },
   {
    "id": "E181",
@@ -3171,7 +3254,8 @@
    "url": "https://www.tokyo-park.or.jp/special/flowerandlight/koganei2026autumn/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "e811987419c0"
   },
   {
    "id": "E182",
@@ -3209,7 +3293,8 @@
    "url": "https://www.tokyo-park.or.jp/special/flowerandlight/koganei2026autumn/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "11e304e7c915"
   },
   {
    "id": "E186",
@@ -3247,7 +3332,8 @@
    "url": "https://ogawa-palette.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "b3fb2ddd16d3"
   },
   {
    "id": "E131",
@@ -3283,7 +3369,8 @@
    "url": "https://www.gasmuseum.jp/topics/20261015/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "db35db86bbc5"
   },
   {
    "id": "E147",
@@ -3324,7 +3411,8 @@
    "url": "https://www.tokofes.com/about/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "2e023681ddf5"
   },
   {
    "id": "E164",
@@ -3367,7 +3455,8 @@
     "date": "2026-10-15",
     "raw": "✅ 託児の申込は 10/15(木) で締切ずみ（講演会の申込とは別の受付だった）"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "41c2f6b13cfa"
   },
   {
    "id": "E184",
@@ -3404,7 +3493,8 @@
    "url": "https://tokorozawa-sakuratown.com/event_categories/halloween-marche.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "9544506bce50"
   },
   {
    "id": "E193",
@@ -3441,7 +3531,8 @@
    "url": "",
    "tentative": true,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "af3528c58670"
   },
   {
    "id": "E103",
@@ -3480,7 +3571,8 @@
     "date": "2026-10-16",
     "raw": "⏳ 託児サービスあり。締切 10月16日(金)"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "7aa301990f5b"
   },
   {
    "id": "E139",
@@ -3516,7 +3608,8 @@
    "url": "https://takanodai-kodomomatsuri.miyachi381.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "87bea6ff6ccf"
   },
   {
    "id": "E179",
@@ -3556,7 +3649,8 @@
    "url": "https://www.tokyo-park.or.jp/park/koganei/news/2026/10_25_2026.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "ef75b5e277f4"
   },
   {
    "id": "E189",
@@ -3592,7 +3686,8 @@
    "url": "https://www.kumegawashoutenkai.jp/2026/10/02/halloween2026/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "fdee9d70f3ff"
   },
   {
    "id": "E214",
@@ -3631,7 +3726,8 @@
    "url": "https://www.showakinen-koen.jp/autumn-night-walk/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "93f21d035e72"
   },
   {
    "id": "E117",
@@ -3670,7 +3766,8 @@
     "date": "2026-09-24",
     "raw": "🔴 申込: 9/24(木) 10:00 から、申込みフォーム（Google Forms）で先着順"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "92d13db2a451"
   },
   {
    "id": "E156",
@@ -3710,7 +3807,8 @@
    "url": "https://www.city.kodaira.tokyo.jp/event/129/129951.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "5793a77bf3ee"
   },
   {
    "id": "E159",
@@ -3746,7 +3844,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "45c9ce18e796"
   },
   {
    "id": "E168",
@@ -3789,7 +3888,8 @@
     "date": "2026-10-23",
     "raw": "🔴 申込: 申込フォームまたは電話（小川公民館 042-343-3620、火〜土 9:00〜17:00）。締切 10/22(木)。当落は10/23以降に全員へ連絡"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "e5a009f10cb7"
   },
   {
    "id": "E173",
@@ -3829,7 +3929,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "ea64fa7bd480"
   },
   {
    "id": "E188",
@@ -3869,7 +3970,8 @@
    "url": "https://et-ge-tokorozawa.com/emiterrace/event/detail.html?act=64011",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "95a9e6762bda"
   },
   {
    "id": "E122",
@@ -3912,7 +4014,8 @@
     "date": "2026-10-16",
     "raw": "🔴 申込締切: 10月16日(金) 24:00まで（二次元コードから。電話での受付も可能）"
    },
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "9393d7ad92ed"
   },
   {
    "id": "E126",
@@ -3950,7 +4053,8 @@
    "url": "http://kodaira-furusatomura.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "9b742870be8a"
   },
   {
    "id": "E222",
@@ -3989,7 +4093,8 @@
    "url": "https://tachikawaillumination.com/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "dc2a83f58028"
   },
   {
    "id": "E54",
@@ -4038,7 +4143,8 @@
    "url": "https://ogawa-palette.jp/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "3bc4b712e41a"
   },
   {
    "id": "E178",
@@ -4074,7 +4180,8 @@
    "url": "https://www.syakaifukushi.kodaira.tokyo.jp/news/news/20260907_2.html",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "f5953b6bd117"
   },
   {
    "id": "E197",
@@ -4110,7 +4217,8 @@
    "url": "https://sayamaparks.com/event/event-4025/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "72aee56ce217"
   },
   {
    "id": "E205",
@@ -4150,7 +4258,8 @@
    "url": "https://www.tfd.metro.tokyo.lg.jp/fs/kodaira/oshirase.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "a4c5e2e74384"
   },
   {
    "id": "E183",
@@ -4190,7 +4299,8 @@
     "date": "2026-11-04",
     "raw": "手話通訳が必要な方の事前予約枠 5名・締切 11/4(水)17:00"
    },
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "07f4701f01d0"
   },
   {
    "id": "E201",
@@ -4229,7 +4339,8 @@
    "url": "https://www.seiburailway.jp/newsroom/news/20261022_ppp_StampRally",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "0af3462b8444"
   },
   {
    "id": "E206",
@@ -4269,7 +4380,8 @@
    "url": "https://www.tfd.metro.tokyo.lg.jp/fs/kodaira/oshirase.html",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "40ff9b6ff6a9"
   },
   {
    "id": "E142",
@@ -4305,7 +4417,8 @@
    "url": "https://organicfesta.morinohito.net/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "88a13273d3d1"
   },
   {
    "id": "E149",
@@ -4342,7 +4455,8 @@
    "url": "https://www.tokyo-zoo.net/inokashira/news/12657/index.html",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "313031f2a00a"
   },
   {
    "id": "E163",
@@ -4378,7 +4492,8 @@
    "url": "https://www.seibuholdings.co.jp/kodomo-support/kidsfesta2026.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "7193be6c5c0b"
   },
   {
    "id": "E176",
@@ -4417,7 +4532,8 @@
     "date": "2026-10-30",
     "raw": "⏳ 託児サービスあり。締切 10月30日(金)"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "351971368a38"
   },
   {
    "id": "E180",
@@ -4455,7 +4571,8 @@
    "url": "https://www.tokyo-park.or.jp/park/koganei/news/2026/11_7_sl.html",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "e42f7622a9c0"
   },
   {
    "id": "E187",
@@ -4493,7 +4610,8 @@
    "url": "https://hikarigaokajichikai.wixsite.com/home",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "29014f2e85d4"
   },
   {
    "id": "E213",
@@ -4529,7 +4647,8 @@
    "url": "https://tokyo.seikatsuclub.coop/tamakita/news/detail.html?nid=1000031996",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "9f5aaeb142bf"
   },
   {
    "id": "E241",
@@ -4566,7 +4685,8 @@
    "url": "https://www.tanashijinja.or.jp/info/info/12708.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "fbfa4a0f36b8"
   },
   {
    "id": "E208",
@@ -4602,7 +4722,8 @@
    "url": "https://www.instagram.com/p/DfLutLokuk1/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "000ceaac46b4"
   },
   {
    "id": "E218",
@@ -4638,7 +4759,8 @@
    "url": "https://www.instagram.com/reel/DfWBKOnzIzo/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "785595bb0479"
   },
   {
    "id": "E171",
@@ -4679,7 +4801,8 @@
     "date": "2026-10-23",
     "raw": "🔴 申込: 10/13(火)〜10/23(金)、児童館へ直接来館（電話不可）。先着各30組"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "423c30d3e47b"
   },
   {
    "id": "E232",
@@ -4715,7 +4838,8 @@
    "url": "https://fukushi.unchusha.com/kodomokatei_kodaira/otayori/202611.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "352e9f848e0c"
   },
   {
    "id": "E146",
@@ -4752,7 +4876,8 @@
    "url": "https://www.jatm.or.jp/farming/advising/festival.php",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "d0023edd70c3"
   },
   {
    "id": "E194",
@@ -4788,7 +4913,8 @@
    "url": "https://kodaji.ashita-ba.co.jp/news/article/934/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "2c7b7d914c95"
   },
   {
    "id": "E198",
@@ -4829,7 +4955,8 @@
    "url": "https://www.city.nishitokyo.lg.jp/enjoy/bunkasai/matsuri/23_nishitokyoshiminmatsuri.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "b63354bdcee0"
   },
   {
    "id": "E202",
@@ -4865,7 +4992,8 @@
    "url": "https://tanotsuku.wixstudio.com/kodomo",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "e22ed9cb2345"
   },
   {
    "id": "E229",
@@ -4901,7 +5029,8 @@
    "url": "https://kodaji.ashita-ba.co.jp/news/article/933/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "8bd5bfeed348"
   },
   {
    "id": "E231",
@@ -4938,7 +5067,8 @@
    "url": "https://kodaji.ashita-ba.co.jp/news/article/934/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "2c016aa78cce"
   },
   {
    "id": "E211",
@@ -4974,7 +5104,8 @@
    "url": "https://sayamaparks.com/event/event-4083/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "5fc0a8e04e0b"
   },
   {
    "id": "E230",
@@ -5010,7 +5141,8 @@
    "url": "https://kodaji.ashita-ba.co.jp/news/article/933/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "862d31215541"
   },
   {
    "id": "E242",
@@ -5046,7 +5178,8 @@
    "url": "https://www.instagram.com/natchanchi_0424/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "c42b165a120f"
   },
   {
    "id": "E226",
@@ -5082,7 +5215,8 @@
    "url": "https://www.threads.com/@ns__hono/post/DfeoqU8AZZh",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "2062de3ad05e"
   },
   {
    "id": "E233",
@@ -5118,7 +5252,8 @@
    "url": "https://kodaji.ashita-ba.co.jp/news/article/934/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "7355924a677f"
   },
   {
    "id": "E240",
@@ -5155,7 +5290,8 @@
    "url": "https://www.seibu-leisure.co.jp/page.jsp?id=51058",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "d3fd0dd19c40"
   },
   {
    "id": "E174",
@@ -5198,7 +5334,8 @@
     "date": "2026-11-07",
     "raw": "🔴 申込: 11/7(土) 9:00から先着順。仲町公民館へ電話(042-341-0862)か窓口、または申込フォームから"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "5199d646f4e5"
   },
   {
    "id": "E190",
@@ -5234,7 +5371,8 @@
    "url": "https://www.tamarokuto.or.jp/event/index.html?c=event&info=3704&day=2026-11-21",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "8dced8d22571"
   },
   {
    "id": "E219",
@@ -5274,7 +5412,8 @@
    "url": "https://www.instagram.com/p/DfUYbqHP_Et/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "d248b668cd1d"
   },
   {
    "id": "E246",
@@ -5317,7 +5456,8 @@
     "date": "2026-11-20",
     "raw": "10月20日(火) 10:00〜11月20日(金) 16:00。ふれあい下水道館へ（事前申込制・電話可・先着順）。電話 042-326-7411（館の代表）"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "f4bad3a0c29a"
   },
   {
    "id": "E250",
@@ -5355,7 +5495,8 @@
    "url": "https://www.instagram.com/p/Df0ACEPE1yp/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "e38940f7b839"
   },
   {
    "id": "E118",
@@ -5394,7 +5535,8 @@
     "date": "2026-11-18",
     "raw": "各ラウンドに初心者向けコースがあり、小さなお子さんも参加できる。参加者全員に「わくわく賞（お菓子）」と、景品が当たる抽選券。事前応募制・締切 11/18(水)"
    },
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "c7f987e2011a"
   },
   {
    "id": "E192",
@@ -5435,7 +5577,8 @@
     "date": "2026-11-06",
     "raw": "11月6日(金)まで。事務所へのメールか、ページの申込フォーム"
    },
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "657d6d67d5b9"
   },
   {
    "id": "E236",
@@ -5476,7 +5619,8 @@
    "url": "https://pro.form-mailer.jp/lp/38919c7c155217",
    "tentative": false,
    "deadline": null,
-   "cat": "class"
+   "cat": "class",
+   "gk": "fb7ae0781ed5"
   },
   {
    "id": "E249",
@@ -5517,7 +5661,8 @@
    "url": "https://www.instagram.com/kodaira.circlefair/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "b9b49eda30ca"
   },
   {
    "id": "E209",
@@ -5557,7 +5702,8 @@
    "url": "https://www.instagram.com/p/DfLutLokuk1/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "0f11c6ea8d7a"
   },
   {
    "id": "E238",
@@ -5593,7 +5739,8 @@
    "url": "https://play2020.jp/article/park_kikuchichiki/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "31228dc8e94b"
   },
   {
    "id": "E245",
@@ -5629,7 +5776,8 @@
    "url": "https://www.instagram.com/p/DfKI3IIJ-HM/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "08548e97d0c9"
   },
   {
    "id": "E252",
@@ -5670,7 +5818,8 @@
    "url": "https://komugien.com/%e5%8b%9f%e9%9b%86/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "9e70dc18f5a0"
   },
   {
    "id": "E199",
@@ -5710,7 +5859,8 @@
    "url": "https://www.tokyo-park.or.jp/park/koganei/news/2026/11_24.html",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "272de655662f"
   },
   {
    "id": "E260",
@@ -5746,7 +5896,8 @@
    "url": "https://library.kodaira.ed.jp/viewer/info.html?id=317",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "a587b13b4cb2"
   },
   {
    "id": "E234",
@@ -5785,7 +5936,8 @@
     "date": "2026-11-12",
     "raw": "11月12日(木) 10:00から、児童館へ（電話可）。先着10組"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "94326cc9f084"
   },
   {
    "id": "E261",
@@ -5821,7 +5973,8 @@
    "url": "https://fukushi.unchusha.com/kodomokatei_kodaira/otayori/202611.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "e5d79e276a63"
   },
   {
    "id": "E200",
@@ -5864,7 +6017,8 @@
    "url": "https://kodaira-tourism.com/event/23085/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "2245cfb48db8"
   },
   {
    "id": "E212",
@@ -5903,7 +6057,8 @@
     "date": "2026-11-16",
     "raw": "11月16日(月)まで。公園のホームページのイベント申込フォームから、ウェブ申込サイト「Peatix」で（Peatix から直接も可）"
    },
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "73f0c5c08e23"
   },
   {
    "id": "E217",
@@ -5942,7 +6097,8 @@
     "date": "2026-11-19",
     "raw": "事前申込・抽選。Webフォームだけ（電話の受付なし）。申込期間 11/18(水) 11:00 〜 11/19(木) 正午 → 受付は終了"
    },
-   "cat": "other"
+   "cat": "other",
+   "gk": "8a117de97cc5"
   },
   {
    "id": "E262",
@@ -5978,7 +6134,8 @@
    "url": "https://fukushi.unchusha.com/kodomokatei_kodaira/otayori/202611.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "000bc32f0e7a"
   },
   {
    "id": "E265",
@@ -6014,7 +6171,8 @@
    "url": "https://www.tamarokuto.or.jp/event/index.html?c=event&info=3707&day=2026-11-28",
    "tentative": false,
    "deadline": null,
-   "cat": "class"
+   "cat": "class",
+   "gk": "0d82ac99307c"
   },
   {
    "id": "E266",
@@ -6050,7 +6208,8 @@
    "url": "https://www.library.koganei.tokyo.jp/viewer/calendar-daily.html?date=2026/11/28",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "96f768e13d2e"
   },
   {
    "id": "E243",
@@ -6086,7 +6245,8 @@
    "url": "https://www.kodairaplaypark.com/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "92b3515d34df"
   },
   {
    "id": "E251",
@@ -6122,7 +6282,8 @@
    "url": "https://www.instagram.com/p/DfFTtYen_l9/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "facbcbe9d5dc"
   },
   {
    "id": "E264",
@@ -6158,7 +6319,8 @@
    "url": "https://www.instagram.com/p/Df9ObiYvSpQ/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "770a35db17ff"
   },
   {
    "id": "E267",
@@ -6198,7 +6360,8 @@
    "url": "https://www.higashikurume-lll.jp/event/17/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "8fce17f0353d"
   },
   {
    "id": "E269",
@@ -6234,7 +6397,8 @@
    "url": "https://www.city.koganei.lg.jp/kosodatekyoiku/kenri/kenrinohi2026.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "6420aab02662"
   },
   {
    "id": "E237",
@@ -6278,7 +6442,8 @@
     "date": "2026-11-12",
     "raw": "2026-12-01 再確認: 8館の日程・定員・受付開始日・時間（15:30〜16:00）・対象（4歳〜小学生と保護者）・申込（受付開始日の開館時間から各館へ・電話可・先着順）は台帳と完全に一致。題名は「『スペシャルおはなし会』のお知らせ」のままで、「【定員に達しました】」は付いていない。中止・日程変更・満員の記載も無い。参加料金の記載も無い（掲載 令和8年11月12日のまま・更新日の記載なし）"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "47c3b6259ed4"
   },
   {
    "id": "E263",
@@ -6314,7 +6479,8 @@
    "url": "https://library.kodaira.ed.jp/viewer/info.html?id=326",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "a8371ad1c418"
   },
   {
    "id": "E274",
@@ -6353,7 +6519,8 @@
    "url": "https://www.tamarokuto.or.jp/blog/rokuto-report/2026/09/22/tamarokuto_week/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "a70e717e4118"
   },
   {
    "id": "E279",
@@ -6389,7 +6556,8 @@
    "url": "https://www.city.kodaira.tokyo.jp/kurashi/files/83769/083769/att_0000254.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "7a15996911de"
   },
   {
    "id": "E288",
@@ -6425,7 +6593,8 @@
    "url": "https://www.threads.com/@ns__hono/post/DgPojZ5gcxC",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "167706c0af76"
   },
   {
    "id": "E204",
@@ -6461,7 +6630,8 @@
    "url": "https://www.ukrainehouse.jp/ja/event-details/ukrainian-christmas-in-kodaira-2026",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "801d85266b56"
   },
   {
    "id": "E259",
@@ -6497,7 +6667,8 @@
    "url": "https://www.gasmuseum.jp/blog/20261118/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "345c28f36d7d"
   },
   {
    "id": "E270",
@@ -6533,7 +6704,8 @@
    "url": "https://www.instagram.com/p/DeI7EK7H2B_/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "758ca765dde2"
   },
   {
    "id": "E282",
@@ -6569,7 +6741,8 @@
    "url": "https://www.city.kodaira.tokyo.jp/event/131/131359.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "484344070007"
   },
   {
    "id": "E293",
@@ -6607,7 +6780,8 @@
    "url": "https://zerosai-ongakukai.com/concert/12371/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "1bf16b56c316"
   },
   {
    "id": "E296",
@@ -6643,7 +6817,8 @@
    "url": "https://tokyo.seikatsuclub.coop/tamakita/news/detail.html?nid=1000032585",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "3f563fc7d6d6"
   },
   {
    "id": "E210",
@@ -6682,7 +6857,8 @@
     "date": "2026-12-06",
     "raw": "🆕 2026-12-01 見直し: 主催 @onpunomahou の Threads を見た。新しい順に「開催まであと6日」「あと3組様のご予約を受け付けています」「1.2部合わせて3組ご予約承れます」「まだご予約受付中です」「残り3組です！」。満席・予約締切・中止・日程変更の告知は無く、まだ受付中。申込は Instagram の DM か公式LINE で台帳と一致。出演者 @naoi.piano.kyoshitsu の Threads にも 12/6 への言及・中止の告知は無い"
    },
-   "cat": "other"
+   "cat": "other",
+   "gk": "2924ef7839d0"
   },
   {
    "id": "E253",
@@ -6722,7 +6898,8 @@
    "url": "https://www.tokyo-park.or.jp/park/koganei/news/2026/12_6_2026.html",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "c65a858fbea2"
   },
   {
    "id": "E254",
@@ -6765,7 +6942,8 @@
     "date": "2026-12-04",
     "raw": "12/4(金) 正午まで（10/19(月) 9:30 から受付中）。市のオンラインフォームか、東村山市内の児童館の窓口（日曜・祝日を除く）"
    },
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "ca137d2c2a3d"
   },
   {
    "id": "E258",
@@ -6801,7 +6979,8 @@
    "url": "https://www.instagram.com/p/DgCoIqNNZOR/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "ecbe3376a2ef"
   },
   {
    "id": "E280",
@@ -6837,7 +7016,8 @@
    "url": "https://www.city.higashikurume.lg.jp/library/1025035/1025036.html",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "30920323b2d4"
   },
   {
    "id": "E283",
@@ -6873,7 +7053,8 @@
    "url": "https://www.tamarokuto.or.jp/event/index.html?c=event&info=3710&day=2026-12-06",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "3fb0ad4939b9"
   },
   {
    "id": "E284",
@@ -6909,7 +7090,8 @@
    "url": "https://www.city.kokubunji.tokyo.jp/business/keizai/1035537/1038244.html",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "16f21993b6e6"
   },
   {
    "id": "E297",
@@ -6945,7 +7127,8 @@
    "url": "",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "f9aeacefdc70"
   },
   {
    "id": "E277",
@@ -6981,7 +7164,8 @@
    "url": "https://fukushi.unchusha.com/kodomokatei_kodaira/otayori/202612.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "7c3d8f286282"
   },
   {
    "id": "E248",
@@ -7017,7 +7201,8 @@
    "url": "https://www.ousama2603.com/news/680/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "8d6327153b8b"
   },
   {
    "id": "E278",
@@ -7053,7 +7238,8 @@
    "url": "https://fukushi.unchusha.com/kodomokatei_kodaira/otayori/202612.pdf",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "baf702779334"
   },
   {
    "id": "E220",
@@ -7089,7 +7275,8 @@
    "url": "https://kodaira-kogeki.org/2026-12-11-flag/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "628db3160e6e"
   },
   {
    "id": "E273",
@@ -7125,7 +7312,8 @@
    "url": "https://www.instagram.com/p/DgOwu-NOfhW/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "4bc90abcde1f"
   },
   {
    "id": "E223",
@@ -7169,7 +7357,8 @@
     "date": "2026-12-09",
     "raw": "Googleフォーム（チラシのQR）か、小平ふるさと村に電話（042-345-8155）。12/9(水)締切・応募多数は抽選"
    },
-   "cat": "class"
+   "cat": "class",
+   "gk": "6925097eb1a4"
   },
   {
    "id": "E244",
@@ -7205,7 +7394,8 @@
    "url": "https://www.kodairaplaypark.com/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "4d2487446106"
   },
   {
    "id": "E289",
@@ -7241,7 +7431,8 @@
    "url": "https://www.instagram.com/p/DgMoovdSQHX/",
    "tentative": false,
    "deadline": null,
-   "cat": "class"
+   "cat": "class",
+   "gk": "787ac02d0316"
   },
   {
    "id": "E276",
@@ -7284,7 +7475,8 @@
     "date": "2026-11-20",
     "raw": "メインイベントだけ定員80人（先着）。申込フォームか、障がい者支援課へ電話・FAX。11/20(金)から受付中"
    },
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "c2f75b594514"
   },
   {
    "id": "E294",
@@ -7320,7 +7512,8 @@
    "url": "https://www.instagram.com/kotori1037/",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "79534f5e8ecd"
   },
   {
    "id": "E272",
@@ -7359,7 +7552,8 @@
     "date": "2026-12-15",
     "raw": "親子の広場「ここりん」（NPO法人 小平こども劇場）: 12/15(火) 10:30〜11:30・小平こども劇場事務所（仲町）1階和室・一世帯200円・0〜3歳の親子・先着6世帯・要申込（電話）。毎月第3火曜"
    },
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "01bc6ea88d86"
   },
   {
    "id": "E271",
@@ -7398,7 +7592,8 @@
     "date": "2026-12-08",
     "raw": "12月8日(火) 9時から、園のホームページの申込フォームで（先着）"
    },
-   "cat": "other"
+   "cat": "other",
+   "gk": "35f575c7179b"
   },
   {
    "id": "E291",
@@ -7435,7 +7630,8 @@
    "url": "https://www.instagram.com/p/DgUfZV9INIt/",
    "tentative": false,
    "deadline": null,
-   "cat": "public"
+   "cat": "public",
+   "gk": "8ea539fc3379"
   },
   {
    "id": "E292",
@@ -7471,7 +7667,8 @@
    "url": "https://www.threads.com/@onpunomahou/post/DgUCfVXE_Qc",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "c3dee8d0dfd3"
   },
   {
    "id": "E247",
@@ -7514,7 +7711,8 @@
     "date": "2026-12-18",
     "raw": "11月20日(金) 10:00〜12月18日(金) 16:00。ふれあい下水道館へ（事前申込制・電話可・先着順）。電話 042-326-7411（館の代表）か、2階の事務所で"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "0b574180869a"
   },
   {
    "id": "E285",
@@ -7553,7 +7751,8 @@
     "date": "2026-12-07",
     "raw": "館のフォームから・抽選・締切 12/7(月)必着。参加できる人にだけ、締切から3日以内に参加券が届く（落選の連絡はない）"
    },
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "994c25f78013"
   },
   {
    "id": "E224",
@@ -7592,7 +7791,8 @@
     "date": "2026-12-06",
     "raw": "団の申込フォーム https://forms.gle/AGrh3bpEXAykhpRu8 から。締切 12/6（兄弟姉妹も一緒に申し込める）"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "0b215b5a8316"
   },
   {
    "id": "E275",
@@ -7635,7 +7835,8 @@
     "date": "2026-12-04",
     "raw": "12月4日(金)までに、市の申込みフォーム"
    },
-   "cat": "class"
+   "cat": "class",
+   "gk": "c175238d1afc"
   },
   {
    "id": "E286",
@@ -7674,7 +7875,8 @@
     "date": "2026-12-07",
     "raw": "館のフォームから・抽選・締切 12/7(月)必着"
    },
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "96af447b5a40"
   },
   {
    "id": "E216",
@@ -7711,7 +7913,8 @@
    "url": "https://www.threads.com/@wakuwakumamafes",
    "tentative": false,
    "deadline": null,
-   "cat": "fest"
+   "cat": "fest",
+   "gk": "5bb7e68fee4f"
   },
   {
    "id": "E225",
@@ -7747,7 +7950,8 @@
    "url": "https://www.instagram.com/p/DfeDRTNGg2B/",
    "tentative": false,
    "deadline": null,
-   "cat": "other"
+   "cat": "other",
+   "gk": "681a3984beb1"
   },
   {
    "id": "E256",
@@ -7783,7 +7987,8 @@
    "url": "https://www.instagram.com/p/DgAdTV1zJRZ/",
    "tentative": false,
    "deadline": null,
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "de2faaeaf29c"
   },
   {
    "id": "E281",
@@ -7823,7 +8028,8 @@
     "date": "2026-12-21",
     "raw": "12月21日(月)までに、市の申込みフォーム（フォームのID 131037）"
    },
-   "cat": "public"
+   "cat": "public",
+   "gk": "715a083fad13"
   },
   {
    "id": "E295",
@@ -7859,7 +8065,8 @@
    "url": "https://www.threads.com/@ns__hono/post/DgMqwEzgZNI",
    "tentative": false,
    "deadline": null,
-   "cat": "class"
+   "cat": "class",
+   "gk": "602d536e62b6"
   }
  ],
  "standing": [
@@ -7877,7 +8084,8 @@
    "cost": "",
    "discount": "",
    "url": "https://www.city.kodaira.tokyo.jp/kurashi/113/113055.html",
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "2490deca1282"
   },
   {
    "id": "E63",
@@ -7895,7 +8103,8 @@
    "cost": "",
    "discount": "",
    "url": "https://www.asta.co.jp/update/kids_stamp_2025.pdf",
-   "cat": "other"
+   "cat": "other",
+   "gk": "f331513191d8"
   },
   {
    "id": "E114",
@@ -7913,7 +8122,8 @@
    "cost": "",
    "discount": "",
    "url": "https://www.tokyo-park.or.jp/park/koganei/news/index.html",
-   "cat": "spot"
+   "cat": "spot",
+   "gk": "324490778231"
   }
  ]
 }
