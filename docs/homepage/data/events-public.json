@@ -7435,6 +7435,44 @@
    "gk": "787ac02d0316"
   },
   {
+   "id": "E298",
+   "name": "小平市「みんなの健康展」",
+   "dates": [
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "span": null,
+   "when": "2026年12月12日(土) 10:00〜16:00／13日(日) 10:00〜15:00",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 2,
+   "start": "10:00",
+   "end": "16:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "小平市中央公民館 1階ギャラリー（小平市小川町2-1325）",
+   "mapq": "小平市中央公民館",
+   "summary": "こどもから大人まで、食と健康について楽しみながら学べる展示と体験（公式）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "△",
+    "pre": "○",
+    "elem": "◎"
+   },
+   "cost": "",
+   "discount": "",
+   "target": "小学生以下・小学生・中高生・大人・高齢者・親子（公式の対象欄）／申込: 不要（当日、会場へ）／料金: 記載なし（要確認）",
+   "url": "https://www.city.kodaira.tokyo.jp/event/130/130254.html",
+   "tentative": false,
+   "deadline": null,
+   "cat": "public",
+   "gk": "6f551a242038"
+  },
+  {
    "id": "E276",
    "name": "こだいら手話フェス2026 〜目で見よう！楽しむ手話〜",
    "dates": [
@@ -7915,6 +7953,129 @@
    "deadline": null,
    "cat": "fest",
    "gk": "5bb7e68fee4f"
+  },
+  {
+   "id": "E299",
+   "name": "小川公民館 ジュニア講座「世界の台所から 第1弾 スリランカ編 親子クッキング」",
+   "dates": [
+    "2027-01-09"
+   ],
+   "span": null,
+   "when": "2027年1月9日(土) 13:30〜15:30（全1回）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "13:30",
+   "end": "15:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "小川公民館（小平市小川町1-1012）",
+   "mapq": "小平市小川公民館",
+   "summary": "包丁を使わずに作れる世界の料理を、調理実習で。第1弾はスリランカのココナツクレープとミルクティー。小麦・卵・乳成分・大豆を使う予定で、アレルギー対応はできない（公式）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "✕",
+    "pre": "✕",
+    "elem": "◎"
+   },
+   "cost": "1,000円（材料費）／持ち物: エプロン・三角巾・ふきん",
+   "discount": "",
+   "target": "市内在住・在学の小学1〜3年生と保護者1名／定員: 8組16人（多いときは抽選）",
+   "url": "https://www.city.kodaira.tokyo.jp/event/131/131259.html",
+   "tentative": false,
+   "deadline": {
+    "date": "2026-12-22",
+    "raw": "12月22日(火)まで、申込フォームで"
+   },
+   "cat": "public",
+   "gk": "41408e5b2625"
+  },
+  {
+   "id": "E300",
+   "name": "小川西町公民館 子育て支援講座「親子でAIゲームづくり講座」",
+   "dates": [
+    "2027-01-10",
+    "2027-01-17",
+    "2027-01-24"
+   ],
+   "span": null,
+   "when": "2027年1月10日(日)・17日(日)・24日(日) 各10:00〜12:00（全3回）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 3,
+   "start": "10:00",
+   "end": "12:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "小川西町公民館（小平市小川西町4-16-1）",
+   "mapq": "小平市小川西町公民館",
+   "summary": "小さなゲームづくりを、子どもが考えて保護者が操作する形で体験し、これからのAIとの関わり方を考える（公式）",
+   "kidsNote": "",
+   "caution": "",
+   "contact": {
+    "tel": "042-343-1415",
+    "who": ""
+   },
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "✕",
+    "pre": "✕",
+    "elem": "◎"
+   },
+   "cost": "無料",
+   "discount": "",
+   "target": "市内在住・在学の小学生・中学生と保護者／定員: 30組60人",
+   "url": "https://www.city.kodaira.tokyo.jp/event/131/131371.html",
+   "tentative": false,
+   "deadline": {
+    "date": "2026-12-24",
+    "raw": "12月24日(木)まで、申込フォームか小川西町公民館（042-343-1415）へ（電話は12/17と月曜・日曜を除く）"
+   },
+   "cat": "public",
+   "gk": "ff3ab09689c4"
+  },
+  {
+   "id": "E301",
+   "name": "小平市「第47回 新春歩け歩けのつどい」",
+   "dates": [
+    "2027-01-10"
+   ],
+   "span": null,
+   "when": "2027年1月10日(日)。受付 9:00〜9:30（市役所北側駐車場）、9:30から市役所正面玄関前で式典、そのあと約8kmのコースを歩く",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "09:00",
+   "end": "09:30",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "小平市役所（スタート・ゴール）",
+   "mapq": "小平市役所",
+   "summary": "参加者に干支のピンバッジ、ゴールで甘酒。ノルディック・ウォーキング用のポールの貸出あり（先着40人）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "△",
+    "pre": "△",
+    "elem": "○"
+   },
+   "cost": "記載なし（要確認）。駐車場はない。天候不順のときは中止（当日7時以降に市役所へ問い合わせ）",
+   "discount": "",
+   "target": "どなたでも（小学生以下は保護者などが同伴）／申込: 申込書に書いて当日、受付へ（申込書は市民総合体育館・文化スポーツ課・市のページから）",
+   "url": "https://www.city.kodaira.tokyo.jp/event/131/131338.html",
+   "tentative": false,
+   "deadline": null,
+   "cat": "public",
+   "gk": "72514752ccfc"
   },
   {
    "id": "E225",
