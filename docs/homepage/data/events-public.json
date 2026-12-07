@@ -7473,6 +7473,43 @@
    "gk": "6f551a242038"
   },
   {
+   "id": "E307",
+   "name": "東小金井南口商店会「ヒガコ クリスマスフェスティバル」（小金井市）",
+   "dates": [
+    "2026-12-12"
+   ],
+   "span": null,
+   "when": "2026年12月12日(土) 10:30〜15:00（雨天決行）",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:30",
+   "end": "15:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "JR東小金井駅 南口の商店街（小金井市）",
+   "mapq": "JR東小金井駅 南口の商店街",
+   "summary": "2つのステージ（音楽・ダンス・プロレスなど）、ゲームと出店、野菜雑炊の無料配布（13:10〜・先着200名）、当日受付の竹馬レース（子どもから大人まで）",
+   "kidsNote": "",
+   "caution": "",
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "○",
+    "pre": "◎",
+    "elem": "◎"
+   },
+   "cost": "入場料の記載なし（要確認）。ゲーム・出店の料金も記載なし（要確認）",
+   "discount": "",
+   "target": "",
+   "url": "https://www.instagram.com/p/Df-8HFpE0WZ/",
+   "tentative": false,
+   "deadline": null,
+   "cat": "fest",
+   "gk": "1ad5e08dcb3c"
+  },
+  {
    "id": "E276",
    "name": "こだいら手話フェス2026 〜目で見よう！楽しむ手話〜",
    "dates": [
@@ -8043,7 +8080,7 @@
    "end": "12:00",
    "allDay": false,
    "timeUncertain": false,
-   "place": "小平TMCホール（小平市喜平町1-9-15）。車での来場は控えてほしい、とのこと（公共交通・自転車・徒歩で）",
+   "place": "小平TMCホール（小平市喜平町1-9-15）。車での来場は控えてほしい、とのこと（公共交通・自転車・徒歩で。自転車は無料の駐輪場あり）",
    "mapq": "小平市小平TMCホール",
    "summary": "自然素材を使ったクリスマスリース作りと、ミニコンサート。最後に「特別ゲスト」も来るかもしれない（主催）",
    "kidsNote": "",
@@ -8063,6 +8100,47 @@
    "deadline": null,
    "cat": "other",
    "gk": "5497540baf03"
+  },
+  {
+   "id": "E308",
+   "name": "生活クラブ保育園ぽむ「クリスマス会」（パスレル保谷・西東京市）",
+   "dates": [
+    "2026-12-23"
+   ],
+   "span": null,
+   "when": "2026年12月23日(水) 10:00〜11:00",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:00",
+   "end": "11:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "パスレル保谷 2階イベントスペース（西東京市。西東京市役所保谷庁舎・こもれびホールの前、デポー西東京のある建物）",
+   "mapq": "パスレル保谷イベントスペース",
+   "summary": "人形劇サークル「わくわくMaMa」による、赤ちゃんから楽しめる人形劇",
+   "kidsNote": "",
+   "caution": "",
+   "contact": {
+    "tel": "042-425-0788",
+    "who": ""
+   },
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "◎",
+    "pre": "○",
+    "elem": "✕"
+   },
+   "cost": "無料",
+   "discount": "",
+   "target": "0〜3歳の未就園の親子",
+   "url": "https://www.instagram.com/p/DgZXHabuqQF/",
+   "tentative": false,
+   "deadline": null,
+   "cat": "public",
+   "gk": "e75837e79130"
   },
   {
    "id": "E216",
