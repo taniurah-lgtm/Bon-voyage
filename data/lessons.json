@@ -229,22 +229,6 @@
       "checked": "2026-11-26"
     },
     {
-      "id": "f-11",
-      "kind": "fact",
-      "verified": true,
-      "name": "田中書道教室",
-      "yomi": "たなかしょどうきょうしつ",
-      "genre": "manabi",
-      "ages": [
-        "elem"
-      ],
-      "who": "小・中学生〜大人",
-      "where": "花小金井南町",
-      "trial": "無料の体験あり",
-      "url": "https://tanakashodou.wixsite.com/home",
-      "checked": "2026-11-26"
-    },
-    {
       "id": "f-12",
       "kind": "fact",
       "verified": true,
