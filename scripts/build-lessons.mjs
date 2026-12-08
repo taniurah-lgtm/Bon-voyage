@@ -565,7 +565,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<link rel="
   .sf-km span b { color: var(--ink); }
   .sf-km button { flex: 1 1 0; min-height: 44px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--surface); font: 700 .8rem/1.2 var(--body); color: var(--ink-soft); cursor: pointer; white-space: nowrap; }
   .sf-km button[aria-pressed="true"] { background: #34434C; border-color: #34434C; color: #fff; }
-  .sf-note { margin: .3rem 0 0; font-size: .72rem; color: var(--ink-soft); }
+  .sf-note { margin: .45rem 0 0; padding: .45rem .7rem; border-radius: 10px; background: var(--sun-wash, #FCF0D6); font-size: .84rem; font-weight: 700; line-height: 1.55; color: var(--ink); } /* 12/8 オーナー「端的に短く、もう少し目立つように」 */
   .smap-me { pointer-events: none; }
   .smap-me i { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #E0393E; border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(224,57,62,.35); }
   .smap-me span { position: absolute; left: 11px; top: -10px; white-space: nowrap; font-size: .7rem; font-weight: 800; color: #fff; background: #E0393E; border-radius: 6px; padding: 2px 5px; }
@@ -733,7 +733,7 @@ ${navSub('lessons')}
       <span id="sf-name"></span><button type="button" data-km="1">1km</button><button type="button" data-km="2">2km</button><button type="button" data-km="3">3km</button><button type="button" data-km="0">しぼらない</button>
     </div>
     <div class="smap-c" id="smap-c" role="application" aria-label="町ごとの教室の数の地図"></div>
-    <p class="sf-note" id="sf-note" hidden>距離は、教室のある町の真ん中までの、だいたいの直線距離です。ご自宅で開いている教室は番地を載せていないので、拡大しても町の丸のままです。</p>
+    <p class="sf-note" id="sf-note" hidden>距離は、町の中心までの目安です。ご自宅の教室は番地を載せず、町の丸で表示しています。</p>
     <p class="smap-cap" id="smap-cap">丸を押すと、その町の教室だけになります</p>
   </section>
   </div>
