@@ -34,3 +34,5 @@ Give 3 variations: (1) soft rounded, (2) slightly hand-drawn pen stroke, (3) cle
 ----- ここまで -----
 
 ## 答え（できたものを貼ったら、ここに記録する）
+
+- 2026-12-08 オーナーが Canva AI の案を1つ選んで貼った（`docs/brand/chikanara-canva-2026-12-08.jpg`）。ち=オレンジ #ED913E／か=黄 #F7C242／な・ら=ミント #73D3AE の丸い線。ピンは入っていない → これをベースに、背景を抜いてページの見出しに入れた（`docs/homepage/assets/brand/chikanara.png`）

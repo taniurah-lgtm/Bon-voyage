@@ -442,7 +442,9 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<link rel="
   .ghead { background: var(--ground); border-bottom: 0; }
   .ghead-in { padding-top: 1rem; padding-bottom: .5rem; display: flex; align-items: flex-end; flex-wrap: wrap; gap: .2rem .8rem; }
   .ghead h1 { font-size: clamp(1.6rem, 6vw, 2rem); margin: 0; line-height: 1.15; }
-  .ghead h1 .kicker { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; color: var(--ink-soft); margin-bottom: .15rem; }
+  .ghead h1 .kicker { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; color: var(--ink-soft); margin-bottom: .3rem; }
+  /* 2026-12-08 オーナー: 「ちかなら」は Canva AI で作った文字（docs/brand/chikanara-canva-2026-12-08.jpg）をもとに、背景を抜いたロゴ（scripts/chikanara-cut.py） */
+  .ghead h1 .logo { display: block; height: 38px; width: auto; }
   .count { font-size: .86rem; font-weight: 700; color: var(--ink-soft); padding-bottom: .1rem; }
   .count b { font-family: var(--maru); font-weight: 800; font-size: 1.35rem; color: var(--sky-deep); margin: 0 .15rem; font-variant-numeric: tabular-nums; }
   .nw { white-space: nowrap; }
@@ -578,6 +580,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<link rel="
     .fab { display: none !important; }
     .gs { scroll-margin-top: 80px; }
     .ghead-in { max-width: 1240px; }
+    .ghead h1 .logo { height: 48px; }
     /* 左の欄はせまいので、習い事は5つずつ・駅は4つずつに戻す */
     .side .gt { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
     .side .sc { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
@@ -672,7 +675,7 @@ ${navSub('lessons')}
 </nav>
 <header class="ghead">
   <div class="ghead-in">
-    <h1><small class="kicker">近場の習い事図鑑</small>ちかなら</h1>
+    <h1><small class="kicker">近場の習い事図鑑</small><img class="logo" src="/assets/brand/chikanara.png" alt="ちかなら" width="726" height="211"></h1>
     <p class="count">掲載数<b>${n}</b>教室</p>
     ${inviteSlim({ text: '週末のおでかけ情報も、毎週水曜の朝にLINEで。', pos: 'ページの上' })}
   </div>
