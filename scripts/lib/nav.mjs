@@ -4,7 +4,7 @@
 const ITEMS = [
   { key: 'cal', href: '/calendar.html', icon: '📅', label: 'カレンダー' },
   { key: 'map', href: '/map.html', icon: '🗺️', label: 'マップ' },
-  { key: 'lessons', href: '/school.html', icon: '🎒', label: '近場の習い事図鑑' }, // 2026-12-02 公開。🔁 2026-12-08 オーナー: 名前を「近場の習い事図鑑 ちかなら」に（Gemini と相談して決めた）。URL は school.html のまま
+  { key: 'lessons', href: '/school.html', icon: '🎒', label: '習い事図鑑' }, // 2026-12-02 公開。🔁 2026-12-08 オーナー: 名前を「近場の習い事図鑑 ちかなら」に（Gemini と相談して決めた）。URL は school.html のまま
   { key: 'cafe', href: '/cafe.html', icon: '☕', label: 'カフェ情報' }, // 2026-11-23 オーナー「カフェも同じテンションでタブに」
   { key: 'entei', href: '/entei.html', icon: '🏫', label: '幼稚園だより' }, // 2026-11-22「こだいら幼稚園だより」に（もと園庭開放）
   { key: 'teirei', href: '/teirei.html', icon: '📚', label: '児童館・図書館' },
