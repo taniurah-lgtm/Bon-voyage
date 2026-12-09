@@ -232,6 +232,10 @@ function dateChip(ev, extra = '') {
 // 行く予定（2026-12-05）。日付の札の下の空いているところに置く（12/6 オーナー「そこじゃなくて、ここ（日付の下）にしたら？『行く予定』みたいな言葉もあると良い」）
 const goBtn = (ev) => `<button type="button" class="go" data-k="${goKey(ev.id)}" data-n="${esc(ev.name)}" aria-pressed="false" title="行く予定" data-goatcounter-click="${esc('行く予定｜' + ev.name)}"><span class="goi">${GO_ICON}</span><span class="gol">行く予定</span><span class="gon" aria-hidden="true"></span></button>`;
 
+// 🆕 2026-12-09 オーナー「今週のおでかけの上に、左に行く予定ボタン、右に LINE の画像と同じ説明を。ページが長くならないよう、細く小さく」
+//    ボタンの絵は見本（押せない）。文は 12/9 の案内画像（docs/print/line/going-2026-12-09.html）のとおり
+const GO_LEGEND = `<div class="golegend"><span class="gl-btn" aria-hidden="true"><span class="goi">${GO_ICON}</span><span class="gol">行く予定</span></span><ol class="gl-list" aria-label="「行く予定」ボタンの使い方"><li><b>行きたい催しの、日付の下のボタンを押すだけ</b><span>もう一度押すと、取り消せます</span></li><li><b>名前も連絡先も、いりません</b><span>数えるのは、押された数だけです</span></li><li><b>3人以上になると、ボタンに人数が出ます</b><span>「ほかの家族も行くんだ」の目安に</span></li></ol></div>`;
+
 function card(item, ev, { pick = false, age = '' } = {}) {
   const a = ev.ages || {};
   const ages = AGES.map((g) => `<span class="age ${markClass(a[g.key])}" title="${AGE_SHORT[g.key]}">${g.icon}<b>${esc(a[g.key] || '？')}</b></span>`).join('');
@@ -381,6 +385,16 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .chip .go .goi img { display: block; width: 30px; height: 30px; }
   .chip .go .gon { position: absolute; top: -7px; right: -7px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--w-accent-ink); color: var(--w-on-accent); font-family: var(--w-en); font-size: .62rem; font-weight: 700; line-height: 18px; text-align: center; letter-spacing: 0; }
   .chip .go .gon:empty { display: none; }
+  /* 行く予定の使い方（2026-12-09 オーナー「細く小さく」）: 今週のおでかけの上に1枚。左にボタンの見本、右に3行 */
+  .golegend { display: flex; align-items: center; gap: .5rem; margin: .8rem 0 0; padding: .3rem .55rem; border: 1px solid var(--w-line); border-radius: 12px; background: var(--w-card); }
+  .golegend + .sec { margin-top: .85rem; }
+  .golegend .gl-btn { flex: none; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 2.8rem; padding: 2px 0; border: 1px solid var(--w-line); border-radius: 9px; color: var(--w-accent-ink); font: 700 .54rem/1.2 var(--w-maru); }
+  .golegend .gl-btn img { display: block; width: 22px; height: 22px; }
+  .gl-list { list-style: none; margin: 0; padding: 0; counter-reset: gl; font-size: .64rem; line-height: 1.4; color: var(--w-ink); word-break: auto-phrase; }
+  .gl-list li { counter-increment: gl; position: relative; padding-left: 1.35em; }
+  .gl-list li::before { content: counter(gl); position: absolute; left: 0; top: .2em; width: 1.1em; height: 1.1em; border-radius: 50%; background: var(--w-wash); color: var(--w-accent-ink); font: 700 .56rem/1.1em var(--w-en); text-align: center; }
+  .gl-list b { font-weight: 700; }
+  .gl-list span { color: var(--w-soft); font-size: .58rem; margin-left: .4em; }
   .gotoast { position: fixed; left: 12px; right: 12px; bottom: 18px; margin: 0 auto; z-index: 20; max-width: 420px; padding: .6rem .9rem; border-radius: 12px; background: var(--w-ink); color: #fff; font-size: .78rem; line-height: 1.5; box-shadow: var(--w-shadow); }
   /* カレンダーの選択肢（2026-10-08: iPhone の LINE の中で .ics が開かず「押しても反応しない」と言われた） */
   .calmenu { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; padding: .55rem; border-radius: 14px; background: var(--w-bg); }
@@ -616,6 +630,7 @@ for (const f of files) {
     const next = forAge(ahead, g.key);
     return `<section class="panel" id="${g.key}" data-age="${g.key}">
   ${spec.cafesTop ? cafeSec : ''}
+  ${goingOn(date) ? GO_LEGEND : ''}
   <div class="sec"><p class="kicker">THIS WEEK</p><h2>今週のおでかけ</h2></div>
   ${now.length ? now.map(({ it, ev }) => card(it, ev, { pick: it.id === spec.pick, age: g.key })).join('') : '<p class="empty">今週は、この年齢向けの催しが少なめです。ほかのタブもご覧ください。</p>'}
   ${spec.cafesTop ? '' : cafeSec}
