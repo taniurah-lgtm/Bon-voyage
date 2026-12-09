@@ -234,7 +234,7 @@ const goBtn = (ev) => `<button type="button" class="go" data-k="${goKey(ev.id)}"
 
 // 🆕 2026-12-09 オーナー「今週のおでかけの上に、左に行く予定ボタン、右に LINE の画像と同じ説明を。ページが長くならないよう、細く小さく」
 //    ボタンの絵は見本（押せない）。文は 12/9 の案内画像（docs/print/line/going-2026-12-09.html）のとおり
-const GO_LEGEND = `<div class="golegend"><span class="gl-btn" aria-hidden="true"><span class="goi">${GO_ICON}</span><span class="gol">行く予定</span></span><ol class="gl-list" aria-label="「行く予定」ボタンの使い方"><li><b>行きたい催しの、日付の下のボタンを押すだけ</b><span>もう一度押すと、取り消せます</span></li><li><b>名前も連絡先も、いりません</b><span>数えるのは、押された数だけです</span></li><li><b>3人以上になると、ボタンに人数が出ます</b><span>「ほかの家族も行くんだ」の目安に</span></li></ol></div>`;
+const GO_LEGEND = `<div class="golegend"><span class="gl-btn" aria-hidden="true"><span class="goi">${GO_ICON}</span><span class="gol">行く予定</span></span><ol class="gl-list" aria-label="「行く予定」ボタンの使い方"><li><b>行きたい催しの日付の下のボタンを押すだけ</b><span>もう一度押すと取り消せます</span></li><li><b>名前も連絡先もいりません</b><span>数えるのは押された数だけです</span></li><li><b>3人以上になるとボタンに人数が出ます</b><span>「ほかの家族も行くんだ」の目安に</span></li></ol></div>`;
 
 function card(item, ev, { pick = false, age = '' } = {}) {
   const a = ev.ages || {};
