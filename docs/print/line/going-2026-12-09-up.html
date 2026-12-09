@@ -1,0 +1,108 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<title>LINE用の案内画像（12/9号の前に1枚）｜ぼんぼやーじゅ通信</title>
+<!--
+  2026-12-06 オーナー「12/9は、配信の前に『行く予定ボタンが増えたよ』という、いつもの案内を追加したい」
+  ・11/25 の案内画像（cafe-2026-11-25.html）と同じ色・書体。人の絵（family-3.png）は、マスコットのホンドタヌキの親子に替えた（オーナー）
+  ・マスコットの名前は、いつか読者の投票で決める（オーナー）
+  ・12/6 オーナー「まだディテールは決まっていないので『はじめまして』とかはいらない。『おでかけ中』か『ありがとう』が、下の丘のところにさらっと出ているだけでいい」
+    → 吹き出しを外し、Gemini のキャラクター表の「⑤おでかけ中」（子を背に、風船を持って歩く）を丘の上に小さく。名前の話は出さない。
+    花も残す（オーナー「花は抜かなくて良かった」）。「おでかけ中♪」の文字だけ消した
+  ・書体: 見出しと「このあとのリンクから」は Kiwi Maru、New! は Dancing Script（bash scripts/setup-fonts.sh で入る）
+  ・下の丘（hill-2026-12-09.png）: art/canva/hills.png を左右反転・濃さそのまま（前は半分の薄さ）。その濃い丘の線の上に、
+    brand/mascot-tanuki-odekake.png を塊（タヌキ・草花）ごとに分けて、足と茎の根もとが線に乗るように置いて1枚にした（2倍の解像度）
+  ・オーナー「いつもの案内画像は小さくて気づかれにくい。もっとドカンと」→ 縦長（1040×1386＝3:4）にし、文字を大きくした。
+    送り方も、LINEの中で横いっぱいに出る形にした（scripts/line_report.sh）
+  ・中の「カード」は見本（催しの名前は灰色の帯）。日付の札と「行く予定」ボタンは、年齢別ページと同じ形・同じ絵
+  ・🔒 作り方（道具・自動化・数える仕組み）は書かない
+  ・書き出し: node scripts/make-line-image.mjs docs/print/line/going-2026-12-09.html 2026-12-09-going
+-->
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:1040px; height:1386px; }
+  body{ font-family:"Zen Maru Gothic",sans-serif; background:#FFFDF7; color:#2A4B67; -webkit-font-smoothing:antialiased; }
+  .page{ position:relative; width:1040px; height:1386px; overflow:hidden; background:#FFFDF7; }
+  .top{ position:absolute; inset:0 0 auto 0; height:150px; background:#469197; color:#fff;
+        display:flex; align-items:center; padding:0 56px; gap:22px; z-index:3; }
+  .tag{ font-size:26px; font-weight:700; letter-spacing:.16em; border:2px solid rgba(255,255,255,.85);
+        border-radius:999px; padding:8px 20px 8px 24px; }
+  .brand{ font-family:"Mochiy Pop One",sans-serif; font-size:52px; letter-spacing:.02em; }
+  .balloon{ position:absolute; right:60px; top:20px; width:50px; }
+
+  /* 見出し（12/6 オーナー「もう少し30代の女性に受ける文字に」）: Kiwi Maru（やわらかい丸文字）＋「行く予定」にパステルの線＋筆記体の New! */
+  .new{ position:absolute; left:50px; top:160px; font-family:"Dancing Script",cursive; font-weight:700; font-size:60px; color:#E07A5F;
+        transform:rotate(-8deg); transform-origin:left bottom; z-index:4; }
+  .catch{ position:absolute; left:60px; top:206px; font-family:"Kiwi Maru",serif; font-weight:500; font-size:82px; line-height:1.2;
+          color:#7A5444; letter-spacing:.03em; paint-order:stroke fill; -webkit-text-stroke:.012em currentColor; white-space:nowrap; z-index:3; }
+  .catch .q{ color:#D9694F; background:linear-gradient(transparent 62%,#FBE0D2 62%,#FBE0D2 92%,transparent 92%); }
+  .lead{ position:absolute; left:62px; top:417px; font-size:34px; font-weight:700; letter-spacing:.02em; z-index:3; }
+
+  /* 見本のカード（年齢別ページのカードを大きくしたもの） */
+  .card{ position:absolute; left:60px; top:470px; width:920px; height:330px; background:#fff; border-radius:34px;
+         border:2px solid #EADFD3; box-shadow:0 10px 0 rgba(42,75,103,.06); display:flex; padding:34px 36px; gap:34px; z-index:3; }
+  .chip{ flex:none; width:196px; text-align:center; border-right:2px solid #EADFD3; padding-right:30px; }
+  .md{ display:block; font-weight:700; font-size:62px; line-height:1.05; color:#3A3330; letter-spacing:.01em; }
+  .wd{ display:block; font-size:24px; letter-spacing:.2em; color:#94472F; margin-top:6px; }
+  .go{ position:relative; margin:22px auto 0; width:150px; padding:10px 0 10px; border:3px solid #EADFD3; border-radius:26px;
+       display:flex; flex-direction:column; align-items:center; gap:2px; color:#94472F; font-weight:700; font-size:27px; line-height:1.2; background:#fff; }
+  .go img{ width:92px; height:92px; display:block; }
+  .go{ outline:6px solid #C88C5C; outline-offset:7px; }
+  .body{ flex:1; padding-top:6px; }
+  .bar{ height:30px; border-radius:15px; background:#EFE8DE; }
+  .t1{ width:92%; height:38px; background:#E3D9CC; }
+  .t2{ width:60%; height:38px; background:#E3D9CC; margin-top:14px; }
+  .fact{ display:flex; align-items:center; gap:14px; margin-top:22px; }
+  .fact i{ flex:none; width:28px; height:28px; border-radius:50%; border:3px solid #CFC3B5; }
+  .f1{ width:78%; } .f2{ width:88%; } .f3{ width:58%; }
+  .call{ position:absolute; left:300px; top:676px; z-index:5; display:flex; align-items:center; }
+  .call .tip{ width:0; height:0; border-top:14px solid transparent; border-bottom:14px solid transparent; border-right:22px solid #C88C5C; }
+  .call .bubble{ background:#C88C5C; color:#fff; font-weight:700; font-size:32px; border-radius:999px; padding:12px 28px 13px; letter-spacing:.04em; white-space:nowrap; }
+
+  .feat{ position:absolute; left:60px; top:836px; width:920px; list-style:none; display:flex; flex-direction:column; gap:18px; z-index:3; }
+  .feat li{ display:flex; align-items:flex-start; gap:18px; font-size:33px; line-height:1.45; font-weight:500; }
+  .dot{ flex:none; width:50px; height:50px; border-radius:50%; background:#E6F2F2; color:#3B8F94;
+        display:flex; align-items:center; justify-content:center; font-size:27px; font-weight:700; margin-top:0; }
+  .sub{ display:block; font-size:27px; color:#5C7487; margin-top:2px; }
+
+  /* 下の丘（12/6 オーナー「丘は左右反転させて、濃いめの丘の上でタヌキが歩いている感じに」）: 丘を左右反転・濃いめにし、
+     タヌキと草花を濃い丘の線の上に1つずつ乗せた絵を1枚に組んである（hill-2026-12-09.png。組み方は scripts/make-hill-scene.py） */
+  .scene{ position:absolute; left:0; top:1086px; width:1040px; height:300px; z-index:2; }
+  .next{ position:absolute; left:62px; top:1166px; font-family:"Kiwi Maru",serif; font-weight:500; font-size:34px; color:#7A5444; white-space:nowrap; letter-spacing:.04em; z-index:3; }
+  .next .arr{ color:#C88C5C; margin-right:6px; }
+</style></head><body>
+<div class="page">
+  <div class="top">
+    <span class="tag">おしらせ</span>
+    <span class="brand">ぼんぼやーじゅ通信</span>
+    <img class="balloon" src="../../homepage/assets/art/canva/balloon-a.png" alt="">
+  </div>
+
+  <div class="new">New!</div>
+  <div class="catch"><span class="q">「行く予定」</span>ボタンが<br>できました。</div>
+  <p class="lead">年齢別のページの、どの催しにも付いています。</p>
+
+  <div class="card">
+    <div class="chip">
+      <span class="md">12/13</span><span class="wd">SUN</span>
+      <div class="go"><img src="../../homepage/assets/brand/mascot-tanuki-go.png" alt="">行く予定</div>
+    </div>
+    <div class="body">
+      <div class="bar t1"></div><div class="bar t2"></div>
+      <div class="fact"><i></i><div class="bar f1"></div></div>
+      <div class="fact"><i></i><div class="bar f2"></div></div>
+      <div class="fact"><i></i><div class="bar f3"></div></div>
+    </div>
+  </div>
+  <div class="call"><span class="tip"></span><span class="bubble">ここを押すだけ</span></div>
+
+  <ul class="feat">
+    <li><span class="dot">1</span><span>行きたい催しの、日付の下のボタンを押すだけ<span class="sub">もう一度押すと、取り消せます</span></span></li>
+    <li><span class="dot">2</span><span>名前も連絡先も、いりません<span class="sub">数えるのは、押された数だけです</span></span></li>
+    <li><span class="dot">3</span><span>3人以上になると、ボタンに人数が出ます<span class="sub">「ほかの家族も行くんだ」の目安に</span></span></li>
+  </ul>
+
+  <div class="next"><span class="arr">↑</span>上の通信のリンクから、どうぞ</div>
+
+  <img class="scene" src="hill-2026-12-09.png" alt="">
+</div>
+</body>
+</html>
