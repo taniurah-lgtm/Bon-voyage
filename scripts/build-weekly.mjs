@@ -385,16 +385,17 @@ const page = ({ title, desc, path, head, body }) => `<!doctype html>
   .chip .go .goi img { display: block; width: 30px; height: 30px; }
   .chip .go .gon { position: absolute; top: -7px; right: -7px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--w-accent-ink); color: var(--w-on-accent); font-family: var(--w-en); font-size: .62rem; font-weight: 700; line-height: 18px; text-align: center; letter-spacing: 0; }
   .chip .go .gon:empty { display: none; }
-  /* 行く予定の使い方（2026-12-09 オーナー「細く小さく」）: 今週のおでかけの上に1枚。左にボタンの見本、右に3行 */
-  .golegend { display: flex; align-items: center; gap: .5rem; margin: .8rem 0 0; padding: .3rem .55rem; border: 1px solid var(--w-line); border-radius: 12px; background: var(--w-card); }
+  /* 行く予定の使い方（2026-12-09 オーナー「細く小さく」→「白枠で囲わない・もっと目立たない文字で」）: 今週のおでかけの上に1枚。左にボタンの見本、右に3行 */
+  .golegend { display: flex; align-items: center; gap: .5rem; margin: .8rem 0 0; padding: 0 .1rem; }
   .golegend + .sec { margin-top: .85rem; }
   .golegend .gl-btn { flex: none; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 2.8rem; padding: 2px 0; border: 1px solid var(--w-line); border-radius: 9px; color: var(--w-accent-ink); font: 700 .54rem/1.2 var(--w-maru); }
   .golegend .gl-btn img { display: block; width: 22px; height: 22px; }
-  .gl-list { list-style: none; margin: 0; padding: 0; counter-reset: gl; font-size: .64rem; line-height: 1.4; color: var(--w-ink); word-break: auto-phrase; }
+  .gl-list { list-style: none; margin: 0; padding: 0; counter-reset: gl; font-size: .62rem; line-height: 1.4; color: var(--w-faint); word-break: auto-phrase; }
   .gl-list li { counter-increment: gl; position: relative; padding-left: 1.35em; }
-  .gl-list li::before { content: counter(gl); position: absolute; left: 0; top: .2em; width: 1.1em; height: 1.1em; border-radius: 50%; background: var(--w-wash); color: var(--w-accent-ink); font: 700 .56rem/1.1em var(--w-en); text-align: center; }
-  .gl-list b { font-weight: 700; }
-  .gl-list span { color: var(--w-soft); font-size: .58rem; margin-left: .4em; }
+  .gl-list li::before { content: counter(gl); position: absolute; left: 0; top: .2em; width: 1.1em; height: 1.1em; border-radius: 50%; background: var(--w-line); color: var(--w-faint); font: 700 .54rem/1.1em var(--w-en); text-align: center; }
+  .gl-list b { font-weight: 400; }
+  .gl-list b::after { content: "。"; }
+  .gl-list span { color: var(--w-faint); font-size: .62rem; }
   .gotoast { position: fixed; left: 12px; right: 12px; bottom: 18px; margin: 0 auto; z-index: 20; max-width: 420px; padding: .6rem .9rem; border-radius: 12px; background: var(--w-ink); color: #fff; font-size: .78rem; line-height: 1.5; box-shadow: var(--w-shadow); }
   /* カレンダーの選択肢（2026-10-08: iPhone の LINE の中で .ics が開かず「押しても反応しない」と言われた） */
   .calmenu { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; padding: .55rem; border-radius: 14px; background: var(--w-bg); }
