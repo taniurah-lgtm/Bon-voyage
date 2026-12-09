@@ -108,6 +108,14 @@ if [[ -n "$IMG" ]]; then
   fi
 else
   note "画像: なし"
+  # ★2026-12-09: 12/9号は案内画像（assets/line/2026-12-09-going.jpg）を作ってあったのに、号のファイルに line-image の行が無く、本文だけ届いた
+  #   （配信のあとに画像だけ別に送った）。その号の日付の画像があるのに行が無ければ、知らせる（号は止めない）
+  D=$(basename "$REPORT" .md)
+  for f in docs/homepage/assets/line/"$D"-*.jpg docs/homepage/assets/line/"$D"-*.png; do
+    [[ -e "$f" && "$f" != *-preview.* ]] || continue
+    echo "🔴 この号の日付の案内画像があります（$f）が、号のファイルに line-image の行がありません。画像は届きません。" >&2
+    echo "   送るなら号のファイルに <!-- line-image: https://bonvoya.nicomaru.tokyo/assets/line/$(basename "$f") --> を足してください。" >&2
+  done
 fi
 
 if [[ -n "$CHECK_ONLY" ]]; then
