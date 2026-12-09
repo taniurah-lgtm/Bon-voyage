@@ -62,6 +62,8 @@ echo "（${#CHUNK_FILES[@]}通に分けて送ります）"
 #   年齢別ページへのリンクが2割しか押されていない → 流し読みでも「リンクの先にページがある」と分かる絵を先に出す。
 #   号のファイルに  <!-- line-image: https://bonvoya.nicomaru.tokyo/assets/line/<名前>.jpg -->  と書くと、
 #   **1通目と同じ配信（同じリクエスト）**で、画像 → 本文 の順に届く。1回の配信なので通数は増えない。
+#   ★2026-12-09 オーナー「今度から、おしらせの画像は通信の後ろにつける」→ **最後の1通と同じ配信で、本文 → 画像** の順に変えた。
+#   画像の中の矢印や言葉は「↑ 上の通信のリンクから」のように、上（本文）を指す形で作る
 #   プレビュー画像は <名前>-preview.jpg（1MB未満）。scripts/make-line-image.mjs が両方を書き出す。
 #   🔴 画像が開けない・LINEの事前検査に通らないときは、**画像を外して本文だけ送る**（画像のせいで号が届かない、を起こさない）
 IMG_URL=$(python3 - "$1" <<'PYEOF'
@@ -142,15 +144,15 @@ PYEOF2
     small=$(jq -cn --arg o "$IMG_URL" --arg p "$IMG_PREV" '{type:"image", originalContentUrl:$o, previewImageUrl:$p}' 2>/dev/null || echo "")
     for cand in "$big" "$small"; do
       [[ -z "$cand" ]] && continue
-      vpayload=$(jq -n --argjson m "$cand" --rawfile t "${CHUNK_FILES[0]}" '{messages: [$m, {type:"text", text:$t}]}' 2>/dev/null || echo "")
+      vpayload=$(jq -n --argjson m "$cand" --rawfile t "${CHUNK_FILES[-1]}" '{messages: [{type:"text", text:$t}, $m]}' 2>/dev/null || echo "")
       if validate "$vpayload"; then IMG_MSG="$cand"; break; fi
       [[ "$cand" == "$big" ]] && echo "WARN: 大きい枠では送れないので、ふつうの画像で試します。" >&2
     done
     [[ -z "$IMG_MSG" ]] && { echo "WARN: 画像を外して本文だけ送ります。" >&2; img_ok=0; }
   fi
   if (( img_ok == 1 )); then
-    if [[ "$IMG_MSG" == "$big" ]]; then echo "（1通目の前に画像を1枚、横いっぱいの大きさで（$IMG_RATIO）はさみます: $IMG_URL）"
-    else echo "（1通目の前に画像を1枚はさみます: $IMG_URL）"; fi
+    if [[ "$IMG_MSG" == "$big" ]]; then echo "（本文のあとに画像を1枚、横いっぱいの大きさで（$IMG_RATIO）つけます: $IMG_URL）"
+    else echo "（本文のあとに画像を1枚つけます: $IMG_URL）"; fi
   else IMG_URL=""; IMG_MSG=""; fi
 fi
 
@@ -164,8 +166,8 @@ req_ids=""
 part=0
 for cf in "${CHUNK_FILES[@]}"; do
   part=$(( part + 1 ))
-  if (( part == 1 )) && [[ -n "$IMG_MSG" ]]; then
-    payload=$(jq -n --argjson m "$IMG_MSG" --rawfile t "$cf" '{messages: [$m, {type:"text", text:$t}]}')
+  if (( part == ${#CHUNK_FILES[@]} )) && [[ -n "$IMG_MSG" ]]; then
+    payload=$(jq -n --argjson m "$IMG_MSG" --rawfile t "$cf" '{messages: [{type:"text", text:$t}, $m]}')
   else
     payload=$(jq -n --rawfile t "$cf" '{messages: [{type: "text", text: $t}]}')
   fi

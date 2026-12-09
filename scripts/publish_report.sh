@@ -99,7 +99,7 @@ if [[ -n "$IMG" ]]; then
     c=$(curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}B' -m 20 "$u")
     note "画像: $u → $c"
   done
-  note "（本文の前に画像を1枚はさみます。開けないときは本文だけ送ります）"
+  note "（本文のあとに画像を1枚つけます。開けないときは本文だけ送ります）"
   # ★2026-12-06: 「行く予定」ボタンの案内画像は、ボタンが出る号でだけ（data/going.json の url が空だとボタンは出ない）
   if [[ "$IMG" == *-going.* ]] && ! python3 -c "import json,sys; sys.exit(0 if json.load(open('data/going.json')).get('url') else 1)" 2>/dev/null; then
     echo "🔴 案内画像は「行く予定」ボタンの話なのに、data/going.json の url が空です（ボタンが出ません）。" >&2
