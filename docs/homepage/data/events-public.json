@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "events": [
   {
    "id": "E16",
@@ -7578,14 +7578,14 @@
     "pre": "◎",
     "elem": "◎"
    },
-   "cost": "記載なし（要確認）",
+   "cost": "公式に記載なし（要確認）",
    "discount": "",
    "target": "",
    "url": "https://www.city.kodaira.tokyo.jp/kurashi/131/131090.html",
    "tentative": false,
    "deadline": {
     "date": "2026-11-20",
-    "raw": "メインイベントだけ定員80人（先着）。申込フォームか、障がい者支援課へ電話・FAX。11/20(金)から受付中"
+    "raw": "メインイベントだけ定員80人（先着）。申込フォームか、障がい者支援課へ電話・FAX。11/20(金)受付開始 → 定員に達して締切"
    },
    "cat": "fest",
    "gk": "c2f75b594514"
