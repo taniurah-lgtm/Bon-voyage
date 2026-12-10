@@ -7996,6 +7996,45 @@
    "source": "events/2026-12.md"
   },
   {
+   "id": "E310",
+   "name": "OIKOS学芸大「ゆーすぽっと」プレ開催（東京学芸大学 小金井キャンパス・小金井市）",
+   "dates": [
+    "2026-12-12"
+   ],
+   "span": null,
+   "when": "2026年12月12日(土) 10:30〜16:00",
+   "rainDates": [],
+   "exceptions": null,
+   "programs": null,
+   "totalDates": 1,
+   "start": "10:30",
+   "end": "16:00",
+   "allDay": false,
+   "timeUncertain": false,
+   "place": "東京学芸大学 小金井キャンパス（小金井市）",
+   "mapq": "東京学芸大学 小金井キャンパス",
+   "summary": "大学生が運営する、子どもの継続的な居場所「ゆーすぽっと」のプレ開催。10:30〜12:30 大学生と一緒に（交流・スライム作りなど）／12:30〜13:30 ランチタイム／13:30〜15:30 いろんな遊び",
+   "kidsNote": "",
+   "caution": "",
+   "contact": null,
+   "lastEntry": "",
+   "hours": "",
+   "ages": {
+    "baby": "✕",
+    "pre": "✕",
+    "elem": "◎"
+   },
+   "cost": "参加費・昼食代 無料／持ち物: 飲み物",
+   "discount": "",
+   "target": "小学生（保護者は同伴できない。集合・解散場所での送り迎えは歓迎、とポスターにある）",
+   "url": "https://www.instagram.com/p/DgWu-V4PgSV/",
+   "status": "候補",
+   "confidence": "主催のSNSで確認（2026-12-10・オーナーのスクショ）",
+   "tentative": false,
+   "deadline": null,
+   "source": "events/2026-12.md"
+  },
+  {
    "id": "E276",
    "name": "こだいら手話フェス2026 〜目で見よう！楽しむ手話〜",
    "dates": [
@@ -9643,7 +9682,8 @@
    "E244",
    "E289",
    "E298",
-   "E307"
+   "E307",
+   "E310"
   ],
   "2026-12-17": [
    "E271",
