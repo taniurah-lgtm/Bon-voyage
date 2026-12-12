@@ -1,0 +1,88 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<title>LINE用の案内画像（近場の習い事図鑑・臨時のおしらせ）｜ぼんぼやーじゅ通信</title>
+<!--
+  2026-12-12 オーナー「読者に、お知らせとして、近場の習い事図鑑を作ったことを連絡したい。いつもの水曜ではないので臨時連絡であることが分かるように。画像はいつもの体裁で。文章は30代女性にささる感じで」
+  ・体裁は「行く予定」の案内（going-2026-12-09.html）と同じ: 縦長 1040×1386・上の帯・Kiwi Maru の見出し・New!・下の丘とタヌキの親子
+  ・画像は本文のあとに付く（12/9 オーナー）ので、下の一言は「↑ 上の通信のリンクから」
+  ・中のカードは、図鑑の絞り込みの見本（年齢・駅・距離・無料体験）。ロゴ「ちかなら」は docs/homepage/assets/brand/chikanara.png
+  ・数は「約130教室」（12/12 のページの掲載数 131）
+  ・🔒 作り方（道具・自動化・仕組み）は書かない。評価の言葉（おすすめ・人気・口コミで評判）は使わない
+  ・書き出し: node scripts/make-line-image.mjs docs/print/line/chikanara-2026-12.html 2026-12-chikanara
+-->
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:1040px; height:1386px; }
+  body{ font-family:"Zen Maru Gothic",sans-serif; background:#FFFDF7; color:#2A4B67; -webkit-font-smoothing:antialiased; }
+  .page{ position:relative; width:1040px; height:1386px; overflow:hidden; background:#FFFDF7; }
+  .top{ position:absolute; inset:0 0 auto 0; height:150px; background:#469197; color:#fff;
+        display:flex; align-items:center; padding:0 56px; gap:22px; z-index:3; }
+  .tag{ font-size:26px; font-weight:700; letter-spacing:.16em; border:2px solid rgba(255,255,255,.85);
+        border-radius:999px; padding:8px 20px 8px 24px; }
+  .brand{ font-family:"Mochiy Pop One",sans-serif; font-size:52px; letter-spacing:.02em; }
+  .balloon{ position:absolute; right:60px; top:20px; width:50px; }
+
+  .new{ position:absolute; left:50px; top:160px; font-family:"Dancing Script",cursive; font-weight:700; font-size:60px; color:#E07A5F;
+        transform:rotate(-8deg); transform-origin:left bottom; z-index:4; }
+  .catch{ position:absolute; left:60px; top:206px; font-family:"Kiwi Maru",serif; font-weight:500; font-size:82px; line-height:1.2;
+          color:#7A5444; letter-spacing:.03em; paint-order:stroke fill; -webkit-text-stroke:.012em currentColor; white-space:nowrap; z-index:3; }
+  .catch .q{ color:#D9694F; background:linear-gradient(transparent 62%,#FBE0D2 62%,#FBE0D2 92%,transparent 92%); }
+  .lead{ position:absolute; left:62px; top:417px; font-size:34px; font-weight:700; letter-spacing:.02em; z-index:3; }
+
+  /* 見本のカード: 図鑑の絞り込み */
+  .card{ position:absolute; left:60px; top:478px; width:920px; height:322px; background:#fff; border-radius:34px;
+         border:2px solid #EADFD3; box-shadow:0 10px 0 rgba(42,75,103,.06); padding:30px 36px; z-index:3; }
+  .card .logo{ display:block; height:62px; width:auto; }
+  .card .kick{ position:absolute; left:36px; top:26px; font-size:24px; font-weight:700; color:#8A7B6E; letter-spacing:.06em; }
+  .card .logo{ margin-top:30px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:14px 14px; margin-top:24px; }
+  .chip{ font-size:29px; font-weight:700; color:#3A3330; background:#F6F1EA; border:2px solid #E6DCCF; border-radius:999px; padding:9px 22px 10px; white-space:nowrap; }
+  .chip.on{ background:#E6F2F2; border-color:#9CCACC; color:#2F7C81; }
+  .chip.pin{ background:#FBE0D2; border-color:#EDB49C; color:#94472F; }
+  .call{ position:absolute; left:600px; top:470px; z-index:5; display:flex; align-items:center; }
+  .call .bubble{ background:#C88C5C; color:#fff; font-weight:700; font-size:32px; border-radius:999px; padding:12px 28px 13px; letter-spacing:.04em; white-space:nowrap; }
+  .call .tip{ width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:20px solid #C88C5C; position:absolute; left:70px; top:58px; }
+
+  .feat{ position:absolute; left:60px; top:836px; width:920px; list-style:none; display:flex; flex-direction:column; gap:18px; z-index:3; }
+  .feat li{ display:flex; align-items:flex-start; gap:18px; font-size:33px; line-height:1.45; font-weight:500; }
+  .dot{ flex:none; width:50px; height:50px; border-radius:50%; background:#E6F2F2; color:#3B8F94;
+        display:flex; align-items:center; justify-content:center; font-size:27px; font-weight:700; margin-top:0; }
+  .sub{ display:block; font-size:27px; color:#5C7487; margin-top:2px; }
+
+  .scene{ position:absolute; left:0; top:1086px; width:1040px; height:300px; z-index:2; }
+  .next{ position:absolute; left:62px; top:1166px; font-family:"Kiwi Maru",serif; font-weight:500; font-size:34px; color:#7A5444; white-space:nowrap; letter-spacing:.04em; z-index:3; }
+  .next .arr{ color:#C88C5C; margin-right:6px; }
+</style></head><body>
+<div class="page">
+  <div class="top">
+    <span class="tag">おしらせ</span>
+    <span class="brand">ぼんぼやーじゅ通信</span>
+    <img class="balloon" src="../../homepage/assets/art/canva/balloon-a.png" alt="">
+  </div>
+
+  <div class="new">New!</div>
+  <div class="catch"><span class="q">近場の習い事図鑑</span>が<br>できました。</div>
+  <p class="lead">小平の子どもの習い事、約130教室から探せます。</p>
+
+  <div class="card">
+    <span class="kick">近場の習い事図鑑</span>
+    <img class="logo" src="../../homepage/assets/brand/chikanara.png" alt="ちかなら">
+    <div class="chips">
+      <span class="chip">0〜2歳</span><span class="chip on">年少〜年長</span><span class="chip">小学生</span>
+      <span class="chip">花小金井駅</span><span class="chip on">小平駅</span><span class="chip">一橋学園駅</span>
+      <span class="chip pin">📍 家から1km</span><span class="chip on">無料体験あり</span>
+    </div>
+  </div>
+  <div class="call"><span class="bubble">選ぶだけで、しぼれます</span><span class="tip"></span></div>
+
+  <ul class="feat">
+    <li><span class="dot">1</span><span>年齢・駅・家からの距離で探せる<span class="sub">送り迎えしやすい、近くの教室が分かります</span></span></li>
+    <li><span class="dot">2</span><span>教室の案内で確かめたことだけ<span class="sub">口コミや星、ランキングはありません</span></span></li>
+    <li><span class="dot">3</span><span>「無料体験あり」だけにも絞れる<span class="sub">体操・英語・音楽・水泳など10ジャンル</span></span></li>
+  </ul>
+
+  <div class="next"><span class="arr">↑</span>上の通信のリンクから、どうぞ</div>
+
+  <img class="scene" src="hill-2026-12-09.png" alt="">
+</div>
+</body>
+</html>
