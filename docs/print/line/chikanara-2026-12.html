@@ -5,6 +5,7 @@
   ・体裁は「行く予定」の案内（going-2026-12-09.html）と同じ: 縦長 1040×1386・上の帯・Kiwi Maru の見出し・New!・下の丘とタヌキの親子
   ・画像は本文のあとに付く（12/9 オーナー）ので、下の一言は「↑ 上の通信のリンクから」
   ・中のカードは、図鑑の絞り込みの見本（年齢・駅・距離・無料体験）。ロゴ「ちかなら」は docs/homepage/assets/brand/chikanara.png
+  ・12/12 オーナー「選ぶだけで通わせたい教室が分かります、とか売り文句に。セールスポイントを最大限に」→ 事実で言える「選ぶだけで、通える教室が見つかります」を見出しの下に
   ・数は「約130教室」（12/12 のページの掲載数 131）
   ・🔒 作り方（道具・自動化・仕組み）は書かない。評価の言葉（おすすめ・人気・口コミで評判）は使わない
   ・書き出し: node scripts/make-line-image.mjs docs/print/line/chikanara-2026-12.html 2026-12-chikanara
@@ -26,7 +27,8 @@
   .catch{ position:absolute; left:60px; top:206px; font-family:"Kiwi Maru",serif; font-weight:500; font-size:82px; line-height:1.2;
           color:#7A5444; letter-spacing:.03em; paint-order:stroke fill; -webkit-text-stroke:.012em currentColor; white-space:nowrap; z-index:3; }
   .catch .q{ color:#D9694F; background:linear-gradient(transparent 62%,#FBE0D2 62%,#FBE0D2 92%,transparent 92%); }
-  .lead{ position:absolute; left:62px; top:417px; font-size:34px; font-weight:700; letter-spacing:.02em; z-index:3; }
+  .lead{ position:absolute; left:62px; top:410px; font-size:38px; font-weight:700; letter-spacing:.02em; z-index:3; }
+  .lead b{ color:#D9694F; }
 
   /* 見本のカード: 図鑑の絞り込み */
   .card{ position:absolute; left:60px; top:478px; width:920px; height:322px; background:#fff; border-radius:34px;
@@ -61,7 +63,7 @@
 
   <div class="new">New!</div>
   <div class="catch"><span class="q">近場の習い事図鑑</span>が<br>できました。</div>
-  <p class="lead">小平の子どもの習い事、約130教室から探せます。</p>
+  <p class="lead">選ぶだけで、<b>通える教室</b>が見つかります。</p>
 
   <div class="card">
     <span class="kick">近場の習い事図鑑</span>
@@ -72,12 +74,12 @@
       <span class="chip pin">📍 家から1km</span><span class="chip on">無料体験あり</span>
     </div>
   </div>
-  <div class="call"><span class="bubble">選ぶだけで、しぼれます</span><span class="tip"></span></div>
+  <div class="call"><span class="bubble">小平の約130教室から</span><span class="tip"></span></div>
 
   <ul class="feat">
-    <li><span class="dot">1</span><span>年齢・駅・家からの距離で探せる<span class="sub">送り迎えしやすい、近くの教室が分かります</span></span></li>
-    <li><span class="dot">2</span><span>教室の案内で確かめたことだけ<span class="sub">口コミや星、ランキングはありません</span></span></li>
-    <li><span class="dot">3</span><span>「無料体験あり」だけにも絞れる<span class="sub">体操・英語・音楽・水泳など10ジャンル</span></span></li>
+    <li><span class="dot">1</span><span>年齢・駅・家からの距離を選ぶだけ<span class="sub">送り迎えしやすい近くの教室が、すぐ分かります</span></span></li>
+    <li><span class="dot">2</span><span>「無料体験あり」の教室だけに絞れる<span class="sub">体操・英語・音楽・水泳など10ジャンル</span></span></li>
+    <li><span class="dot">3</span><span>教室の案内で確かめたことだけ<span class="sub">口コミやランキングなし。登録もいりません</span></span></li>
   </ul>
 
   <div class="next"><span class="arr">↑</span>上の通信のリンクから、どうぞ</div>
