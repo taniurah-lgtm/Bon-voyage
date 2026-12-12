@@ -19,19 +19,12 @@
  *   ボタン（data-goatcounter-click）の数も同じ数え方。
  *   🔴 Content-Type: application/json を付けないと、API が HTML のエラー画面を返す。
  */
-import { execFileSync } from 'node:child_process';
+import { api, allHits, range as jstRange, jst, addDays } from './lib/goatcounter.mjs';
 
-const BASE = 'https://bonvoya.goatcounter.com/api/v0';
 const args = process.argv.slice(2);
 const RAW = args.includes('--raw');
 const dates = args.filter((a) => /^\d{4}-\d{2}(-\d{2})?$/.test(a));
 
-const jst = (d) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(d);
-const addDays = (s, n) => {
-  const d = new Date(`${s}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
-};
 let start;
 let end;
 if (dates.length === 1 && /^\d{4}-\d{2}$/.test(dates[0])) {
@@ -45,43 +38,11 @@ if (dates.length === 1 && /^\d{4}-\d{2}$/.test(dates[0])) {
   start = addDays(end, -6);
 }
 
-function die(msg) {
-  console.error(msg);
-  process.exit(1);
-}
-function api(path, params = {}) {
-  const q = new URLSearchParams(params).toString();
-  let out;
-  try {
-    out = execFileSync('curl', ['-sS', '-H', 'Content-Type: application/json', '-H', 'Accept: application/json', `${BASE}${path}${q ? `?${q}` : ''}`], {
-      encoding: 'utf8',
-      maxBuffer: 64 << 20,
-    });
-  } catch (e) {
-    die(`GoatCounter に届きませんでした: ${e.message.split('\n')[0]}`);
-  }
-  if (out.trimStart().startsWith('<')) {
-    die('GoatCounter が JSON を返しませんでした。鍵（ネットワークシークレット）が入っていないか、権限が足りない可能性があります。');
-  }
-  const j = JSON.parse(out);
-  if (j.error || j.errors) die(`GoatCounter のエラー: ${JSON.stringify(j.error || j.errors)}`);
-  return j;
-}
-
 // ---- 取得 ----
-// 🔴 日付だけ（2026-12-12）を渡すと UTC で区切られ、日本時間の朝9時で切れる（2026-12-12 に気づいた。
-//    夜の臨時のおしらせのあとの数字がまるごと抜けていた）。日本時間の 0:00〜23:59 を UTC に直して渡す。
-//    「+09:00」の書き方は日の振り分けが合わない（12/12 が 298＋翌日0 と出た）。UTC の時刻（Z）で渡すと 306 で合う。
-const range = { start: `${addDays(start, -1)}T15:00:00Z`, end: `${end}T14:59:59Z` };
+// 日付の区切り・鍵・ページ送りは scripts/lib/goatcounter.mjs
+const range = jstRange(start, end);
 const total = api('/stats/total', range);
-const rows = [];
-for (let i = 0; i < 30; i++) {
-  const p = { ...range, limit: 100 };
-  if (rows.length) p.exclude_paths = rows.map((h) => h.path_id).join(',');
-  const j = api('/stats/hits', p);
-  rows.push(...j.hits);
-  if (!j.more) break;
-}
+const rows = allHits(start, end);
 const refs = api('/stats/toprefs', { ...range, limit: 12 }).stats || [];
 
 if (RAW) {
