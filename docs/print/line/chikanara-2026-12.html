@@ -6,6 +6,7 @@
   ・画像は本文のあとに付く（12/9 オーナー）ので、下の一言は「↑ 上の通信のリンクから」
   ・中のカードは、図鑑の絞り込みの見本（年齢・駅・距離・無料体験）。ロゴ「ちかなら」は docs/homepage/assets/brand/chikanara.png
   ・12/12 オーナー「選ぶだけで通わせたい教室が分かります、とか売り文句に。セールスポイントを最大限に」→ 事実で言える「選ぶだけで、通える教室が見つかります」を見出しの下に
+  ・12/12 オーナー「今後教室増加予定であることも分かるとよい。本文ではなく画像の方に」→ カードの下に「掲載する教室は、これからも増やしていきます」
   ・数は「約130教室」（12/12 のページの掲載数 131）
   ・🔒 作り方（道具・自動化・仕組み）は書かない。評価の言葉（おすすめ・人気・口コミで評判）は使わない
   ・書き出し: node scripts/make-line-image.mjs docs/print/line/chikanara-2026-12.html 2026-12-chikanara
@@ -31,20 +32,22 @@
   .lead b{ color:#D9694F; }
 
   /* 見本のカード: 図鑑の絞り込み */
-  .card{ position:absolute; left:60px; top:478px; width:920px; height:322px; background:#fff; border-radius:34px;
+  .card{ position:absolute; left:60px; top:470px; width:920px; height:300px; background:#fff; border-radius:34px;
          border:2px solid #EADFD3; box-shadow:0 10px 0 rgba(42,75,103,.06); padding:30px 36px; z-index:3; }
   .card .logo{ display:block; height:62px; width:auto; }
   .card .kick{ position:absolute; left:36px; top:26px; font-size:24px; font-weight:700; color:#8A7B6E; letter-spacing:.06em; }
-  .card .logo{ margin-top:30px; }
-  .chips{ display:flex; flex-wrap:wrap; gap:14px 14px; margin-top:24px; }
+  .card .logo{ margin-top:24px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:14px 14px; margin-top:18px; }
   .chip{ font-size:29px; font-weight:700; color:#3A3330; background:#F6F1EA; border:2px solid #E6DCCF; border-radius:999px; padding:9px 22px 10px; white-space:nowrap; }
   .chip.on{ background:#E6F2F2; border-color:#9CCACC; color:#2F7C81; }
   .chip.pin{ background:#FBE0D2; border-color:#EDB49C; color:#94472F; }
-  .call{ position:absolute; left:470px; top:470px; z-index:5; display:flex; align-items:center; }
+  .call{ position:absolute; left:470px; top:462px; z-index:5; display:flex; align-items:center; }
   .call .bubble{ background:#C88C5C; color:#fff; font-weight:700; font-size:32px; border-radius:999px; padding:12px 28px 13px; letter-spacing:.04em; white-space:nowrap; }
   .call .tip{ width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:20px solid #C88C5C; position:absolute; left:70px; top:58px; }
 
-  .feat{ position:absolute; left:60px; top:836px; width:920px; list-style:none; display:flex; flex-direction:column; gap:18px; z-index:3; }
+  .more{ position:absolute; right:62px; top:786px; font-size:28px; font-weight:700; color:#94472F; letter-spacing:.03em; z-index:3; }
+  .more::before{ content:"＋ "; color:#C88C5C; }
+  .feat{ position:absolute; left:60px; top:840px; width:920px; list-style:none; display:flex; flex-direction:column; gap:18px; z-index:3; }
   .feat li{ display:flex; align-items:flex-start; gap:18px; font-size:33px; line-height:1.45; font-weight:500; }
   .dot{ flex:none; width:50px; height:50px; border-radius:50%; background:#E6F2F2; color:#3B8F94;
         display:flex; align-items:center; justify-content:center; font-size:27px; font-weight:700; margin-top:0; }
@@ -75,6 +78,8 @@
     </div>
   </div>
   <div class="call"><span class="bubble">小平市内の約130教室を掲載</span><span class="tip"></span></div>
+
+  <p class="more">掲載する教室は、これからも増やしていきます</p>
 
   <ul class="feat">
     <li><span class="dot">1</span><span>年齢・駅・家からの距離を選ぶだけ<span class="sub">送り迎えしやすい近くの教室が、すぐ分かります</span></span></li>
